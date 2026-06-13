@@ -5,10 +5,11 @@ Promoters (CHPs) in Kenya screen community members for **Type 2 Diabetes Mellitu
 (T2DM)** and **Hypertension / cardiovascular (CVD)** risk using validated,
 Kenya-specific instruments.
 
-Built as a core deliverable of the PhD research of **Nichodemus Werre Amollo**
-(JOOUST — Jaramogi Oginga Odinga University of Science and Technology), anchored
-in a DANIDA-funded NCD project in **Siaya County, Kenya**, and designed for
-national scale via Kenya's ~100,000 CHP workforce.
+A product by **Nichodemus Werre Amollo** to support **NCD prevention and
+remission** in low- and middle-income settings. It puts validated, point-of-care
+risk screening in the hands of CHPs — starting in **Siaya County, Kenya** — and
+is designed for national scale via Kenya's ~100,000 CHP workforce. See
+[`VISION.md`](VISION.md) for the full product vision and roadmap.
 
 ## Risk instruments (validated, implemented exactly)
 

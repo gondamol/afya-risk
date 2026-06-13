@@ -29,9 +29,10 @@ __pycache__/
 *.pyc
 
 # --- Internal working documents (NEVER commit) ---
-# All markdown is a working artefact EXCEPT the public README.
+# All markdown is a working artefact EXCEPT the public-facing docs.
 *.md
 !README.md
+!VISION.md
 research_*.txt
 *_notes.*
 

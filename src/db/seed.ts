@@ -1,5 +1,5 @@
 // First-run seed data. Wards are seeded locally so member registration works
-// fully offline. These are real Siaya County wards (the DANIDA NCD project
+// fully offline. These are real Siaya County wards (the initial deployment
 // site); extend or replace via the supervisor/admin tooling.
 
 import { db } from './db'
