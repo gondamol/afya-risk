@@ -111,6 +111,18 @@ export const STRINGS = {
   htn_stage1: { en: 'Stage 1 hypertension', sw: 'Shinikizo hatua ya 1' },
   htn_stage2: { en: 'Stage 2 hypertension', sw: 'Shinikizo hatua ya 2' },
   htn_crisis: { en: 'Hypertensive crisis', sw: 'Dharura ya shinikizo la damu' },
+  htn_advice_stage2: {
+    en: 'Blood pressure is high. Refer to a health facility to confirm and manage hypertension.',
+    sw: 'Shinikizo la damu liko juu. Mpeleke kituo cha afya kuthibitisha na kutibu shinikizo la damu.',
+  },
+  htn_advice_stage1: {
+    en: 'Blood pressure is slightly raised. Give lifestyle advice and recheck within 3 months.',
+    sw: 'Shinikizo la damu limepanda kidogo. Toa ushauri wa maisha na pima tena ndani ya miezi 3.',
+  },
+  bp_confirm_note: {
+    en: 'Confirm with a repeat reading on another day.',
+    sw: 'Thibitisha kwa kupima tena siku nyingine.',
+  },
 
   // --- Results ---
   result_title: { en: 'Screening result', sw: 'Matokeo ya uchunguzi' },

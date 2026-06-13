@@ -35,6 +35,11 @@ const HTN_LABEL: Record<string, StringKey> = {
   stage2: 'htn_stage2',
   crisis: 'htn_crisis',
 }
+// Category-specific BP guidance shown under the HTN card.
+const HTN_ADVICE: Partial<Record<string, StringKey>> = {
+  stage1: 'htn_advice_stage1',
+  stage2: 'htn_advice_stage2',
+}
 
 interface Props {
   state: WizardState
@@ -157,6 +162,14 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
         <div className="card mt-4">
           <h3 className="mb-1 font-bold">{t('htn_title')}</h3>
           <p className="text-lg font-semibold">{t(HTN_LABEL[htn.category])}</p>
+          {HTN_ADVICE[htn.category] ? (
+            <p className="mt-1 text-sm font-semibold text-risk-orange">
+              {t(HTN_ADVICE[htn.category]!)}
+            </p>
+          ) : null}
+          {htn.category === 'stage1' || htn.category === 'stage2' ? (
+            <p className="mt-1 text-xs text-gray-500">{t('bp_confirm_note')}</p>
+          ) : null}
         </div>
       ) : null}
 
