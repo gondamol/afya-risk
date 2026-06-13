@@ -45,10 +45,28 @@ React + Vite + TypeScript · Tailwind CSS · Dexie (IndexedDB) · vite-plugin-pw
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm test             # run the scoring unit tests
+npm test             # 121 unit + integration tests (scoring, FHIR, export, UI)
+npm run typecheck    # strict TypeScript check
 npm run build        # production build (PWA)
 npm run preview      # preview the production build
 ```
+
+### Testing
+
+- `npm test` — unit coverage of every FINDRISC branch, the 32-case WHO/ISH CVD
+  lookup, combined-risk rules, HTN triage, the FHIR serialiser, CSV
+  de-identification, and a render-and-persist integration test of the result
+  screen.
+- `npm run smoke` — headless end-to-end test (run `npm run preview` first): it
+  registers a CHP and drives the whole screening at a 360×640 viewport,
+  asserting the traffic-light, Swahili messaging, and a clean console.
+
+### Deploy
+
+The repo ships `vercel.json` (Vite framework, SPA rewrites, no-cache on the
+service worker) and a `public/_redirects` fallback for Netlify/static hosts —
+both free-tier friendly. On Vercel: `vercel --prod` (or import the repo). The
+build output is the static `dist/` directory.
 
 ### Cloud sync (optional)
 
