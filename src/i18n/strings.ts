@@ -266,6 +266,41 @@ export const STRINGS = {
   dhis2_err_empty: { en: 'No data to send yet', sw: 'Hakuna data ya kutuma bado' },
   dhis2_err_error: { en: 'Could not push to KHIS', sw: 'Imeshindwa kutuma KHIS' },
 
+  // --- SMS reminders (CHP-side; phone stays on the device) ---
+  sms_section: { en: 'SMS reminders', sw: 'Vikumbusho vya SMS' },
+  sms_optin_label: {
+    en: 'Member consents to SMS reminders',
+    sw: 'Mwanajamii amekubali vikumbusho vya SMS',
+  },
+  sms_optin_hint: {
+    en: 'The phone number stays on this device. Reminders are sent only with consent.',
+    sw: 'Nambari ya simu inabaki kwenye kifaa hiki. Vikumbusho hutumwa kwa ridhaa pekee.',
+  },
+  sms_send_rescreen: { en: 'Send re-screen reminder', sw: 'Tuma kikumbusho cha kupima tena' },
+  sms_send_clinic: { en: 'Send clinic-visit reminder', sw: 'Tuma kikumbusho cha kliniki' },
+  sms_send_linkage: { en: 'Send "reach the clinic" reminder', sw: 'Tuma kikumbusho cha kufika kliniki' },
+  sms_sent: { en: 'Reminder sent ✓', sw: 'Kikumbusho kimetumwa ✓' },
+  sms_sending: { en: 'Sending…', sw: 'Inatuma…' },
+  sms_err_cooldown: { en: 'Already sent in the last 14 days', sw: 'Tayari kimetumwa katika siku 14' },
+  sms_err_offline: { en: 'Go online to send SMS', sw: 'Unganisha intaneti kutuma SMS' },
+  sms_err_not_configured: { en: 'SMS is not enabled on this build', sw: 'SMS haijawashwa kwenye toleo hili' },
+  sms_err_unauthorized: { en: 'Sign in to cloud to send SMS', sw: 'Ingia kwenye wingu kutuma SMS' },
+  sms_err_no_phone: { en: 'No phone number on file', sw: 'Hakuna nambari ya simu' },
+  sms_err_error: { en: 'Could not send SMS', sw: 'Imeshindwa kutuma SMS' },
+  // The SMS body the recipient receives (kept short; opt-out handled via the CHP).
+  sms_msg_rescreen: {
+    en: 'Hello from your community health worker. It is time to re-check your health (blood pressure / sugar). Please contact your CHP.',
+    sw: 'Habari kutoka kwa mhudumu wa afya. Ni wakati wa kupima afya yako tena (shinikizo / kisukari). Tafadhali wasiliana na CHP wako.',
+  },
+  sms_msg_clinic: {
+    en: 'Hello from your community health worker. Please visit the health facility for your blood pressure / diabetes follow-up.',
+    sw: 'Habari kutoka kwa mhudumu wa afya. Tafadhali tembelea kituo cha afya kwa ufuatiliaji wa shinikizo / kisukari.',
+  },
+  sms_msg_linkage: {
+    en: 'Hello from your community health worker. Please make sure you visit the health facility you were referred to.',
+    sw: 'Habari kutoka kwa mhudumu wa afya. Tafadhali hakikisha umetembelea kituo cha afya ulipopewa rufaa.',
+  },
+
   // --- Lifestyle & context (comprehensive risk factors) ---
   lifestyle_title: { en: 'Lifestyle & context', sw: 'Maisha na mazingira' },
   lifestyle_subtitle: {
