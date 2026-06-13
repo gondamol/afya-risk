@@ -663,6 +663,38 @@ export const STRINGS = {
   self_learn_title: { en: 'Learn more', sw: 'Jifunze zaidi' },
   self_ask_coach: { en: 'Ask the health coach', sw: 'Uliza kocha wa afya' },
 
+  // --- Public accounts ---
+  self_acct_title: { en: 'My account', sw: 'Akaunti yangu' },
+  self_acct_cta: {
+    en: 'Create an account to save & sync your results',
+    sw: 'Fungua akaunti kuhifadhi na kusawazisha matokeo yako',
+  },
+  self_acct_synced_as: { en: 'Signed in as {email}', sw: 'Umeingia kama {email}' },
+  self_acct_intro: {
+    en: 'Save your checks, see them on any device, and get re-screen reminders. Your data stays private to you.',
+    sw: 'Hifadhi uchunguzi wako, uone kwenye kifaa chochote, na upate ukumbusho wa kupima tena. Data yako hubaki yako binafsi.',
+  },
+  self_acct_email: { en: 'Email', sw: 'Barua pepe' },
+  self_acct_password: { en: 'Password', sw: 'Nenosiri' },
+  self_acct_create: { en: 'Create account', sw: 'Fungua akaunti' },
+  self_acct_signin: { en: 'Sign in', sw: 'Ingia' },
+  self_acct_new: { en: 'New here? Create an account', sw: 'Mgeni? Fungua akaunti' },
+  self_acct_have: { en: 'Have an account? Sign in', sw: 'Una akaunti? Ingia' },
+  self_acct_signed_in: { en: 'Signed in', sw: 'Umeingia' },
+  self_acct_synced: {
+    en: 'Your checks are backed up and synced to this account.',
+    sw: 'Uchunguzi wako umehifadhiwa na kusawazishwa kwa akaunti hii.',
+  },
+  self_acct_confirm: {
+    en: 'Almost done — check your email to confirm your account, then sign in.',
+    sw: 'Karibu kumaliza — angalia barua pepe yako kuthibitisha akaunti, kisha uingie.',
+  },
+  self_acct_failed: { en: 'Could not sign in. Check your email and password.', sw: 'Imeshindikana kuingia. Angalia barua pepe na nenosiri.' },
+  self_acct_unavailable: {
+    en: 'Accounts are not enabled on this build — your checks are still saved on this device.',
+    sw: 'Akaunti hazijawashwa kwenye toleo hili — uchunguzi wako bado umehifadhiwa kwenye kifaa hiki.',
+  },
+
   // --- Public education library ---
   library_title: { en: 'Health library', sw: 'Maktaba ya afya' },
   library_subtitle: {

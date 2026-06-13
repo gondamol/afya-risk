@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Layout } from '../components/Layout'
 import { Question, YesNo } from '../components/assess/Controls'
+import { getPublicUser } from '../auth/publicAuth'
 import { ageFromDob } from '../db/ids'
 import { saveSelfScreen } from '../db/selfScreen'
+import { pushSelfScreen } from '../db/selfSync'
 import { combineRisk } from '../scoring/combined'
 import { scoreCvd } from '../scoring/cvd'
 import { bmiFromMeasurements, scoreFindrisc } from '../scoring/findrisc'
@@ -93,6 +95,9 @@ export function SelfScreen() {
         cvd_band: cBand,
         worst_band: worst,
       })
+      // If signed in, back the screen up to the cloud (best-effort).
+      const u = await getPublicUser()
+      if (u) void pushSelfScreen(u.id, saved)
       navigate(`/screen/result/${saved.id}`)
     } finally {
       setBusy(false)
