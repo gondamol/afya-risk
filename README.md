@@ -84,7 +84,7 @@ Supabase:
    (the publishable key), and `VITE_CHP_EMAIL_DOMAIN` (a real domain you control,
    used only as a synthetic sign-in identity — no mail is sent).
 2. Apply the SQL migrations in [`supabase/migrations`](supabase/migrations)
-   (`0001` → `0002` → `0003` → `0004` → `0005`) via the Supabase SQL Editor.
+   (`0001` → `0002` → `0003` → `0004` → `0005` → `0006`) via the Supabase SQL Editor.
 3. In **Supabase → Authentication → Email provider, turn OFF "Confirm email"** —
    synthetic addresses can't receive confirmation mail.
 

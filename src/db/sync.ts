@@ -107,7 +107,17 @@ export async function flushSyncQueue(): Promise<FlushResult> {
     return { pushed: 0, remaining: await pendingCount(), skipped: true }
   }
 
-  const pending = await db.syncQueue.filter((r) => r.synced_at === null).toArray()
+  // Push in dependency order (users → members → assessments), then by time, so
+  // parents exist before children even though each upsert is a separate request.
+  const ORDER: Record<SyncTable, number> = {
+    wards: 0,
+    users: 1,
+    community_members: 2,
+    assessments: 3,
+  }
+  const pending = (await db.syncQueue.filter((r) => r.synced_at === null).toArray()).sort(
+    (a, b) => ORDER[a.table_name] - ORDER[b.table_name] || a.created_at.localeCompare(b.created_at),
+  )
   let pushed = 0
 
   for (const item of pending) {
