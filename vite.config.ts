@@ -34,6 +34,8 @@ export default defineConfig({
       workbox: {
         // App shell + assets cached so assessments work with zero connectivity.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Pull in the Web Push handlers without changing the precache strategy.
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

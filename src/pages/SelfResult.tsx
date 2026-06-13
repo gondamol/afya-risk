@@ -10,6 +10,8 @@ import { getSelfScreen } from '../db/selfScreen'
 import { getTopic } from '../learn/content'
 import { RISK_BAND_RANK } from '../scoring/perCondition'
 import { notificationPermission, requestNotifications, showNotification } from '../lib/notify'
+import { pushAvailable, subscribeToPush } from '../lib/push'
+import { getPublicUser } from '../auth/publicAuth'
 import { scoreCvd } from '../scoring/cvd'
 import { bmiFromMeasurements, scoreFindrisc } from '../scoring/findrisc'
 import { triageBp } from '../scoring/htn'
@@ -105,6 +107,12 @@ export function SelfResult() {
     if (perm === 'granted') {
       setReminderOn(true)
       showNotification(t('self_reminder_set_title'), t('self_reminder_set_body', { date: dueDate }))
+      // If signed in and push is available, also subscribe this device so the
+      // reminder fires even when the app is closed.
+      if (pushAvailable()) {
+        const u = await getPublicUser()
+        if (u) void subscribeToPush(u.id)
+      }
     }
   }
 
