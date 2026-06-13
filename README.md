@@ -78,9 +78,21 @@ build output is the static `dist/` directory.
 ### Cloud sync (optional)
 
 The app runs fully offline with no configuration. To enable cloud sync to
-Supabase, copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_ANON_KEY`, then apply the SQL migrations in
-[`supabase/migrations`](supabase/migrations).
+Supabase:
+
+1. Copy `.env.example` to `.env`; set `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+   (the publishable key), and `VITE_CHP_EMAIL_DOMAIN` (a real domain you control,
+   used only as a synthetic sign-in identity — no mail is sent).
+2. Apply the SQL migrations in [`supabase/migrations`](supabase/migrations)
+   (`0001` → `0002` → `0003`) via the Supabase SQL Editor.
+3. In **Supabase → Authentication → Email provider, turn OFF "Confirm email"** —
+   synthetic addresses can't receive confirmation mail.
+
+How sync auth works: each CHP logs in locally with phone + PIN, and the app
+transparently signs them into Supabase Auth (`<phone>@<domain>` + a PIN-derived
+password) when online. Row Level Security keys on the Supabase user id, and the
+sync layer maps each record's `chp_id` to it (`src/db/supabaseAuth.ts`,
+`src/db/sync.ts`). Offline, everything still works against the local store.
 
 ### AI guidance (optional)
 

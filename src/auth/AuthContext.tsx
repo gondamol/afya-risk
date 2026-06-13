@@ -8,8 +8,17 @@ import {
 } from 'react'
 import { db } from '../db/db'
 import { hashPin, newId, nowIso } from '../db/ids'
-import { enqueue } from '../db/sync'
+import { enqueue, flushSyncQueue } from '../db/sync'
+import { ensureCloudSession, signOutCloud } from '../db/supabaseAuth'
 import type { Role, User } from '../db/types'
+
+// Establish the Supabase session (when online/configured) and, on success,
+// drain the sync outbox. Fire-and-forget: never blocks the local login.
+function bridgeCloud(params: { phone: string; pin: string; role: Role; name: string }) {
+  void ensureCloudSession(params).then((uid) => {
+    if (uid) void flushSyncQueue()
+  })
+}
 
 interface AuthValue {
   user: User | null
@@ -59,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (hash !== u.pin_hash) return false
       localStorage.setItem(SESSION_KEY, u.id)
       setUser(u)
+      bridgeCloud({ phone, pin, role: u.role, name: u.name })
       return true
     }
 
@@ -86,12 +96,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       localStorage.setItem(SESSION_KEY, id)
       setUser(u)
+      bridgeCloud({ phone, pin: input.pin, role: input.role, name: input.name })
       return { ok: true }
     }
 
     function logout() {
       localStorage.removeItem(SESSION_KEY)
       setUser(null)
+      void signOutCloud()
     }
 
     return { user, ready, login, register, logout }

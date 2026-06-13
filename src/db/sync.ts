@@ -40,9 +40,33 @@ export interface FlushResult {
   error?: string
 }
 
+/**
+ * Remap a queued row to the cloud identity model: RLS keys on auth.uid(), so the
+ * synced `chp_id` (and the user row's own id) must be the Supabase user id, not
+ * our local id. Local data is untouched — only the outbound copy is rewritten.
+ */
+export function mapForCloud(
+  table: SyncTable,
+  row: Record<string, unknown>,
+  cloudUserId: string,
+): Record<string, unknown> {
+  if (table === 'users') return { ...row, id: cloudUserId }
+  if (table === 'community_members' || table === 'assessments') {
+    return { ...row, chp_id: cloudUserId }
+  }
+  return row
+}
+
 /** Push all pending queue rows to Supabase. Safe to call repeatedly. */
 export async function flushSyncQueue(): Promise<FlushResult> {
   if (!isSupabaseConfigured || !supabase || !isOnline()) {
+    return { pushed: 0, remaining: await pendingCount(), skipped: true }
+  }
+
+  // Sync requires a Supabase session (RLS); skip until the CHP is cloud-authed.
+  const { currentCloudUserId } = await import('./supabaseAuth')
+  const cloudUserId = await currentCloudUserId()
+  if (!cloudUserId) {
     return { pushed: 0, remaining: await pendingCount(), skipped: true }
   }
 
@@ -51,7 +75,7 @@ export async function flushSyncQueue(): Promise<FlushResult> {
 
   for (const item of pending) {
     try {
-      const payload = JSON.parse(item.payload)
+      const payload = mapForCloud(item.table_name, JSON.parse(item.payload), cloudUserId)
       const { error } = await supabase.from(item.table_name).upsert(payload)
       if (error) {
         return {
