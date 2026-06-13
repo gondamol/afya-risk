@@ -1,6 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Layout } from '../components/Layout'
+import { publicAuthAvailable } from '../auth/publicAuth'
+import { usePublicSession } from '../auth/usePublicSession'
 import { followupStatus } from '../db/longitudinal'
 import { listSelfScreens } from '../db/selfScreen'
 import type { RiskBand } from '../scoring/perCondition'
@@ -28,6 +30,7 @@ export function SelfHome() {
   const { t } = useI18n()
   const navigate = useNavigate()
   const history = useLiveQuery(() => listSelfScreens(), [], [])
+  const { user } = usePublicSession()
 
   const latest = history?.[0]
   const due = latest ? followupStatus(latest.next_screen_at) : 'none'
@@ -91,6 +94,19 @@ export function SelfHome() {
           <span className="text-xs text-gray-500">{t('library_card_sub')}</span>
         </Link>
       </div>
+
+      {publicAuthAvailable() ? (
+        <Link
+          to="/screen/account"
+          className="mt-4 flex items-center gap-3 rounded-xl border border-brand/30 bg-brand/5 px-4 py-3 active:bg-brand/10"
+        >
+          <span className="text-xl">{user ? '✅' : '☁️'}</span>
+          <span className="flex-1 text-sm font-semibold text-brand">
+            {user ? t('self_acct_synced_as', { email: user.email ?? '' }) : t('self_acct_cta')}
+          </span>
+          <span className="text-gray-400">→</span>
+        </Link>
+      ) : null}
 
       <Link to="/login" className="mt-6 block text-center text-sm font-semibold text-brand">
         {t('self_chp_login')}

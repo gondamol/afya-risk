@@ -15,6 +15,7 @@ import { PublicLibrary } from './pages/PublicLibrary'
 import { PublicTopic } from './pages/PublicTopic'
 import { Register } from './pages/Register'
 import { Saved } from './pages/Saved'
+import { SelfAccount } from './pages/SelfAccount'
 import { SelfHome } from './pages/SelfHome'
 import { SelfResult } from './pages/SelfResult'
 import { SelfScreen } from './pages/SelfScreen'
@@ -36,6 +37,7 @@ export default function App() {
       <Route path="/library" element={<PublicLibrary />} />
       <Route path="/library/:topicId" element={<PublicTopic />} />
       <Route path="/coach" element={<Coach />} />
+      <Route path="/screen/account" element={<SelfAccount />} />
       <Route path="/" element={<Protected><Dashboard /></Protected>} />
       <Route path="/find" element={<Protected><Find /></Protected>} />
       <Route path="/assess" element={<Protected><Assess /></Protected>} />

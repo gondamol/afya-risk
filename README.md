@@ -84,9 +84,25 @@ Supabase:
    (the publishable key), and `VITE_CHP_EMAIL_DOMAIN` (a real domain you control,
    used only as a synthetic sign-in identity — no mail is sent).
 2. Apply the SQL migrations in [`supabase/migrations`](supabase/migrations)
-   (`0001` → `0002` → … → `0008`, in order) via the Supabase SQL Editor.
+   (`0001` → `0002` → … → `0009`, in order) via the Supabase SQL Editor.
 3. In **Supabase → Authentication → Email provider, turn OFF "Confirm email"** —
    synthetic addresses can't receive confirmation mail.
+
+### Public self-screening accounts (optional)
+
+The public self-screening app (`/screen`) works fully **local-only** with no
+account. To let consumers **create an account** (real email + password) so their
+self-screens back up and sync across devices:
+
+1. Apply migration `0009_self_screens.sql` (adds the per-user `self_screens`
+   table with strict Row Level Security: `user_id = auth.uid()`).
+2. In **Supabase → Authentication → Email**, enable email sign-ups. If you leave
+   **"Confirm email" ON**, the app shows a "check your email" step on sign-up; if
+   OFF, sign-up signs the person straight in.
+
+Public accounts use the same Supabase Auth pool as CHPs but never touch CHP or
+community-member data — RLS scopes each consumer to their own rows. With Supabase
+unconfigured, the account UI is hidden and self-screens stay on the device.
 
 How sync auth works: each CHP logs in locally with phone + PIN, and the app
 transparently signs them into Supabase Auth (`<phone>@<domain>` + a PIN-derived
