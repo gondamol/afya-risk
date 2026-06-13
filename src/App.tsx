@@ -10,6 +10,9 @@ import { Login } from './pages/Login'
 import { MemberDetail } from './pages/MemberDetail'
 import { MemberList } from './pages/MemberList'
 import { More } from './pages/More'
+import { Coach } from './pages/Coach'
+import { PublicLibrary } from './pages/PublicLibrary'
+import { PublicTopic } from './pages/PublicTopic'
 import { Register } from './pages/Register'
 import { Saved } from './pages/Saved'
 import { SelfHome } from './pages/SelfHome'
@@ -30,6 +33,9 @@ export default function App() {
       <Route path="/screen" element={<SelfHome />} />
       <Route path="/screen/new" element={<SelfScreen />} />
       <Route path="/screen/result/:id" element={<SelfResult />} />
+      <Route path="/library" element={<PublicLibrary />} />
+      <Route path="/library/:topicId" element={<PublicTopic />} />
+      <Route path="/coach" element={<Coach />} />
       <Route path="/" element={<Protected><Dashboard /></Protected>} />
       <Route path="/find" element={<Protected><Find /></Protected>} />
       <Route path="/assess" element={<Protected><Assess /></Protected>} />

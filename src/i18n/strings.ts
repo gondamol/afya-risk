@@ -660,6 +660,44 @@ export const STRINGS = {
   },
   self_screen_again: { en: 'Do a new check', sw: 'Fanya uchunguzi mpya' },
   self_view_history: { en: 'View my history', sw: 'Ona historia yangu' },
+  self_learn_title: { en: 'Learn more', sw: 'Jifunze zaidi' },
+  self_ask_coach: { en: 'Ask the health coach', sw: 'Uliza kocha wa afya' },
+
+  // --- Public education library ---
+  library_title: { en: 'Health library', sw: 'Maktaba ya afya' },
+  library_subtitle: {
+    en: 'Simple, evidence-based guides on diabetes, blood pressure, and healthy living.',
+    sw: 'Miongozo rahisi yenye ushahidi kuhusu kisukari, shinikizo la damu, na maisha bora.',
+  },
+  library_card_sub: { en: 'Guides & tips', sw: 'Miongozo na vidokezo' },
+
+  // --- Public AI coach ---
+  coach_title: { en: 'Health coach', sw: 'Kocha wa afya' },
+  coach_card_sub: { en: 'Ask anything', sw: 'Uliza chochote' },
+  coach_intro: {
+    en: 'I can help you prevent, control, or reverse diabetes and high blood pressure with practical steps. I am not a doctor — for diagnosis and medicine, see a health worker.',
+    sw: 'Naweza kukusaidia kuzuia, kudhibiti, au kupunguza kisukari na shinikizo la damu kwa hatua za vitendo. Mimi si daktari — kwa utambuzi na dawa, muone mhudumu wa afya.',
+  },
+  coach_try: { en: 'Try asking', sw: 'Jaribu kuuliza' },
+  coach_q_lower_sugar: { en: 'How can I lower my blood sugar?', sw: 'Naweza kupunguzaje sukari yangu ya damu?' },
+  coach_q_lower_bp: { en: 'How do I lower my blood pressure?', sw: 'Naweza kupunguzaje shinikizo langu la damu?' },
+  coach_q_reverse: { en: 'Can I reverse early diabetes?', sw: 'Naweza kurudisha nyuma kisukari cha mapema?' },
+  coach_q_exercise: { en: 'What exercise is best for me?', sw: 'Mazoezi gani ni bora kwangu?' },
+  coach_placeholder: { en: 'Type your question…', sw: 'Andika swali lako…' },
+  coach_send: { en: 'Send', sw: 'Tuma' },
+  coach_thinking: { en: 'Coach is thinking…', sw: 'Kocha anafikiri…' },
+  coach_disclaimer: {
+    en: 'General guidance, not a diagnosis. In an emergency, go to the nearest facility.',
+    sw: 'Mwongozo wa jumla, si utambuzi. Wakati wa dharura, nenda kituo cha karibu.',
+  },
+  coach_emergency: {
+    en: 'This could be an emergency. Please go to the nearest health facility or call for help right now. Do not wait.',
+    sw: 'Hii inaweza kuwa dharura. Tafadhali nenda kituo cha afya cha karibu au omba msaada sasa hivi. Usisubiri.',
+  },
+  coach_offline_help: {
+    en: 'I cannot reach the coach right now. Meanwhile: cut salt, sugar and fried food, walk 30 minutes most days, avoid tobacco, and check the Health library for step-by-step guides. See a health worker if you feel unwell.',
+    sw: 'Siwezi kumfikia kocha sasa. Wakati huu: punguza chumvi, sukari na vyakula vya kukaanga, tembea dakika 30 siku nyingi, epuka tumbaku, na angalia Maktaba ya afya kwa miongozo. Muone mhudumu wa afya ukijihisi vibaya.',
+  },
 
   // --- Supervisor cohort ---
   sup_cohort: { en: 'Cohort (followed over time)', sw: 'Kundi (linalofuatiliwa)' },

@@ -79,6 +79,19 @@ export function SelfHome() {
         <p className="mt-8 text-center text-sm text-gray-500">{t('self_no_history')}</p>
       )}
 
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <Link to="/coach" className="card flex flex-col items-start gap-1 active:bg-gray-50">
+          <span className="text-2xl">💬</span>
+          <span className="font-bold">{t('coach_title')}</span>
+          <span className="text-xs text-gray-500">{t('coach_card_sub')}</span>
+        </Link>
+        <Link to="/library" className="card flex flex-col items-start gap-1 active:bg-gray-50">
+          <span className="text-2xl">📚</span>
+          <span className="font-bold">{t('library_title')}</span>
+          <span className="text-xs text-gray-500">{t('library_card_sub')}</span>
+        </Link>
+      </div>
+
       <Link to="/login" className="mt-6 block text-center text-sm font-semibold text-brand">
         {t('self_chp_login')}
       </Link>
