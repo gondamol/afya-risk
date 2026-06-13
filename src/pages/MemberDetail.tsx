@@ -6,7 +6,10 @@ import { Trajectory } from '../components/Trajectory'
 import { db } from '../db/db'
 import { ageFromDob } from '../db/ids'
 import { daysUntil, followupStatus, memberNextFollowup } from '../db/longitudinal'
+import { careStage, isBpControlled, isUncontrolledOnTreatment } from '../db/careCascade'
 import { hasAnyComplication } from '../db/outcomes'
+import type { CareStage } from '../db/careCascade'
+import type { StringKey } from '../i18n/strings'
 import { deleteAssessment, deleteMember } from '../db/repo'
 import { flushSyncQueue } from '../db/sync'
 import type { Assessment } from '../db/types'
@@ -89,6 +92,8 @@ export function MemberDetail() {
 
       <FollowupBanner assessments={assessments} />
 
+      <CareStatus assessments={assessments} />
+
       <Trajectory assessments={assessments} />
 
       <h3 className="mb-2 font-bold">{t('result_title')}</h3>
@@ -163,6 +168,36 @@ function FollowupBanner({ assessments }: { assessments: Assessment[] }) {
   )
 }
 
+const CARE_STAGE_KEY: Record<CareStage, StringKey> = {
+  screened: 'cascade_screened',
+  referred: 'cascade_referred',
+  linked: 'cascade_linked',
+  treated: 'cascade_treated',
+  controlled: 'cascade_controlled',
+}
+
+/** Where this person sits in the care cascade, plus an "uncontrolled — review"
+ *  warning when they are on treatment but not yet controlled. */
+function CareStatus({ assessments }: { assessments: Assessment[] }) {
+  const { t } = useI18n()
+  if (assessments.length === 0) return null
+  const stage = careStage(assessments)
+  const uncontrolled = isUncontrolledOnTreatment(assessments)
+  return (
+    <div className="mb-4">
+      <div className="flex items-center justify-between rounded-xl bg-gray-100 px-4 py-2 text-sm">
+        <span className="text-gray-600">{t('care_stage_label')}</span>
+        <span className="font-bold text-brand">{t(CARE_STAGE_KEY[stage])}</span>
+      </div>
+      {uncontrolled ? (
+        <p className="mt-2 rounded-xl bg-risk-red px-4 py-3 text-sm font-semibold text-white">
+          ⚠ {t('control_uncontrolled_banner')}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
 /** Compact clinical-outcome chips for a single visit. */
 function OutcomeBadges({ assessment }: { assessment: Assessment }) {
   const { t } = useI18n()
@@ -172,6 +207,14 @@ function OutcomeBadges({ assessment }: { assessment: Assessment }) {
   if (o.confirmedDiabetes) chips.push({ key: 'dm', label: t('badge_dm'), cls: 'bg-brand/10 text-brand' })
   if (o.confirmedHypertension)
     chips.push({ key: 'htn', label: t('badge_htn'), cls: 'bg-brand/10 text-brand' })
+  if (o.referralCompleted)
+    chips.push({ key: 'linked', label: t('badge_linked'), cls: 'bg-brand/10 text-brand' })
+  // Derived BP control, shown only for someone on BP treatment with a measured BP.
+  if (o.onBpMeds) {
+    const bp = isBpControlled(assessment)
+    if (bp === true) chips.push({ key: 'bpok', label: t('badge_controlled'), cls: 'bg-risk-green/15 text-risk-green' })
+    if (bp === false) chips.push({ key: 'bpno', label: t('badge_uncontrolled'), cls: 'bg-risk-red/10 text-risk-red' })
+  }
   if (hasAnyComplication(o.complications))
     chips.push({ key: 'comp', label: t('badge_complication'), cls: 'bg-risk-red/10 text-risk-red' })
   if (o.diabetesRemission || o.htnRemission)

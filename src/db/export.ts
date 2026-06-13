@@ -4,6 +4,7 @@
 // (Kenya DPA 2019 / GDPR). Study ID is the sole linkage key.
 
 import { db } from './db'
+import { isBpControlled } from './careCascade'
 import type { Ward } from './types'
 
 const COLUMNS = [
@@ -25,6 +26,7 @@ const COLUMNS = [
   'waist_cm',
   'referral_made',
   'referral_facility',
+  'referral_completed',
   // Comprehensive risk factors (de-identified, behavioural & contextual).
   'fruit_veg_daily',
   'sugary_drinks',
@@ -46,6 +48,8 @@ const COLUMNS = [
   'on_diabetes_meds',
   'on_bp_meds',
   'adherence',
+  'diabetes_controlled',
+  'bp_controlled',
   'comp_renal',
   'comp_eye',
   'comp_foot',
@@ -98,6 +102,7 @@ export async function buildAssessmentsCsv(): Promise<string> {
       waist_cm: a.waist_cm,
       referral_made: a.referral_made,
       referral_facility: a.referral_facility,
+      referral_completed: oc.referralCompleted,
       fruit_veg_daily: rf.fruitVegDaily,
       sugary_drinks: rf.sugaryDrinks,
       added_salt: rf.addedSalt,
@@ -117,6 +122,8 @@ export async function buildAssessmentsCsv(): Promise<string> {
       on_diabetes_meds: oc.onDiabetesMeds,
       on_bp_meds: oc.onBpMeds,
       adherence: oc.adherence,
+      diabetes_controlled: oc.diabetesControlled,
+      bp_controlled: isBpControlled(a),
       comp_renal: comp.renal,
       comp_eye: comp.eye,
       comp_foot: comp.foot,

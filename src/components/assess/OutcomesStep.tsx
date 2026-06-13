@@ -65,6 +65,17 @@ export function OutcomesStep({ state, set, onNext, onBack }: Props) {
         </select>
       </Question>
 
+      <Heading>{t('oc_linkage_heading')}</Heading>
+      <p className="mb-2 -mt-1 text-sm text-gray-500">{t('oc_linkage_hint')}</p>
+      <Question label={t('oc_referral_completed')}>
+        <YesNo value={oc.referralCompleted ?? null} onChange={(v) => setOc({ referralCompleted: v })} />
+      </Question>
+      {oc.confirmedDiabetes || oc.onDiabetesMeds ? (
+        <Question label={t('oc_dm_controlled')}>
+          <YesNo value={oc.diabetesControlled ?? null} onChange={(v) => setOc({ diabetesControlled: v })} />
+        </Question>
+      ) : null}
+
       <Heading>{t('oc_comp_heading')}</Heading>
       <p className="mb-2 -mt-1 text-sm text-gray-500">{t('oc_comp_hint')}</p>
       <div className="mb-5 grid grid-cols-2 gap-2">

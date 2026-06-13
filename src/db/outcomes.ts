@@ -19,10 +19,16 @@ export interface Outcomes {
   // --- Confirmed diagnoses (clinician-confirmed, distinct from the risk score) ---
   confirmedDiabetes?: boolean
   confirmedHypertension?: boolean
+  // --- Linkage to care (did the referral lead to facility contact?) ---
+  referralCompleted?: boolean
   // --- Medication & adherence ---
   onDiabetesMeds?: boolean
   onBpMeds?: boolean
   adherence?: Adherence
+  // --- Control (BP control is DERIVED from measured BP, not stored here; this
+  //     is the clinician-reported diabetes-control flag, since glucose/HbA1c is
+  //     not captured at the community level) ---
+  diabetesControlled?: boolean
   // --- Complications ---
   complications?: Complications
   // --- Remission (explicit clinician/CHP flag — the dashboards count only this) ---
@@ -44,9 +50,11 @@ export function hasAnyOutcome(o?: Outcomes): boolean {
   return (
     o.confirmedDiabetes != null ||
     o.confirmedHypertension != null ||
+    o.referralCompleted != null ||
     o.onDiabetesMeds != null ||
     o.onBpMeds != null ||
     o.adherence != null ||
+    o.diabetesControlled != null ||
     o.diabetesRemission != null ||
     o.htnRemission != null ||
     hasAnyComplication(o.complications)

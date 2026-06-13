@@ -4,6 +4,7 @@ import { Layout } from '../components/Layout'
 import { db } from '../db/db'
 import { downloadAssessmentsCsv } from '../db/export'
 import { followupStatus, isInRemission, memberNextFollowup, riskTrend } from '../db/longitudinal'
+import { cascadeCounts } from '../db/careCascade'
 import { hasAnyComplication } from '../db/outcomes'
 import type { Assessment } from '../db/types'
 import { useI18n } from '../i18n/I18nContext'
@@ -47,6 +48,9 @@ export function SupervisorDashboard() {
     const remission = histories.filter((h) => isInRemission(h)).length
     const complications = latest.filter((a) => hasAnyComplication(a.outcomes?.complications)).length
 
+    // Care cascade: screened → referred → linked → on treatment → controlled.
+    const cascade = cascadeCounts(histories)
+
     const byWard = new Map<string, { total: number; high: number; elevated: number }>()
     for (const a of latest) {
       const wid = memberWard.get(a.member_id) ?? ''
@@ -71,6 +75,7 @@ export function SupervisorDashboard() {
       dueCount,
       remission,
       complications,
+      cascade,
     }
   }, [])
 
@@ -103,6 +108,21 @@ export function SupervisorDashboard() {
         <Stat label={t('sup_complications')} value={stats?.complications ?? 0} tone="text-risk-red" />
       </div>
 
+      <h3 className="mb-2 mt-6 font-bold">{t('cascade_title')}</h3>
+      <div className="card space-y-2">
+        <CascadeBar label={t('cascade_screened')} value={stats?.cascade.screened ?? 0} total={stats?.cascade.screened ?? 0} />
+        <CascadeBar label={t('cascade_referred')} value={stats?.cascade.referred ?? 0} total={stats?.cascade.screened ?? 0} />
+        <CascadeBar label={t('cascade_linked')} value={stats?.cascade.linked ?? 0} total={stats?.cascade.screened ?? 0} />
+        <CascadeBar label={t('cascade_treated')} value={stats?.cascade.treated ?? 0} total={stats?.cascade.screened ?? 0} />
+        <CascadeBar label={t('cascade_controlled')} value={stats?.cascade.controlled ?? 0} total={stats?.cascade.screened ?? 0} tone="bg-risk-green" />
+        {stats && stats.cascade.bpControlRate != null ? (
+          <p className="pt-1 text-sm text-gray-600">
+            {t('bp_control_rate')}:{' '}
+            <span className="font-bold text-brand">{Math.round(stats.cascade.bpControlRate * 100)}%</span>
+          </p>
+        ) : null}
+      </div>
+
       <h3 className="mb-2 mt-6 font-bold">{t('sup_by_ward')}</h3>
       <ul className="space-y-2">
         {stats?.byWard.map(([ward, row]) => (
@@ -120,6 +140,32 @@ export function SupervisorDashboard() {
         ⬇ {exporting ? t('loading') : t('export_csv')}
       </button>
     </Layout>
+  )
+}
+
+/** One horizontal bar in the care-cascade funnel, widthed by share of screened. */
+function CascadeBar({
+  label,
+  value,
+  total,
+  tone = 'bg-brand',
+}: {
+  label: string
+  value: number
+  total: number
+  tone?: string
+}) {
+  const pct = total > 0 ? Math.round((value / total) * 100) : 0
+  return (
+    <div>
+      <div className="flex items-center justify-between text-sm">
+        <span className="font-semibold text-gray-700">{label}</span>
+        <span className="text-gray-600">{value}</span>
+      </div>
+      <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-gray-200">
+        <div className={`h-full rounded-full ${tone}`} style={{ width: `${pct}%` }} />
+      </div>
+    </div>
   )
 }
 

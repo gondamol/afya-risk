@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { Layout } from '../components/Layout'
 import { db } from '../db/db'
 import { followupStatus, memberNextFollowup } from '../db/longitudinal'
+import { isUncontrolledOnTreatment, needsLinkage } from '../db/careCascade'
 import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
 import type { StringKey } from '../i18n/strings'
@@ -44,6 +45,21 @@ export function Dashboard() {
     }
     const latestArr = [...latest.values()]
 
+    // Full per-member histories drive the care-cascade worklists.
+    const byMember = new Map<string, (typeof assessments)[number][]>()
+    for (const a of assessments) {
+      const arr = byMember.get(a.member_id) ?? []
+      arr.push(a)
+      byMember.set(a.member_id, arr)
+    }
+    const worklist = (predicate: (h: typeof assessments) => boolean) =>
+      [...byMember.entries()]
+        .filter(([, h]) => predicate(h))
+        .map(([member_id]) => ({ member_id, study_id: studyById.get(member_id) ?? '—' }))
+        .slice(0, 8)
+    const linkage = worklist(needsLinkage)
+    const uncontrolled = worklist(isUncontrolledOnTreatment)
+
     const recent = [...assessments]
       .sort((a, b) => b.assessment_date.localeCompare(a.assessment_date))
       .slice(0, 5)
@@ -68,6 +84,8 @@ export function Dashboard() {
       elevated: latestArr.filter((a) => a.combined_risk_level === 'elevated').length,
       recent,
       due,
+      linkage,
+      uncontrolled,
     }
   }, [user?.id, isChp])
 
@@ -116,6 +134,22 @@ export function Dashboard() {
         </section>
       ) : null}
 
+      {/* Care-cascade worklists */}
+      {data && data.uncontrolled.length > 0 ? (
+        <Worklist
+          title={`⚠ ${t('dash_uncontrolled')}`}
+          items={data.uncontrolled}
+          dotClass="bg-risk-red"
+        />
+      ) : null}
+      {data && data.linkage.length > 0 ? (
+        <Worklist
+          title={`↗ ${t('dash_confirm_linkage')}`}
+          items={data.linkage}
+          dotClass="bg-risk-orange"
+        />
+      ) : null}
+
       {/* Recent screenings */}
       <div className="mt-6 flex items-center justify-between">
         <h2 className="font-bold">{t('recent_screenings')}</h2>
@@ -158,6 +192,34 @@ export function Dashboard() {
         </Link>
       ) : null}
     </Layout>
+  )
+}
+
+/** A compact, tappable list of members needing a specific cascade action. */
+function Worklist({
+  title,
+  items,
+  dotClass,
+}: {
+  title: string
+  items: { member_id: string; study_id: string }[]
+  dotClass: string
+}) {
+  return (
+    <section className="mt-6">
+      <h2 className="mb-2 font-bold">{title}</h2>
+      <ul className="space-y-2">
+        {items.map((d) => (
+          <li key={d.member_id}>
+            <Link to={`/member/${d.member_id}`} className="card flex items-center gap-3">
+              <span className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${dotClass}`} />
+              <span className="flex-1 font-semibold">{d.study_id}</span>
+              <span className="text-gray-400">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
