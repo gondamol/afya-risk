@@ -246,6 +246,11 @@ export const STRINGS = {
   sup_referrals: { en: 'Referrals made', sw: 'Rufaa zilizotolewa' },
   sup_by_ward: { en: 'By ward', sw: 'Kwa wadi' },
   export_csv: { en: 'Export CSV (de-identified)', sw: 'Hamisha CSV (bila vitambulisho)' },
+  export_fhir: { en: 'Export FHIR bundle', sw: 'Hamisha kifurushi cha FHIR' },
+  export_fhir_hint: {
+    en: 'FHIR R4 (study ID only) — for eCHIS / DHIS2 / health-record integration.',
+    sw: 'FHIR R4 (kitambulisho cha utafiti pekee) — kwa muunganisho wa eCHIS / DHIS2 / rekodi za afya.',
+  },
   active_chps: { en: 'Active CHPs', sw: 'CHP wanaofanya kazi' },
 
   // --- Lifestyle & context (comprehensive risk factors) ---

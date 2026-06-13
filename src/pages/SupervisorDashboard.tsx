@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Layout } from '../components/Layout'
 import { db } from '../db/db'
 import { downloadAssessmentsCsv } from '../db/export'
+import { downloadFhirBundle } from '../db/fhir'
 import { followupStatus, isInRemission, memberNextFollowup, riskTrend } from '../db/longitudinal'
 import { cascadeCounts } from '../db/careCascade'
 import { hasAnyComplication } from '../db/outcomes'
@@ -12,6 +13,7 @@ import { useI18n } from '../i18n/I18nContext'
 export function SupervisorDashboard() {
   const { t } = useI18n()
   const [exporting, setExporting] = useState(false)
+  const [exportingFhir, setExportingFhir] = useState(false)
 
   const stats = useLiveQuery(async () => {
     const [assessments, members, wards, users] = await Promise.all([
@@ -88,6 +90,15 @@ export function SupervisorDashboard() {
     }
   }
 
+  async function onExportFhir() {
+    setExportingFhir(true)
+    try {
+      await downloadFhirBundle()
+    } finally {
+      setExportingFhir(false)
+    }
+  }
+
   return (
     <Layout title={t('supervisor_view')}>
       <div className="grid grid-cols-2 gap-3">
@@ -139,6 +150,10 @@ export function SupervisorDashboard() {
       <button className="btn-primary mt-6 w-full" onClick={onExport} disabled={exporting}>
         ⬇ {exporting ? t('loading') : t('export_csv')}
       </button>
+      <button className="btn-secondary mt-3 w-full" onClick={onExportFhir} disabled={exportingFhir}>
+        ⬇ {exportingFhir ? t('loading') : t('export_fhir')}
+      </button>
+      <p className="mt-2 text-center text-xs text-gray-500">{t('export_fhir_hint')}</p>
     </Layout>
   )
 }
