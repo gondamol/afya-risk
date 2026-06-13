@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useAuth } from '../auth/AuthContext'
 import { Layout } from '../components/Layout'
 import { db } from '../db/db'
+import { findMembers } from '../db/repo'
 import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
 
@@ -18,31 +19,29 @@ export function MemberList() {
   const { user } = useAuth()
   const [q, setQ] = useState('')
 
-  // Members for this CHP, each annotated with their latest combined-risk level.
-  const rows = useLiveQuery(async () => {
+  // Members for this CHP matching the query (cord/name/phone/national ID), each
+  // annotated with their latest combined-risk level. Search runs over local PII
+  // too, which never leaves the device.
+  const filtered = useLiveQuery(async () => {
     if (!user) return []
-    const members = await db.members.where('chp_id').equals(user.id).reverse().sortBy('created_at')
+    const found = await findMembers(user.id, q)
     return Promise.all(
-      members.map(async (m) => {
+      found.map(async ({ member }) => {
         const latest = await db.assessments
           .where('member_id')
-          .equals(m.id)
+          .equals(member.id)
           .reverse()
           .sortBy('assessment_date')
-        return { member: m, level: latest[0]?.combined_risk_level, count: latest.length }
+        return { member, level: latest[0]?.combined_risk_level, count: latest.length }
       }),
     )
-  }, [user?.id])
-
-  const filtered = (rows ?? []).filter((r) =>
-    r.member.study_id.toLowerCase().includes(q.toLowerCase()),
-  )
+  }, [user?.id, q]) ?? []
 
   return (
     <Layout title={t('my_members')} tabs>
       <input
         className="field mb-4"
-        placeholder={t('study_id')}
+        placeholder={t('search_any_id')}
         value={q}
         onChange={(e) => setQ(e.target.value)}
       />
@@ -67,7 +66,7 @@ export function MemberList() {
         </ul>
       )}
 
-      <Link to="/assess" className="btn-primary mt-6 w-full">
+      <Link to="/find" className="btn-primary mt-6 w-full">
         ➕ {t('new_assessment')}
       </Link>
     </Layout>

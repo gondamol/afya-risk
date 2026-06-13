@@ -71,6 +71,9 @@ export function MemberDetail() {
               {ageFromDob(member.dob)} {t('q_age').toLowerCase()}
             </p>
             {pii?.phone ? <p className="text-sm text-gray-600">{pii.phone}</p> : null}
+            {pii?.national_id ? (
+              <p className="text-sm text-gray-600">{t('national_id')}: {pii.national_id}</p>
+            ) : null}
           </div>
           {canEdit ? (
             <Link to={`/member/${member.id}/edit`} className="min-h-tap font-semibold text-brand">

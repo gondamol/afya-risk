@@ -31,7 +31,7 @@ export function TabBar() {
         <div className="flex justify-center">
           <button
             type="button"
-            onClick={() => navigate('/assess')}
+            onClick={() => navigate('/find')}
             aria-label={t('nav_screen')}
             className="mb-1 flex h-14 w-14 -translate-y-3 flex-col items-center justify-center rounded-full bg-brand text-white shadow-lg active:scale-95"
           >

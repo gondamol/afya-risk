@@ -9,6 +9,7 @@ export interface WizardState {
   study_id: string
   name: string
   phone: string
+  national_id: string
   dob: string
   sex: Sex | ''
   ward_id: string
@@ -42,6 +43,7 @@ export const emptyWizard: WizardState = {
   study_id: '',
   name: '',
   phone: '',
+  national_id: '',
   dob: '',
   sex: '',
   ward_id: '',

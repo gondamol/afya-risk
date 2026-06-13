@@ -13,7 +13,7 @@ export function Saved() {
         </div>
         <p className="text-xl font-bold">{t('saved_ok')}</p>
       </div>
-      <Link to="/assess" className="btn-primary mt-10 w-full">
+      <Link to="/find" className="btn-primary mt-10 w-full">
         {t('new_assessment')}
       </Link>
       <Link to="/" className="btn-secondary mt-3 w-full">
