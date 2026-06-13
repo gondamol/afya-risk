@@ -103,9 +103,33 @@ export const STRINGS = {
   cloud_up_to_date: { en: 'Everything is synced.', sw: 'Kila kitu kimepakiwa.' },
   cloud_error_msg: { en: 'Sync error: {msg}', sw: 'Hitilafu ya upakiaji: {msg}' },
 
+  // --- Find / repeat-visit gate ---
+  find_person: { en: 'Find or add a person', sw: 'Tafuta au ongeza mtu' },
+  find_intro: {
+    en: 'Search by cord, name, phone, or national ID. Found them? Open to add a new visit. New person? Register below.',
+    sw: 'Tafuta kwa kodi, jina, simu, au kitambulisho. Umempata? Fungua kuongeza ziara mpya. Mtu mpya? Sajili hapa chini.',
+  },
+  search_any_id: {
+    en: 'Cord, name, phone, or national ID…',
+    sw: 'Kodi, jina, simu, au kitambulisho…',
+  },
+  existing_person: { en: 'Existing person', sw: 'Mtu aliyepo' },
+  no_match: {
+    en: 'No match. Register a new person below.',
+    sw: 'Hakuna anayelingana. Sajili mtu mpya hapa chini.',
+  },
+  register_new_person: { en: 'Register new person', sw: 'Sajili mtu mpya' },
+
   // --- Member registration ---
   register_member: { en: 'Register community member', sw: 'Sajili mwanajamii' },
   study_id: { en: 'Study ID', sw: 'Nambari ya utafiti' },
+  national_id: { en: 'National ID', sw: 'Kitambulisho cha taifa' },
+  regenerate: { en: 'New', sw: 'Mpya' },
+  interview_time: { en: 'Interview date & time', sw: 'Tarehe na saa ya mahojiano' },
+  interview_time_hint: {
+    en: 'Defaults to now. Change it if you are entering a visit done earlier.',
+    sw: 'Imewekwa sasa. Ibadilishe ikiwa unaingiza ziara iliyofanyika awali.',
+  },
   dob: { en: 'Date of birth', sw: 'Tarehe ya kuzaliwa' },
   sex: { en: 'Sex', sw: 'Jinsia' },
   consent_title: { en: 'Consent', sw: 'Ridhaa' },

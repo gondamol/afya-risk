@@ -23,6 +23,8 @@ export interface NewMemberInput {
   ward_id: string | null
   name: string
   phone: string | null
+  /** National ID — local-only PII, never synced/exported. */
+  national_id?: string | null
   gps_lat?: number | null
   gps_lng?: number | null
   consented: boolean
@@ -42,7 +44,12 @@ export async function createMember(input: NewMemberInput): Promise<CommunityMemb
     consent_at: input.consented ? nowIso() : null,
     created_at: nowIso(),
   }
-  const pii: MemberPii = { member_id: id, name: input.name, phone: input.phone }
+  const pii: MemberPii = {
+    member_id: id,
+    name: input.name,
+    phone: input.phone,
+    national_id: input.national_id ?? null,
+  }
 
   await db.transaction('rw', db.members, db.memberPii, db.syncQueue, async () => {
     await db.members.add(member)
@@ -68,14 +75,19 @@ export interface NewAssessmentInput {
   referral_made: boolean
   referral_facility: string | null
   risk_factors?: RiskFactors
+  /** Interview time captured by the CHP (editable, may be backdated for a
+   *  paper-recorded visit). Defaults to now. Distinct from `created_at`, the
+   *  audit time the record was actually saved on the device. */
+  assessment_date?: string
 }
 
 export async function saveAssessment(input: NewAssessmentInput): Promise<Assessment> {
   const id = newId()
+  const { assessment_date, ...rest } = input
   const assessment: Assessment = {
     id,
-    ...input,
-    assessment_date: nowIso(),
+    ...rest,
+    assessment_date: assessment_date ?? nowIso(),
     instrument_version: INSTRUMENT_VERSION,
     created_at: nowIso(),
   }
@@ -88,6 +100,34 @@ export async function saveAssessment(input: NewAssessmentInput): Promise<Assessm
 
 export function listMembersByChp(chpId: string): Promise<CommunityMember[]> {
   return db.members.where('chp_id').equals(chpId).reverse().sortBy('created_at')
+}
+
+export interface MemberSearchHit {
+  member: CommunityMember
+  pii: MemberPii | undefined
+}
+
+/**
+ * Find a returning person across visits by ANY identifier — study id ("cord"),
+ * name, phone, or national ID — within this CHP's roster. Case-insensitive
+ * substring match. PII is read locally only (it never leaves the device), so
+ * search works fully offline. An empty query returns the whole roster.
+ */
+export async function findMembers(chpId: string, query: string): Promise<MemberSearchHit[]> {
+  const members = await db.members
+    .where('chp_id')
+    .equals(chpId)
+    .reverse()
+    .sortBy('created_at')
+  const hits = await Promise.all(
+    members.map(async (member) => ({ member, pii: await db.memberPii.get(member.id) })),
+  )
+  const q = query.trim().toLowerCase()
+  if (!q) return hits
+  return hits.filter(({ member, pii }) =>
+    [member.study_id, pii?.name, pii?.phone, pii?.national_id]
+      .some((v) => v != null && v.toLowerCase().includes(q)),
+  )
 }
 
 export function listAssessmentsByMember(memberId: string): Promise<Assessment[]> {
@@ -105,6 +145,7 @@ export interface MemberPatch {
   ward_id?: string | null
   name?: string
   phone?: string | null
+  national_id?: string | null
 }
 
 /** Edit a member's details (e.g. fix a duplicate study id). Re-queues an
@@ -126,6 +167,8 @@ export async function updateMember(id: string, patch: MemberPatch): Promise<void
       member_id: id,
       name: patch.name ?? pii?.name ?? '',
       phone: patch.phone !== undefined ? patch.phone : (pii?.phone ?? null),
+      national_id:
+        patch.national_id !== undefined ? patch.national_id : (pii?.national_id ?? null),
     })
     await enqueue('community_members', id, updated)
   })

@@ -46,6 +46,9 @@ export interface MemberPii {
   member_id: string
   name: string
   phone: string | null
+  /** National ID — a direct identifier; local-only, never synced or exported.
+   *  Used (with phone) to find a returning person across visits. */
+  national_id?: string | null
 }
 
 export interface Assessment {

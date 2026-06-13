@@ -70,7 +70,7 @@ export function Dashboard() {
       </div>
 
       {/* Primary action */}
-      <Link to="/assess" className="btn-primary mt-4 w-full text-base">
+      <Link to="/find" className="btn-primary mt-4 w-full text-base">
         ＋ {t('new_assessment')}
       </Link>
 

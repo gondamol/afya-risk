@@ -16,6 +16,7 @@ export function EditMember() {
   const [study_id, setStudyId] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [nationalId, setNationalId] = useState('')
   const [dob, setDob] = useState('')
   const [sex, setSex] = useState<Sex | ''>('')
   const [wardId, setWardId] = useState('')
@@ -35,6 +36,7 @@ export function EditMember() {
       if (pii) {
         setName(pii.name)
         setPhone(pii.phone ?? '')
+        setNationalId(pii.national_id ?? '')
       }
       setLoaded(true)
     })()
@@ -46,6 +48,7 @@ export function EditMember() {
       study_id: study_id.trim(),
       name,
       phone: phone || null,
+      national_id: nationalId || null,
       dob,
       sex: (sex || 'male') as Sex,
       ward_id: wardId || null,
@@ -66,6 +69,9 @@ export function EditMember() {
 
       <label className="label" htmlFor="ph">{t('phone')}</label>
       <input id="ph" type="tel" className="field mb-4" value={phone} onChange={(e) => setPhone(e.target.value)} />
+
+      <label className="label" htmlFor="nid">{t('national_id')}</label>
+      <input id="nid" inputMode="numeric" className="field mb-4" value={nationalId} onChange={(e) => setNationalId(e.target.value)} />
 
       <label className="label" htmlFor="dob">{t('dob')}</label>
       <input

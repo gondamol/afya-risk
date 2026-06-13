@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useAuth } from '../../auth/AuthContext'
 import { guidanceEngine } from '../../ai/guidance'
 import { enrichGuidance, type LlmResult } from '../../ai/llm'
-import { ageFromDob } from '../../db/ids'
+import { ageFromDob, localInputToIso, nowLocalInput } from '../../db/ids'
 import { createMember, saveAssessment } from '../../db/repo'
 import { normaliseRiskFactors } from '../../db/riskFactors'
 import { useI18n } from '../../i18n/I18nContext'
@@ -57,6 +57,9 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
   const { t, lang } = useI18n()
   const { user } = useAuth()
   const [busy, setBusy] = useState(false)
+  // Interview time — defaults to now, editable so a paper-recorded visit can be
+  // entered with its true date/time. Stored as the assessment's date.
+  const [interviewAt, setInterviewAt] = useState(() => nowLocalInput())
   const [aiBusy, setAiBusy] = useState(false)
   const [aiResult, setAiResult] = useState<LlmResult | null>(null)
   const [question, setQuestion] = useState('')
@@ -121,6 +124,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
           ward_id: state.ward_id || null,
           name: state.name,
           phone: state.phone || null,
+          national_id: state.national_id || null,
           gps_lat: state.gps_lat,
           gps_lng: state.gps_lng,
           consented: state.consented,
@@ -143,6 +147,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
         referral_made: state.referral_made,
         referral_facility: state.referral_facility || null,
         risk_factors: normaliseRiskFactors(state.riskFactors),
+        assessment_date: localInputToIso(interviewAt),
       })
       onSaved()
     } finally {
@@ -275,6 +280,21 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
           </p>
         ) : null}
       </section>
+
+      <div className="card mt-4">
+        <label className="label" htmlFor="interview-time">
+          🕒 {t('interview_time')}
+        </label>
+        <input
+          id="interview-time"
+          type="datetime-local"
+          className="field"
+          value={interviewAt}
+          max={nowLocalInput()}
+          onChange={(e) => setInterviewAt(e.target.value)}
+        />
+        <p className="mt-1 text-xs text-gray-500">{t('interview_time_hint')}</p>
+      </div>
 
       <div className="card mt-4">
         <label className="flex items-center gap-3">

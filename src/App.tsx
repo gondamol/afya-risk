@@ -3,6 +3,7 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 import { Assess } from './pages/Assess'
 import { Dashboard } from './pages/Dashboard'
 import { EditMember } from './pages/EditMember'
+import { Find } from './pages/Find'
 import { Learn } from './pages/Learn'
 import { LearnTopic } from './pages/LearnTopic'
 import { Login } from './pages/Login'
@@ -23,6 +24,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/" element={<Protected><Dashboard /></Protected>} />
+      <Route path="/find" element={<Protected><Find /></Protected>} />
       <Route path="/assess" element={<Protected><Assess /></Protected>} />
       <Route path="/assess/:memberId" element={<Protected><Assess /></Protected>} />
       <Route path="/saved" element={<Protected><Saved /></Protected>} />

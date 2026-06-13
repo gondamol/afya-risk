@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../../db/db'
+import { generateStudyId } from '../../db/ids'
 import { useI18n } from '../../i18n/I18nContext'
 import type { Sex } from '../../scoring/types'
 import { Question } from './Controls'
@@ -16,6 +18,15 @@ interface Props {
 export function MemberStep({ state, set, onNext }: Props) {
   const { t } = useI18n()
   const wards = useLiveQuery(() => db.wards.toArray(), [], [])
+  const wardName = wards?.find((w) => w.id === state.ward_id)?.name
+
+  // Auto-assign a study id ("cord") for a brand-new registration. The CHP can
+  // regenerate it or type a pre-printed card number instead.
+  useEffect(() => {
+    if (state.study_id.trim() === '') set({ study_id: generateStudyId(wardName) })
+    // Only on first mount — never overwrite a typed/generated id.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const canProceed =
     state.study_id.trim() !== '' &&
@@ -33,12 +44,21 @@ export function MemberStep({ state, set, onNext }: Props) {
   return (
     <div>
       <Question label={t('study_id')}>
-        <input
-          className="field"
-          value={state.study_id}
-          onChange={(e) => set({ study_id: e.target.value })}
-          required
-        />
+        <div className="flex gap-2">
+          <input
+            className="field flex-1"
+            value={state.study_id}
+            onChange={(e) => set({ study_id: e.target.value })}
+            required
+          />
+          <button
+            type="button"
+            className="btn-secondary whitespace-nowrap px-3"
+            onClick={() => set({ study_id: generateStudyId(wardName) })}
+          >
+            🔄 {t('regenerate')}
+          </button>
+        </div>
       </Question>
 
       <Question label={`${t('full_name')} (PII)`}>
@@ -52,6 +72,15 @@ export function MemberStep({ state, set, onNext }: Props) {
           inputMode="tel"
           value={state.phone}
           onChange={(e) => set({ phone: e.target.value })}
+        />
+      </Question>
+
+      <Question label={`${t('national_id')} (PII)`}>
+        <input
+          className="field"
+          inputMode="numeric"
+          value={state.national_id}
+          onChange={(e) => set({ national_id: e.target.value })}
         />
       </Question>
 
