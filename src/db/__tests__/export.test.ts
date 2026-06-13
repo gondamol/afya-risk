@@ -36,11 +36,18 @@ describe('buildAssessmentsCsv — de-identification', () => {
       age_at_assessment: 56,
       referral_made: true,
       referral_facility: 'Siaya County Referral',
+      risk_factors: { alcohol: 'weekly', insurance: 'none', residenceType: 'urban' },
     })
 
     const csv = await buildAssessmentsCsv()
-    expect(csv).toContain('STUDY-042')
-    expect(csv).toContain('elevated')
+    const [header, row] = csv.trim().split('\n')
+    expect(header).toContain('study_id')
+    expect(header).toContain('alcohol')
+    expect(header).toContain('insurance')
+    expect(header).toContain('migrated_rural_to_urban')
+    expect(row).toContain('STUDY-042')
+    expect(row).toContain('elevated')
+    expect(row).toContain('weekly') // captured risk factor
     expect(csv).not.toContain('Asha Otieno')
     expect(csv).not.toContain('0712345678')
     // One header + one data row.

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Layout } from '../components/Layout'
 import { CvdStep } from '../components/assess/CvdStep'
 import { FindriscStep } from '../components/assess/FindriscStep'
+import { LifestyleStep } from '../components/assess/LifestyleStep'
 import { MemberStep } from '../components/assess/MemberStep'
 import { ResultStep } from '../components/assess/ResultStep'
 import { emptyWizard, type WizardState } from '../components/assess/types'
@@ -10,9 +11,15 @@ import { db } from '../db/db'
 import { useI18n } from '../i18n/I18nContext'
 import type { Sex } from '../scoring/types'
 
-type Step = 0 | 1 | 2 | 3
+type Step = 0 | 1 | 2 | 3 | 4
 
-const TITLES = ['register_member', 'findrisc_title', 'cvd_title', 'result_title'] as const
+const TITLES = [
+  'register_member',
+  'findrisc_title',
+  'cvd_title',
+  'lifestyle_title',
+  'result_title',
+] as const
 
 export function Assess() {
   const { t } = useI18n()
@@ -58,10 +65,13 @@ export function Assess() {
       )}
       {step === 2 && <CvdStep state={state} set={set} onNext={() => go(3)} onBack={() => go(1)} />}
       {step === 3 && (
+        <LifestyleStep state={state} set={set} onNext={() => go(4)} onBack={() => go(2)} />
+      )}
+      {step === 4 && (
         <ResultStep
           state={state}
           set={set}
-          onBack={() => go(2)}
+          onBack={() => go(3)}
           onSaved={() => navigate('/saved')}
         />
       )}
@@ -72,7 +82,7 @@ export function Assess() {
 function StepDots({ step }: { step: number }) {
   return (
     <div className="mb-4 flex justify-center gap-2">
-      {[0, 1, 2, 3].map((i) => (
+      {[0, 1, 2, 3, 4].map((i) => (
         <span
           key={i}
           className={`h-2 w-8 rounded-full ${i <= step ? 'bg-brand' : 'bg-gray-300'}`}

@@ -10,6 +10,7 @@
 // core. Both implement the GuidanceProvider interface.
 
 import type { StringKey } from '../i18n/strings'
+import type { RiskFactors } from '../db/riskFactors'
 import type {
   CombinedRiskLevel,
   CvdColour,
@@ -59,6 +60,8 @@ export interface GuidanceContext {
   htnCategory?: HtnCategory
   isCrisis: boolean
   combinedLevel: CombinedRiskLevel
+  /** Optional comprehensive risk factors — refine and add guidance when present. */
+  riskFactors?: RiskFactors
 }
 
 export interface GuidanceProvider {

@@ -85,6 +85,37 @@ describe('guidance engine — personalisation', () => {
     expect(ids({ ...base, hasDiabetes: true })).toContain('diabetes_care')
   })
 
+  it('poor diet raises the diet item priority above its universal baseline', () => {
+    const plain = guidanceEngine.advise(base).find((i) => i.id === 'diet')!
+    const poor = guidanceEngine
+      .advise({ ...base, riskFactors: { sugaryDrinks: 'daily', addedSalt: true } })
+      .find((i) => i.id === 'diet')!
+    expect(poor.priority).toBeGreaterThan(plain.priority)
+    expect(poor.rationale).toBe('diet:poor')
+  })
+
+  it('insufficient activity sharpens the activity item', () => {
+    const item = guidanceEngine
+      .advise({ ...base, riskFactors: { meetsActivity: false } })
+      .find((i) => i.id === 'activity')!
+    expect(item.rationale).toBe('activity:insufficient')
+    expect(item.priority).toBeGreaterThan(40)
+  })
+
+  it('regular alcohol adds an alcohol item; none does not', () => {
+    expect(ids({ ...base, riskFactors: { alcohol: 'daily' } })).toContain('alcohol')
+    expect(ids({ ...base, riskFactors: { alcohol: 'none' } })).not.toContain('alcohol')
+  })
+
+  it('uninsured at-risk person is nudged toward SHA; low-risk is not', () => {
+    expect(
+      ids({ ...base, combinedLevel: 'elevated', riskFactors: { insurance: 'none' } }),
+    ).toContain('insurance')
+    expect(
+      ids({ ...base, combinedLevel: 'low', riskFactors: { insurance: 'none' } }),
+    ).not.toContain('insurance')
+  })
+
   it('every item carries an explainable rationale and i18n keys', () => {
     for (const i of guidanceEngine.advise({ ...base, isSmoker: true, findriscRefer: true })) {
       expect(i.rationale).toMatch(/.+:.+/)

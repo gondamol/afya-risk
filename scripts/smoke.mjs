@@ -95,6 +95,21 @@ try {
   await clickText('Endelea')
   log('cvd step done')
 
+  // Lifestyle & context step (all optional) — capture a couple, then continue.
+  await page.waitForFunction(() => document.body.textContent.includes('Maisha na mazingira'))
+  await page.evaluate(() => {
+    const setNative = (el, proto, val) => {
+      Object.getOwnPropertyDescriptor(proto.prototype, 'value').set.call(el, val)
+      el.dispatchEvent(new Event('input', { bubbles: true }))
+      el.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+    // Set the first <select> (sugary drinks) to "daily" to exercise persistence.
+    const sel = document.querySelector('main select.field')
+    if (sel) setNative(sel, window.HTMLSelectElement, 'daily')
+  })
+  await clickText('Endelea')
+  log('lifestyle step done')
+
   // Result
   await page.waitForFunction(() => document.body.textContent.includes('HATARI KUBWA'))
   const body = await page.evaluate(() => document.body.textContent)

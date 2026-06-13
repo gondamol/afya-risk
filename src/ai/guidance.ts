@@ -148,25 +148,58 @@ export class RuleBasedGuidance implements GuidanceProvider {
       })
     }
 
-    // --- Universal lifestyle levers (always relevant for prevention) ---
+    // --- Lifestyle levers — sharpened by captured risk factors when present ---
+    const rf = ctx.riskFactors
+    const poorDiet =
+      rf?.fruitVegDaily === false ||
+      rf?.sugaryDrinks === 'daily' ||
+      rf?.addedSalt === true ||
+      rf?.friedProcessed === 'daily'
     add({
       id: 'diet',
       category: 'diet',
-      priority: 35,
+      priority: poorDiet ? 48 : 35, // data-justified diet advice ranks higher
       titleKey: 'g_diet_title',
       messageKey: 'g_diet_msg',
       modifiable: true,
-      rationale: 'universal:diet',
+      rationale: poorDiet ? 'diet:poor' : 'universal:diet',
     })
+
+    const inactive = rf?.meetsActivity === false
     add({
       id: 'activity',
       category: 'activity',
-      priority: 30,
+      priority: inactive ? 47 : 30,
       titleKey: 'g_activity_title',
       messageKey: 'g_activity_msg',
       modifiable: true,
-      rationale: 'universal:activity',
+      rationale: inactive ? 'activity:insufficient' : 'universal:activity',
     })
+
+    if (rf?.alcohol === 'weekly' || rf?.alcohol === 'daily') {
+      add({
+        id: 'alcohol',
+        category: 'diet',
+        priority: 46,
+        titleKey: 'g_alcohol_title',
+        messageKey: 'g_alcohol_msg',
+        modifiable: true,
+        rationale: `alcohol:${rf.alcohol}`,
+      })
+    }
+
+    // Financial protection — those at risk who lack cover face ongoing care costs.
+    if (ctx.combinedLevel !== 'low' && rf?.insurance === 'none') {
+      add({
+        id: 'insurance',
+        category: 'followup',
+        priority: 25,
+        titleKey: 'g_insurance_title',
+        messageKey: 'g_insurance_msg',
+        modifiable: true,
+        rationale: 'insurance:none',
+      })
+    }
 
     // --- Follow-up cadence keyed to combined level ---
     add(followUp(ctx))

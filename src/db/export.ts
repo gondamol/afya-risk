@@ -25,6 +25,21 @@ const COLUMNS = [
   'waist_cm',
   'referral_made',
   'referral_facility',
+  // Comprehensive risk factors (de-identified, behavioural & contextual).
+  'fruit_veg_daily',
+  'sugary_drinks',
+  'added_salt',
+  'fried_processed',
+  'meets_activity',
+  'alcohol',
+  'tobacco_type',
+  'education',
+  'income_band',
+  'insurance',
+  'food_security',
+  'residence_type',
+  'born_residence_type',
+  'migrated_rural_to_urban',
   'instrument_version',
 ] as const
 
@@ -47,6 +62,7 @@ export async function buildAssessmentsCsv(): Promise<string> {
   const rows = assessments.map((a) => {
     const m = memberById.get(a.member_id)
     const w = m?.ward_id ? wardById.get(m.ward_id) : undefined
+    const rf = a.risk_factors ?? {}
     return {
       study_id: m?.study_id ?? '',
       ward: w?.name ?? '',
@@ -66,6 +82,20 @@ export async function buildAssessmentsCsv(): Promise<string> {
       waist_cm: a.waist_cm,
       referral_made: a.referral_made,
       referral_facility: a.referral_facility,
+      fruit_veg_daily: rf.fruitVegDaily,
+      sugary_drinks: rf.sugaryDrinks,
+      added_salt: rf.addedSalt,
+      fried_processed: rf.friedProcessed,
+      meets_activity: rf.meetsActivity,
+      alcohol: rf.alcohol,
+      tobacco_type: rf.tobaccoType,
+      education: rf.education,
+      income_band: rf.incomeBand,
+      insurance: rf.insurance,
+      food_security: rf.foodSecurity,
+      residence_type: rf.residenceType,
+      born_residence_type: rf.bornResidenceType,
+      migrated_rural_to_urban: rf.migratedRuralToUrban,
       instrument_version: a.instrument_version,
     }
   })

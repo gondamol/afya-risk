@@ -113,6 +113,22 @@ export function assessmentToFhirBundle(a: Assessment, studyId: string) {
     })
   }
 
+  // Comprehensive risk factors — one Observation per captured field. Uses a
+  // local coding system; full LOINC/SNOMED mapping is a later step.
+  if (a.risk_factors) {
+    for (const [key, value] of Object.entries(a.risk_factors)) {
+      if (value === undefined || value === null || value === '') continue
+      obs.push({
+        resourceType: 'Observation',
+        status: 'final',
+        code: { coding: [{ system: 'urn:afya-risk:risk-factor', code: key, display: key }] },
+        subject,
+        effectiveDateTime: when,
+        valueString: String(value),
+      })
+    }
+  }
+
   return {
     resourceType: 'Bundle' as const,
     type: 'collection' as const,

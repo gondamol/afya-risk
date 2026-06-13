@@ -3,6 +3,7 @@ import { useAuth } from '../../auth/AuthContext'
 import { guidanceEngine } from '../../ai/guidance'
 import { ageFromDob } from '../../db/ids'
 import { createMember, saveAssessment } from '../../db/repo'
+import { normaliseRiskFactors } from '../../db/riskFactors'
 import { useI18n } from '../../i18n/I18nContext'
 import type { StringKey } from '../../i18n/strings'
 import { scoreCvd } from '../../scoring/cvd'
@@ -96,6 +97,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
       htnCategory: htn?.category,
       isCrisis: htn?.isCrisis ?? false,
       combinedLevel: combined.level,
+      riskFactors: state.riskFactors,
     })
 
     return { sex, age, bmi, waist, sbp, dbp, findrisc, cvd, htn, combined, guidance }
@@ -136,6 +138,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
         age_at_assessment: computed.age,
         referral_made: state.referral_made,
         referral_facility: state.referral_facility || null,
+        risk_factors: normaliseRiskFactors(state.riskFactors),
       })
       onSaved()
     } finally {

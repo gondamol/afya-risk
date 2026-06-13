@@ -12,6 +12,7 @@ import {
   type MemberPii,
   type Ward,
 } from './types'
+import type { RiskFactors } from './riskFactors'
 import type { CombinedRiskLevel, CvdColour, Sex } from '../scoring/types'
 
 export interface NewMemberInput {
@@ -66,6 +67,7 @@ export interface NewAssessmentInput {
   age_at_assessment: number
   referral_made: boolean
   referral_facility: string | null
+  risk_factors?: RiskFactors
 }
 
 export async function saveAssessment(input: NewAssessmentInput): Promise<Assessment> {

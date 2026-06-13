@@ -4,6 +4,7 @@
 // exported — exports carry the study_id only (Kenya DPA 2019 / GDPR).
 
 import type { CombinedRiskLevel, CvdColour, Sex } from '../scoring/types'
+import type { RiskFactors } from './riskFactors'
 
 export type Role = 'chp' | 'supervisor' | 'admin'
 
@@ -65,6 +66,8 @@ export interface Assessment {
   combined_risk_level: CombinedRiskLevel
   referral_made: boolean
   referral_facility: string | null
+  /** Optional comprehensive risk-factor snapshot (WHO STEPS + determinants). */
+  risk_factors?: RiskFactors
   created_at: string
 }
 
