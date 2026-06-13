@@ -22,16 +22,16 @@ describe('supabaseAuth — synthetic credentials', () => {
 describe('mapForCloud — identity mapping for RLS', () => {
   const uid = 'auth-uid-123'
 
-  it('rewrites the users row id to the Supabase uid', () => {
-    expect(mapForCloud('users', { id: 'local-1', phone: '0700000001', role: 'chp' }, uid)).toEqual({
-      id: uid,
-      phone: '0700000001',
-      role: 'chp',
-    })
+  it('rewrites the users row id to the Supabase uid and nulls ward_id', () => {
+    expect(
+      mapForCloud('users', { id: 'local-1', phone: '0700000001', role: 'chp', ward_id: 'w-local' }, uid),
+    ).toEqual({ id: uid, phone: '0700000001', role: 'chp', ward_id: null })
   })
 
-  it('rewrites chp_id on members and assessments to the Supabase uid', () => {
-    expect(mapForCloud('community_members', { id: 'm1', chp_id: 'local-1' }, uid).chp_id).toBe(uid)
+  it('rewrites chp_id (and nulls member ward_id) to the Supabase uid', () => {
+    const m = mapForCloud('community_members', { id: 'm1', chp_id: 'local-1', ward_id: 'w-local' }, uid)
+    expect(m.chp_id).toBe(uid)
+    expect(m.ward_id).toBeNull()
     expect(mapForCloud('assessments', { id: 'a1', chp_id: 'local-1', member_id: 'm1' }, uid)).toEqual({
       id: 'a1',
       chp_id: uid,

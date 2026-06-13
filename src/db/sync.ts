@@ -85,10 +85,12 @@ export function mapForCloud(
   row: Record<string, unknown>,
   cloudUserId: string,
 ): Record<string, unknown> {
-  if (table === 'users') return { ...row, id: cloudUserId }
-  if (table === 'community_members' || table === 'assessments') {
-    return { ...row, chp_id: cloudUserId }
-  }
+  // ward_id references a per-device local wards table that isn't synced, so we
+  // null it on cloud writes to avoid a dangling foreign key. (Canonical,
+  // server-side ward sync is a separate follow-up.) The column is nullable.
+  if (table === 'users') return { ...row, id: cloudUserId, ward_id: null }
+  if (table === 'community_members') return { ...row, chp_id: cloudUserId, ward_id: null }
+  if (table === 'assessments') return { ...row, chp_id: cloudUserId }
   return row
 }
 
