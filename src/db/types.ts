@@ -1,0 +1,82 @@
+// Database entity types. These mirror the Supabase SQL schema 1:1 so the
+// same records sync cleanly. PII (name, phone of community members) lives in
+// a SEPARATE table (MemberPii) that never leaves the device and is never
+// exported — exports carry the study_id only (Kenya DPA 2019 / GDPR).
+
+import type { CombinedRiskLevel, CvdColour, Sex } from '../scoring/types'
+
+export type Role = 'chp' | 'supervisor' | 'admin'
+
+export interface Ward {
+  id: string
+  name: string
+  sub_county: string
+  county: string
+}
+
+export interface User {
+  id: string
+  phone: string
+  role: Role
+  ward_id: string | null
+  name: string
+  /** PBKDF2 hash of the login PIN (never store the raw PIN). */
+  pin_hash: string
+  created_at: string
+}
+
+export interface CommunityMember {
+  id: string
+  /** De-identified study identifier — the ONLY link used in exports. */
+  study_id: string
+  chp_id: string
+  /** Date of birth (ISO date). Age is derived at assessment time. */
+  dob: string
+  sex: Sex
+  ward_id: string | null
+  gps_lat: number | null
+  gps_lng: number | null
+  consent_at: string | null
+  created_at: string
+}
+
+/** Personally identifying information — kept local, never exported. */
+export interface MemberPii {
+  member_id: string
+  name: string
+  phone: string | null
+}
+
+export interface Assessment {
+  id: string
+  member_id: string
+  chp_id: string
+  assessment_date: string
+  instrument_version: string
+  findrisc_score: number
+  cvd_risk_colour: CvdColour
+  sbp: number | null
+  dbp: number | null
+  has_dm: boolean
+  is_smoker: boolean
+  bmi: number
+  waist_cm: number
+  age_at_assessment: number
+  combined_risk_level: CombinedRiskLevel
+  referral_made: boolean
+  referral_facility: string | null
+  created_at: string
+}
+
+/** Outbox row: any local write is queued here until pushed to the cloud. */
+export interface SyncQueueRow {
+  id: string
+  table_name: 'users' | 'community_members' | 'assessments' | 'wards'
+  row_id: string
+  payload: string // JSON of the row
+  created_at: string
+  synced_at: string | null
+}
+
+/** Version tag stored on every assessment for longitudinal comparability. */
+export const INSTRUMENT_VERSION = 'findrisc-ke-2023+who-ish-afre-fig4'
