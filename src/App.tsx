@@ -1,8 +1,22 @@
+import { Route, Routes } from 'react-router-dom'
+import { ProtectedRoute } from './components/ProtectedRoute'
+import { Dashboard } from './pages/Dashboard'
+import { Login } from './pages/Login'
+import { Register } from './pages/Register'
+
 export default function App() {
   return (
-    <main className="mx-auto max-w-md p-6">
-      <h1 className="text-2xl font-bold text-brand">Afya Risk</h1>
-      <p className="mt-2 text-gray-600">NCD screening for CHPs — scaffold.</p>
-    </main>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
   )
 }
