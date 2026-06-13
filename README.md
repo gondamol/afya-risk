@@ -35,6 +35,12 @@ scoring function. **No other cut-offs are used.**
   **study ID only**. Consent is recorded before any assessment.
 - **Interoperable** — assessment output is structured to be **FHIR R4
   `Observation`-compatible** (serialiser in `src/db/fhir.ts`).
+- **AI-assisted** — an explainable, offline rules engine (`src/ai/guidance.ts`)
+  turns each person's inputs into prioritised, personalised, bilingual guidance;
+  an optional server-side LLM layer (`api/guidance.ts`, Claude) enriches it when
+  online. Only **de-identified** clinical variables are sent — never name, phone,
+  study ID, DOB, or GPS (`src/ai/payload.ts`). When the LLM is unconfigured or
+  offline, the deterministic engine is the safety floor.
 
 ## Tech stack
 
@@ -75,6 +81,15 @@ The app runs fully offline with no configuration. To enable cloud sync to
 Supabase, copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_ANON_KEY`, then apply the SQL migrations in
 [`supabase/migrations`](supabase/migrations).
+
+### AI guidance (optional)
+
+The offline guidance engine always works. To enable the LLM enrichment layer,
+set `ANTHROPIC_API_KEY` (and optionally `LLM_MODEL`) in the **server** environment
+(e.g. Vercel project settings) — never with a `VITE_` prefix, so it stays out of
+the browser bundle. The serverless route `api/guidance.ts` receives only
+de-identified clinical variables. Unset → the route returns 503 and the app uses
+the offline engine.
 
 ## Field-test instructions
 

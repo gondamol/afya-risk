@@ -301,6 +301,24 @@ export const STRINGS = {
   g_followup_today: { en: 'Follow up today at a health facility.', sw: 'Fuatilia leo kituo cha afya.' },
   g_followup_week: { en: 'Follow up at a health facility this week.', sw: 'Fuatilia kituo cha afya wiki hii.' },
   g_followup_12m: { en: 'Re-screen in 12 months.', sw: 'Pima tena baada ya miezi 12.' },
+  // --- AI guidance (LLM layer) ---
+  ai_title: { en: 'AI guidance', sw: 'Ushauri wa AI' },
+  ai_get: { en: 'Get richer guidance', sw: 'Pata ushauri zaidi' },
+  ai_ask_placeholder: { en: 'Ask a question (optional)', sw: 'Uliza swali (si lazima)' },
+  ai_loading: { en: 'Thinking…', sw: 'Inafikiri…' },
+  ai_offline: {
+    en: 'AI guidance needs internet. The advice above applies offline.',
+    sw: 'Ushauri wa AI unahitaji intaneti. Ushauri hapo juu unatumika bila intaneti.',
+  },
+  ai_unavailable: {
+    en: 'AI guidance is not available right now. Use the advice above.',
+    sw: 'Ushauri wa AI haupatikani sasa. Tumia ushauri hapo juu.',
+  },
+  ai_disclaimer: {
+    en: 'AI-assisted advice for the CHP — not a diagnosis. Always use clinical judgement.',
+    sw: 'Ushauri wa AI kwa CHP — si utambuzi wa ugonjwa. Tumia busara ya kitaalamu.',
+  },
+
   g_keepup_title: { en: 'Keep it up', sw: 'Endelea hivyo' },
   g_keepup_msg: {
     en: 'Risk is low — healthy habits are working. Keep eating well and staying active.',

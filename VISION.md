@@ -233,7 +233,7 @@ NCD data is **sensitive personal data**. The platform is built to a high bar:
 | **0 — Screening MVP** | Offline FINDRISC + WHO CVD + BP triage, combined referral, CHP & supervisor views, de-identified export, PWA. | ✅ Built & tested |
 | **1 — Comprehensive capture** | Full WHO-STEPS-aligned risk-factor module + social/economic/mobility variables; consent & re-consent; richer member profile. | Next |
 | **2 — Longitudinal engine** | Scheduled follow-ups, trajectories, outcome & complication tracking, remission metrics; supervisor cohort dashboards. | |
-| **2.5 — Adaptive guidance (AI core)** | Explainable, offline rules engine that personalises "what information you need" from the inputs given; LLM enrichment when online. | 🛠️ Building now |
+| **2.5 — Adaptive guidance (AI core)** | Explainable, offline rules engine that personalises "what information you need" from the inputs given; LLM enrichment when online. | ✅ Built (offline engine + LLM layer) |
 | **3 — Education & public app** | Animated local-language CHP content; consumer self-screening + self-report + nudges + remission journeys; conversational AI assistant. | |
 | **4 — Integrations** | FHIR/DHIS2/eCHIS sync; Health Connect / Google Fit / Samsung Health & Bluetooth device ingestion. | |
 | **5 — Predictive & population AI** | Cohort-trained predictive/trajectory models, local recalibration, risk stratification, association discovery, county digital twin. | |

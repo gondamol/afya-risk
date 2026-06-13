@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useAuth } from '../../auth/AuthContext'
 import { guidanceEngine } from '../../ai/guidance'
+import { enrichGuidance, type LlmResult } from '../../ai/llm'
 import { ageFromDob } from '../../db/ids'
 import { createMember, saveAssessment } from '../../db/repo'
 import { normaliseRiskFactors } from '../../db/riskFactors'
@@ -53,9 +54,12 @@ interface Props {
 /** Step 4 — combined result: runs all instruments, shows the traffic-light
  *  with bilingual action messages, captures a referral, and persists. */
 export function ResultStep({ state, set, onBack, onSaved }: Props) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { user } = useAuth()
   const [busy, setBusy] = useState(false)
+  const [aiBusy, setAiBusy] = useState(false)
+  const [aiResult, setAiResult] = useState<LlmResult | null>(null)
+  const [question, setQuestion] = useState('')
 
   const computed = useMemo(() => {
     const sex = (state.sex || 'male') as Sex
@@ -150,6 +154,34 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
   const topGuidance = guidance.slice(0, 5)
   const URGENT = new Set(['emergency', 'referral', 'blood_pressure', 'glucose'])
 
+  async function handleAi() {
+    setAiBusy(true)
+    setAiResult(null)
+    const result = await enrichGuidance({
+      lang,
+      question,
+      ageYears: computed.age,
+      sex: computed.sex,
+      bmi: computed.bmi,
+      waistCm: computed.waist,
+      sbp: Number.isFinite(computed.sbp) ? computed.sbp : null,
+      dbp: computed.dbp,
+      isSmoker: state.isSmoker ?? false,
+      hasDiabetes: state.hasDiabetes ?? false,
+      onAntihypertensives: state.onAntihypertensives ?? false,
+      findriscScore: findrisc.score,
+      findriscBand: findrisc.band,
+      cvdColour: cvd.colour,
+      cvdRange: cvd.riskRange,
+      htnCategory: htn?.category ?? null,
+      combinedLevel: combined.level,
+      riskFactors: state.riskFactors,
+      offlineGuidance: guidance,
+    })
+    setAiResult(result)
+    setAiBusy(false)
+  }
+
   return (
     <div>
       <CombinedBanner
@@ -212,6 +244,36 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mt-5">
+        <h3 className="font-bold">✨ {t('ai_title')}</h3>
+        <input
+          className="field mt-2"
+          placeholder={t('ai_ask_placeholder')}
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+        />
+        <button
+          type="button"
+          className="btn-secondary mt-2 w-full"
+          onClick={() => void handleAi()}
+          disabled={aiBusy}
+        >
+          {aiBusy ? t('ai_loading') : t('ai_get')}
+        </button>
+
+        {aiResult?.ok ? (
+          <div className="card mt-3 whitespace-pre-line border-l-4 border-brand text-sm">
+            {aiResult.text}
+            <p className="mt-2 text-xs text-gray-400">{t('ai_disclaimer')}</p>
+          </div>
+        ) : null}
+        {aiResult && !aiResult.ok ? (
+          <p className="mt-2 text-sm text-gray-500">
+            {aiResult.reason === 'offline' ? t('ai_offline') : t('ai_unavailable')}
+          </p>
+        ) : null}
       </section>
 
       <div className="card mt-4">
