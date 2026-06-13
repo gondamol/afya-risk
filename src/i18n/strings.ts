@@ -253,6 +253,19 @@ export const STRINGS = {
   },
   active_chps: { en: 'Active CHPs', sw: 'CHP wanaofanya kazi' },
 
+  // --- DHIS2 / KHIS aggregate reporting (counts per ward only — no PII) ---
+  dhis2_push: { en: 'Push to KHIS (aggregate)', sw: 'Tuma KHIS (jumla)' },
+  dhis2_push_hint: {
+    en: 'Sends de-identified counts per ward to DHIS2/KHIS — no names or per-person data.',
+    sw: 'Hutuma idadi za jumla kwa kila wadi kwa DHIS2/KHIS — bila majina wala data ya mtu binafsi.',
+  },
+  dhis2_pushed: { en: 'Sent to KHIS ✓', sw: 'Imetumwa KHIS ✓' },
+  dhis2_err_offline: { en: 'Go online to push to KHIS', sw: 'Unganisha intaneti kutuma KHIS' },
+  dhis2_err_not_configured: { en: 'KHIS/DHIS2 is not enabled on this build', sw: 'KHIS/DHIS2 haijawashwa kwenye toleo hili' },
+  dhis2_err_unauthorized: { en: 'Sign in to cloud to push to KHIS', sw: 'Ingia kwenye wingu kutuma KHIS' },
+  dhis2_err_empty: { en: 'No data to send yet', sw: 'Hakuna data ya kutuma bado' },
+  dhis2_err_error: { en: 'Could not push to KHIS', sw: 'Imeshindwa kutuma KHIS' },
+
   // --- Lifestyle & context (comprehensive risk factors) ---
   lifestyle_title: { en: 'Lifestyle & context', sw: 'Maisha na mazingira' },
   lifestyle_subtitle: {
