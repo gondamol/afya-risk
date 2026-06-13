@@ -40,6 +40,20 @@ const COLUMNS = [
   'residence_type',
   'born_residence_type',
   'migrated_rural_to_urban',
+  // Longitudinal clinical outcomes (de-identified) + follow-up scheduling.
+  'confirmed_diabetes',
+  'confirmed_hypertension',
+  'on_diabetes_meds',
+  'on_bp_meds',
+  'adherence',
+  'comp_renal',
+  'comp_eye',
+  'comp_foot',
+  'comp_cardiac',
+  'comp_stroke',
+  'diabetes_remission',
+  'htn_remission',
+  'next_followup_at',
   'instrument_version',
 ] as const
 
@@ -63,6 +77,8 @@ export async function buildAssessmentsCsv(): Promise<string> {
     const m = memberById.get(a.member_id)
     const w = m?.ward_id ? wardById.get(m.ward_id) : undefined
     const rf = a.risk_factors ?? {}
+    const oc = a.outcomes ?? {}
+    const comp = oc.complications ?? {}
     return {
       study_id: m?.study_id ?? '',
       ward: w?.name ?? '',
@@ -96,6 +112,19 @@ export async function buildAssessmentsCsv(): Promise<string> {
       residence_type: rf.residenceType,
       born_residence_type: rf.bornResidenceType,
       migrated_rural_to_urban: rf.migratedRuralToUrban,
+      confirmed_diabetes: oc.confirmedDiabetes,
+      confirmed_hypertension: oc.confirmedHypertension,
+      on_diabetes_meds: oc.onDiabetesMeds,
+      on_bp_meds: oc.onBpMeds,
+      adherence: oc.adherence,
+      comp_renal: comp.renal,
+      comp_eye: comp.eye,
+      comp_foot: comp.foot,
+      comp_cardiac: comp.cardiac,
+      comp_stroke: comp.stroke,
+      diabetes_remission: oc.diabetesRemission,
+      htn_remission: oc.htnRemission,
+      next_followup_at: a.next_followup_at,
       instrument_version: a.instrument_version,
     }
   })

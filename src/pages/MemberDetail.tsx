@@ -2,10 +2,14 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useAuth } from '../auth/AuthContext'
 import { Layout } from '../components/Layout'
+import { Trajectory } from '../components/Trajectory'
 import { db } from '../db/db'
 import { ageFromDob } from '../db/ids'
+import { daysUntil, followupStatus, memberNextFollowup } from '../db/longitudinal'
+import { hasAnyComplication } from '../db/outcomes'
 import { deleteAssessment, deleteMember } from '../db/repo'
 import { flushSyncQueue } from '../db/sync'
+import type { Assessment } from '../db/types'
 import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
 
@@ -83,6 +87,10 @@ export function MemberDetail() {
         </div>
       </div>
 
+      <FollowupBanner assessments={assessments} />
+
+      <Trajectory assessments={assessments} />
+
       <h3 className="mb-2 font-bold">{t('result_title')}</h3>
       <ul className="space-y-2">
         {assessments.map((a) => (
@@ -92,6 +100,7 @@ export function MemberDetail() {
               <p className="font-semibold">
                 {t('diabetes_risk')}: {a.findrisc_score}/18
               </p>
+              <OutcomeBadges assessment={a} />
             </div>
             <div className="flex flex-col items-end gap-1">
               <span className={`rounded-full px-3 py-1 text-sm font-bold ${LEVEL_PILL[a.combined_risk_level]}`}>
@@ -125,5 +134,56 @@ export function MemberDetail() {
         </button>
       ) : null}
     </Layout>
+  )
+}
+
+/** Shows when the next visit is due, derived from the latest visit's risk level
+ *  (or the CHP's explicit override). */
+function FollowupBanner({ assessments }: { assessments: Assessment[] }) {
+  const { t } = useI18n()
+  const next = memberNextFollowup(assessments)
+  const status = followupStatus(next)
+  if (!next || status === 'none') return null
+  const date = next.slice(0, 10)
+  const styles: Record<string, string> = {
+    overdue: 'bg-risk-red text-white',
+    due_soon: 'bg-risk-orange text-white',
+    scheduled: 'bg-gray-100 text-gray-700',
+  }
+  const label =
+    status === 'overdue'
+      ? t('followup_overdue_by', { n: Math.abs(daysUntil(next)) })
+      : status === 'due_soon'
+        ? t('followup_due_soon', { date })
+        : t('followup_due_on', { date })
+  return (
+    <div className={`mb-4 rounded-xl px-4 py-3 text-sm font-semibold ${styles[status]}`}>
+      🔔 {label}
+    </div>
+  )
+}
+
+/** Compact clinical-outcome chips for a single visit. */
+function OutcomeBadges({ assessment }: { assessment: Assessment }) {
+  const { t } = useI18n()
+  const o = assessment.outcomes
+  if (!o) return null
+  const chips: { key: string; label: string; cls: string }[] = []
+  if (o.confirmedDiabetes) chips.push({ key: 'dm', label: t('badge_dm'), cls: 'bg-brand/10 text-brand' })
+  if (o.confirmedHypertension)
+    chips.push({ key: 'htn', label: t('badge_htn'), cls: 'bg-brand/10 text-brand' })
+  if (hasAnyComplication(o.complications))
+    chips.push({ key: 'comp', label: t('badge_complication'), cls: 'bg-risk-red/10 text-risk-red' })
+  if (o.diabetesRemission || o.htnRemission)
+    chips.push({ key: 'rem', label: t('badge_remission'), cls: 'bg-risk-green/15 text-risk-green' })
+  if (chips.length === 0) return null
+  return (
+    <div className="mt-1 flex flex-wrap gap-1">
+      {chips.map((c) => (
+        <span key={c.key} className={`rounded-full px-2 py-0.5 text-xs font-semibold ${c.cls}`}>
+          {c.label}
+        </span>
+      ))}
+    </div>
   )
 }

@@ -3,6 +3,9 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Layout } from '../components/Layout'
 import { db } from '../db/db'
 import { downloadAssessmentsCsv } from '../db/export'
+import { followupStatus, isInRemission, memberNextFollowup, riskTrend } from '../db/longitudinal'
+import { hasAnyComplication } from '../db/outcomes'
+import type { Assessment } from '../db/types'
 import { useI18n } from '../i18n/I18nContext'
 
 export function SupervisorDashboard() {
@@ -19,6 +22,15 @@ export function SupervisorDashboard() {
     const wardName = new Map(wards.map((w) => [w.id, w.name]))
     const memberWard = new Map(members.map((m) => [m.id, m.ward_id]))
 
+    // Group every visit by member for longitudinal (cohort) metrics.
+    const byMember = new Map<string, Assessment[]>()
+    for (const a of assessments) {
+      const arr = byMember.get(a.member_id) ?? []
+      arr.push(a)
+      byMember.set(a.member_id, arr)
+    }
+    const histories = [...byMember.values()]
+
     // Latest assessment per member drives the headline counts.
     const latestByMember = new Map<string, (typeof assessments)[number]>()
     for (const a of assessments) {
@@ -26,6 +38,14 @@ export function SupervisorDashboard() {
       if (!cur || a.assessment_date > cur.assessment_date) latestByMember.set(a.member_id, a)
     }
     const latest = [...latestByMember.values()]
+
+    // Cohort: people seen more than once and how their risk is trending.
+    const followed = histories.filter((h) => h.length >= 2)
+    const improved = followed.filter((h) => riskTrend(h) === 'improved').length
+    const worsened = followed.filter((h) => riskTrend(h) === 'worsened').length
+    const dueCount = histories.filter((h) => followupStatus(memberNextFollowup(h)) === 'overdue').length
+    const remission = histories.filter((h) => isInRemission(h)).length
+    const complications = latest.filter((a) => hasAnyComplication(a.outcomes?.complications)).length
 
     const byWard = new Map<string, { total: number; high: number; elevated: number }>()
     for (const a of latest) {
@@ -45,6 +65,12 @@ export function SupervisorDashboard() {
       referrals: assessments.filter((a) => a.referral_made).length,
       chps: users.filter((u) => u.role === 'chp').length,
       byWard: [...byWard.entries()].sort((a, b) => b[1].total - a[1].total),
+      followed: followed.length,
+      improved,
+      worsened,
+      dueCount,
+      remission,
+      complications,
     }
   }, [])
 
@@ -65,6 +91,16 @@ export function SupervisorDashboard() {
         <Stat label={t('sup_high_risk')} value={stats?.high ?? 0} tone="text-risk-red" />
         <Stat label={t('sup_elevated_risk')} value={stats?.elevated ?? 0} tone="text-risk-orange" />
         <Stat label={t('sup_referrals')} value={stats?.referrals ?? 0} />
+      </div>
+
+      <h3 className="mb-2 mt-6 font-bold">{t('sup_cohort')}</h3>
+      <div className="grid grid-cols-2 gap-3">
+        <Stat label={t('sup_followed')} value={stats?.followed ?? 0} />
+        <Stat label={t('sup_due')} value={stats?.dueCount ?? 0} tone="text-risk-orange" />
+        <Stat label={t('sup_improved')} value={stats?.improved ?? 0} tone="text-risk-green" />
+        <Stat label={t('sup_worsened')} value={stats?.worsened ?? 0} tone="text-risk-red" />
+        <Stat label={t('sup_remission')} value={stats?.remission ?? 0} tone="text-risk-green" />
+        <Stat label={t('sup_complications')} value={stats?.complications ?? 0} tone="text-risk-red" />
       </div>
 
       <h3 className="mb-2 mt-6 font-bold">{t('sup_by_ward')}</h3>

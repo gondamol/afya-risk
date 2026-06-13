@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react'
 import { useAuth } from '../../auth/AuthContext'
 import { guidanceEngine } from '../../ai/guidance'
 import { enrichGuidance, type LlmResult } from '../../ai/llm'
-import { ageFromDob, localInputToIso, nowLocalInput } from '../../db/ids'
+import { ageFromDob, isoToLocalInput, localInputToIso, nowLocalInput } from '../../db/ids'
+import { computeNextFollowup } from '../../db/longitudinal'
+import { normaliseOutcomes } from '../../db/outcomes'
 import { createMember, saveAssessment } from '../../db/repo'
 import { normaliseRiskFactors } from '../../db/riskFactors'
 import { useI18n } from '../../i18n/I18nContext'
@@ -60,6 +62,8 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
   // Interview time — defaults to now, editable so a paper-recorded visit can be
   // entered with its true date/time. Stored as the assessment's date.
   const [interviewAt, setInterviewAt] = useState(() => nowLocalInput())
+  // Next follow-up — tracks the risk-level default until the CHP overrides it.
+  const [followupOverride, setFollowupOverride] = useState<string | null>(null)
   const [aiBusy, setAiBusy] = useState(false)
   const [aiResult, setAiResult] = useState<LlmResult | null>(null)
   const [question, setQuestion] = useState('')
@@ -110,6 +114,13 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
     return { sex, age, bmi, waist, sbp, dbp, findrisc, cvd, htn, combined, guidance }
   }, [state])
 
+  // Default next-visit date follows the risk level and interview date until the
+  // CHP overrides it (low 12mo / elevated 3mo / high 1mo).
+  const followupDefault = isoToLocalInput(
+    computeNextFollowup(computed.combined.level, localInputToIso(interviewAt)),
+  )
+  const followupLocal = followupOverride ?? followupDefault
+
   async function handleSave() {
     if (!user) return
     setBusy(true)
@@ -147,6 +158,8 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
         referral_made: state.referral_made,
         referral_facility: state.referral_facility || null,
         risk_factors: normaliseRiskFactors(state.riskFactors),
+        outcomes: normaliseOutcomes(state.outcomes),
+        next_followup_at: localInputToIso(followupLocal),
         assessment_date: localInputToIso(interviewAt),
       })
       onSaved()
@@ -294,6 +307,18 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
           onChange={(e) => setInterviewAt(e.target.value)}
         />
         <p className="mt-1 text-xs text-gray-500">{t('interview_time_hint')}</p>
+
+        <label className="label mt-4" htmlFor="followup-date">
+          🔔 {t('next_followup')}
+        </label>
+        <input
+          id="followup-date"
+          type="date"
+          className="field"
+          value={followupLocal.slice(0, 10)}
+          onChange={(e) => setFollowupOverride(`${e.target.value}T09:00`)}
+        />
+        <p className="mt-1 text-xs text-gray-500">{t('followup_hint')}</p>
       </div>
 
       <div className="card mt-4">

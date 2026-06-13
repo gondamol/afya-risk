@@ -13,6 +13,7 @@ import {
   type Ward,
 } from './types'
 import type { RiskFactors } from './riskFactors'
+import type { Outcomes } from './outcomes'
 import type { CombinedRiskLevel, CvdColour, Sex } from '../scoring/types'
 
 export interface NewMemberInput {
@@ -75,6 +76,9 @@ export interface NewAssessmentInput {
   referral_made: boolean
   referral_facility: string | null
   risk_factors?: RiskFactors
+  outcomes?: Outcomes
+  /** When the next visit is due (CHP override or derived default). */
+  next_followup_at?: string | null
   /** Interview time captured by the CHP (editable, may be backdated for a
    *  paper-recorded visit). Defaults to now. Distinct from `created_at`, the
    *  audit time the record was actually saved on the device. */

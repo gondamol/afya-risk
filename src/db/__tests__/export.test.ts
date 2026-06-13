@@ -53,4 +53,55 @@ describe('buildAssessmentsCsv — de-identification', () => {
     // One header + one data row.
     expect(csv.trim().split('\n')).toHaveLength(2)
   })
+
+  it('includes de-identified clinical outcomes and the follow-up date', async () => {
+    const m = await createMember({
+      study_id: 'STUDY-099',
+      chp_id: 'chp1',
+      dob: '1965-01-01',
+      sex: 'male',
+      ward_id: null,
+      name: 'Outcome Person',
+      phone: null,
+      consented: true,
+    })
+    await saveAssessment({
+      member_id: m.id,
+      chp_id: 'chp1',
+      findrisc_score: 12,
+      cvd_risk_colour: 'orange',
+      combined_risk_level: 'high',
+      sbp: 160,
+      dbp: 100,
+      has_dm: true,
+      is_smoker: false,
+      bmi: 31,
+      waist_cm: 102,
+      age_at_assessment: 61,
+      referral_made: true,
+      referral_facility: null,
+      outcomes: {
+        confirmedDiabetes: true,
+        onDiabetesMeds: true,
+        adherence: 'poor',
+        complications: { foot: true },
+        htnRemission: true,
+      },
+      next_followup_at: '2026-07-13T09:00:00.000Z',
+    })
+
+    const csv = await buildAssessmentsCsv()
+    const [header, row] = csv.trim().split('\n')
+    expect(header).toContain('confirmed_diabetes')
+    expect(header).toContain('comp_foot')
+    expect(header).toContain('htn_remission')
+    expect(header).toContain('next_followup_at')
+    const cells = header.split(',')
+    const val = (col: string) => row.split(',')[cells.indexOf(col)]
+    expect(val('confirmed_diabetes')).toBe('true')
+    expect(val('adherence')).toBe('poor')
+    expect(val('comp_foot')).toBe('true')
+    expect(val('htn_remission')).toBe('true')
+    expect(val('next_followup_at')).toContain('2026-07-13')
+  })
 })

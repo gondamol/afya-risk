@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useAuth } from '../auth/AuthContext'
 import { Layout } from '../components/Layout'
 import { db } from '../db/db'
+import { followupStatus, memberNextFollowup } from '../db/longitudinal'
 import { findMembers } from '../db/repo'
 import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
@@ -32,7 +33,12 @@ export function MemberList() {
           .equals(member.id)
           .reverse()
           .sortBy('assessment_date')
-        return { member, level: latest[0]?.combined_risk_level, count: latest.length }
+        return {
+          member,
+          level: latest[0]?.combined_risk_level,
+          count: latest.length,
+          due: followupStatus(memberNextFollowup(latest)),
+        }
       }),
     )
   }, [user?.id, q]) ?? []
@@ -50,7 +56,7 @@ export function MemberList() {
         <p className="mt-8 text-center text-gray-500">{t('no_members')}</p>
       ) : (
         <ul className="space-y-2">
-          {filtered.map(({ member, level, count }) => (
+          {filtered.map(({ member, level, count, due }) => (
             <li key={member.id}>
               <Link to={`/member/${member.id}`} className="card flex items-center gap-3">
                 {level ? (
@@ -59,6 +65,11 @@ export function MemberList() {
                   <span className="h-3 w-3 flex-shrink-0 rounded-full bg-gray-300" />
                 )}
                 <span className="flex-1 font-semibold">{member.study_id}</span>
+                {due === 'overdue' ? (
+                  <span className="text-sm" title={t('followup_overdue')}>🔔</span>
+                ) : due === 'due_soon' ? (
+                  <span className="text-sm opacity-60" title={t('followup_due')}>🔔</span>
+                ) : null}
                 <span className="text-sm text-gray-500">{count}×</span>
               </Link>
             </li>

@@ -405,6 +405,81 @@ export const STRINGS = {
     en: 'Risk is low — healthy habits are working. Keep eating well and staying active.',
     sw: 'Hatari iko chini — tabia bora zinafanya kazi. Endelea kula vizuri na kufanya mazoezi.',
   },
+
+  // --- Clinical outcomes (longitudinal) ---
+  outcomes_title: { en: 'Clinical outcomes', sw: 'Matokeo ya kiafya' },
+  outcomes_subtitle: {
+    en: 'Optional — record confirmed diagnoses, medicines, complications, or remission. Builds the picture over time.',
+    sw: 'Si lazima — rekodi utambuzi uliothibitishwa, dawa, madhara, au kupona. Hujenga taswira kadiri muda unavyopita.',
+  },
+  oc_diag_heading: { en: 'Confirmed diagnoses', sw: 'Utambuzi uliothibitishwa' },
+  oc_confirmed_dm: {
+    en: 'Diagnosed with diabetes by a clinician?',
+    sw: 'Amegunduliwa na kisukari na daktari?',
+  },
+  oc_confirmed_htn: {
+    en: 'Diagnosed with hypertension by a clinician?',
+    sw: 'Amegunduliwa na shinikizo la damu na daktari?',
+  },
+  oc_meds_heading: { en: 'Medication & adherence', sw: 'Dawa na ufuataji' },
+  oc_on_dm_meds: { en: 'On diabetes medication?', sw: 'Anatumia dawa za kisukari?' },
+  oc_on_bp_meds: { en: 'On blood-pressure medication?', sw: 'Anatumia dawa za shinikizo?' },
+  oc_adherence: { en: 'Takes medicine as prescribed?', sw: 'Anatumia dawa kama alivyoelekezwa?' },
+  adh_good: { en: 'Good', sw: 'Vizuri' },
+  adh_poor: { en: 'Poor', sw: 'Hafifu' },
+  oc_comp_heading: { en: 'Complications', sw: 'Madhara' },
+  oc_comp_hint: { en: 'Tap any that apply.', sw: 'Gusa yanayohusika.' },
+  comp_renal: { en: 'Kidney', sw: 'Figo' },
+  comp_eye: { en: 'Eyes', sw: 'Macho' },
+  comp_foot: { en: 'Foot', sw: 'Mguu' },
+  comp_cardiac: { en: 'Heart', sw: 'Moyo' },
+  comp_stroke: { en: 'Stroke', sw: 'Kiharusi' },
+  oc_remission_heading: { en: 'Remission', sw: 'Kupona' },
+  oc_remission_hint: {
+    en: 'Mark only if a clinician confirms the condition is in remission.',
+    sw: 'Weka alama tu ikiwa daktari amethibitisha hali imepona.',
+  },
+  oc_dm_remission: { en: 'Diabetes in remission?', sw: 'Kisukari kimepona?' },
+  oc_htn_remission: { en: 'Hypertension in remission?', sw: 'Shinikizo limepona?' },
+
+  // --- Follow-up scheduling ---
+  next_followup: { en: 'Next follow-up date', sw: 'Tarehe ya ufuatiliaji ujao' },
+  followup_hint: {
+    en: 'Defaults from the risk level. Change it if a different date is agreed.',
+    sw: 'Imewekwa kulingana na kiwango cha hatari. Ibadilishe ikiwa tarehe nyingine imekubaliwa.',
+  },
+  followup_due_title: { en: 'Follow-ups due', sw: 'Ufuatiliaji unaohitajika' },
+  followup_overdue: { en: 'Overdue', sw: 'Imechelewa' },
+  followup_due: { en: 'Due soon', sw: 'Inakaribia' },
+  followup_overdue_by: { en: 'Overdue by {n} days', sw: 'Imechelewa siku {n}' },
+  followup_due_soon: { en: 'Due soon — {date}', sw: 'Inakaribia — {date}' },
+  followup_due_on: { en: 'Next visit due {date}', sw: 'Ziara ijayo {date}' },
+
+  // --- Trajectory (trends) ---
+  trends_title: { en: 'Trends over time', sw: 'Mwelekeo kwa muda' },
+  risk_timeline: { en: 'Risk over visits', sw: 'Hatari kwa kila ziara' },
+  trend_findrisc: { en: 'Diabetes score', sw: 'Alama ya kisukari' },
+  trend_bmi: { en: 'BMI', sw: 'BMI' },
+  trend_sbp: { en: 'Systolic BP', sw: 'Shinikizo la juu' },
+  trend_waist: { en: 'Waist (cm)', sw: 'Kiuno (cm)' },
+  trend_improved: { en: 'Improving', sw: 'Inaboreka' },
+  trend_worsened: { en: 'Worsening', sw: 'Inazidi' },
+  trend_stable: { en: 'Stable', sw: 'Imetulia' },
+
+  // --- Outcome badges ---
+  badge_dm: { en: 'Diabetes', sw: 'Kisukari' },
+  badge_htn: { en: 'Hypertension', sw: 'Shinikizo' },
+  badge_remission: { en: 'Remission', sw: 'Amepona' },
+  badge_complication: { en: 'Complication', sw: 'Madhara' },
+
+  // --- Supervisor cohort ---
+  sup_cohort: { en: 'Cohort (followed over time)', sw: 'Kundi (linalofuatiliwa)' },
+  sup_followed: { en: 'Followed (2+ visits)', sw: 'Waliofuatiliwa (ziara 2+)' },
+  sup_due: { en: 'Follow-ups overdue', sw: 'Ufuatiliaji uliochelewa' },
+  sup_improved: { en: 'Risk improved', sw: 'Hatari imeboreka' },
+  sup_worsened: { en: 'Risk worsened', sw: 'Hatari imeongezeka' },
+  sup_remission: { en: 'In remission', sw: 'Wamepona' },
+  sup_complications: { en: 'With complications', sw: 'Wenye madhara' },
 } as const satisfies Record<string, Entry>
 
 export type StringKey = keyof typeof STRINGS
