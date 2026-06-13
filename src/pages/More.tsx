@@ -1,5 +1,6 @@
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { CloudSyncCard } from '../components/CloudSyncCard'
 import { Layout } from '../components/Layout'
 import { useI18n } from '../i18n/I18nContext'
 import type { Role } from '../db/types'
@@ -48,6 +49,8 @@ export function More() {
           </button>
         </div>
       </div>
+
+      <CloudSyncCard />
 
       {user && user.role !== 'chp' ? (
         <Link to="/supervisor" className="card mt-4 flex items-center gap-3 active:bg-gray-50">

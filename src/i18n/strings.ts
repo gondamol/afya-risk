@@ -91,6 +91,17 @@ export const STRINGS = {
   offline: { en: 'Offline', sw: 'Nje ya mtandao' },
   online: { en: 'Online', sw: 'Mtandaoni' },
   sync_now: { en: 'Sync now', sw: 'Pakia sasa' },
+  cloud_sync: { en: 'Cloud sync', sw: 'Upakiaji wa wingu' },
+  cloud_not_configured: { en: 'Cloud sync is not set up on this build.', sw: 'Upakiaji wa wingu haujawekwa kwenye toleo hili.' },
+  cloud_offline_msg: { en: 'Offline — will sync when connected.', sw: 'Nje ya mtandao — itapakia ikiunganishwa.' },
+  cloud_not_signed_in: {
+    en: 'Not signed in to cloud. Make sure "Confirm email" is OFF in Supabase Auth.',
+    sw: 'Hujaingia kwenye wingu. Hakikisha "Confirm email" imezimwa kwenye Supabase Auth.',
+  },
+  cloud_signed_in: { en: 'Connected to cloud.', sw: 'Imeunganishwa na wingu.' },
+  cloud_pushed_n: { en: 'Pushed {n} record(s).', sw: 'Imepakia rekodi {n}.' },
+  cloud_up_to_date: { en: 'Everything is synced.', sw: 'Kila kitu kimepakiwa.' },
+  cloud_error_msg: { en: 'Sync error: {msg}', sw: 'Hitilafu ya upakiaji: {msg}' },
 
   // --- Member registration ---
   register_member: { en: 'Register community member', sw: 'Sajili mwanajamii' },

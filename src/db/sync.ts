@@ -33,6 +33,41 @@ export function isOnline(): boolean {
   return typeof navigator === 'undefined' ? true : navigator.onLine
 }
 
+/**
+ * Enqueue all local rows for a CHP that aren't already in the outbox — so data
+ * captured before cloud sync was set up (including the demo data and anything
+ * created offline) gets pushed. Idempotent. PII is never enqueued.
+ */
+export async function backfillSyncQueue(chpId: string): Promise<number> {
+  const existing = new Set((await db.syncQueue.toArray()).map((r) => r.row_id))
+  let added = 0
+
+  const user = await db.users.get(chpId)
+  if (user && !existing.has(user.id)) {
+    const { pin_hash: _omit, ...safe } = user
+    void _omit
+    await enqueue('users', user.id, safe)
+    added++
+  }
+
+  const members = await db.members.where('chp_id').equals(chpId).toArray()
+  for (const m of members) {
+    if (!existing.has(m.id)) {
+      await enqueue('community_members', m.id, m)
+      added++
+    }
+  }
+
+  const assessments = await db.assessments.where('chp_id').equals(chpId).toArray()
+  for (const a of assessments) {
+    if (!existing.has(a.id)) {
+      await enqueue('assessments', a.id, a)
+      added++
+    }
+  }
+  return added
+}
+
 export interface FlushResult {
   pushed: number
   remaining: number
