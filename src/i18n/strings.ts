@@ -301,6 +301,52 @@ export const STRINGS = {
     sw: 'Habari kutoka kwa mhudumu wa afya. Tafadhali hakikisha umetembelea kituo cha afya ulipopewa rufaa.',
   },
 
+  // --- Public website (Linda Afya) ---
+  site_nav_home: { en: 'Home', sw: 'Nyumbani' },
+  site_nav_science: { en: 'The science', sw: 'Sayansi' },
+  site_nav_insights: { en: 'Insights', sw: 'Takwimu' },
+  site_nav_app: { en: 'Open the app', sw: 'Fungua programu' },
+  site_nav_github: { en: 'Code (GitHub)', sw: 'Msimbo (GitHub)' },
+  site_cta_screen: { en: 'Screen yourself free', sw: 'Jipime bure' },
+  site_cta_science: { en: 'See the evidence', sw: 'Ona ushahidi' },
+  site_cta_involved: { en: 'Partner or fund this', sw: 'Shiriki au fadhili' },
+  site_seeking: {
+    en: 'An idea we are seeking funding to validate and scale.',
+    sw: 'Wazo tunalotafuta ufadhili wa kulithibitisha na kulipanua.',
+  },
+  site_footer_opensource: { en: 'Open source on GitHub', sw: 'Msimbo wa wazi kwenye GitHub' },
+
+  // --- Science page ---
+  science_title: { en: 'The science', sw: 'Sayansi' },
+  science_intro: {
+    en: 'Every claim below is tied to a peer-reviewed source. This is a screening and prevention tool, not a diagnosis.',
+    sw: 'Kila dai hapa chini limeunganishwa na chanzo kilichopitiwa na wenzao. Hiki ni kifaa cha uchunguzi na kinga, si utambuzi wa ugonjwa.',
+  },
+  science_source: { en: 'Source', sw: 'Chanzo' },
+  science_more_docs: { en: 'Full documentation & code on GitHub', sw: 'Nyaraka kamili na msimbo kwenye GitHub' },
+
+  // --- Insights dashboard ---
+  insights_title: { en: 'Community insights', sw: 'Takwimu za jamii' },
+  insights_subtitle: {
+    en: 'What community screening reveals — aggregate and de-identified.',
+    sw: 'Yale uchunguzi wa jamii unayodhihirisha — kwa jumla na bila vitambulisho.',
+  },
+  insights_demo_banner: {
+    en: 'Illustrative demo figures — not real patient data. Small groups (under 10) are hidden to protect privacy.',
+    sw: 'Takwimu za mfano — si data halisi ya wagonjwa. Vikundi vidogo (chini ya 10) vimefichwa kulinda faragha.',
+  },
+  insights_screened: { en: 'People screened', sw: 'Watu waliochunguzwa' },
+  insights_wards: { en: 'Wards', sw: 'Wadi' },
+  insights_elevated_pct: { en: 'At elevated risk', sw: 'Wenye hatari ya wastani' },
+  insights_high_pct: { en: 'At high risk', sw: 'Wenye hatari kubwa' },
+  insights_remission: { en: 'Reached remission', sw: 'Waliopona' },
+  insights_risk_dist: { en: 'Risk distribution', sw: 'Mgawanyo wa hatari' },
+  insights_cascade_title: { en: 'Care cascade', sw: 'Mtiririko wa huduma' },
+  insights_bp_control: { en: 'Blood-pressure control rate', sw: 'Kiwango cha udhibiti wa shinikizo' },
+  insights_by_ward: { en: 'By ward', sw: 'Kwa wadi' },
+  insights_suppressed: { en: 'Hidden (small group)', sw: 'Imefichwa (kikundi kidogo)' },
+  insights_high_share: { en: 'high risk', sw: 'hatari kubwa' },
+
   // --- Lifestyle & context (comprehensive risk factors) ---
   lifestyle_title: { en: 'Lifestyle & context', sw: 'Maisha na mazingira' },
   lifestyle_subtitle: {
