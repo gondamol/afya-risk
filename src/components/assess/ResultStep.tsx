@@ -4,6 +4,7 @@ import { guidanceEngine } from '../../ai/guidance'
 import { enrichGuidance, type LlmResult } from '../../ai/llm'
 import { ageFromDob, isoToLocalInput, localInputToIso, nowLocalInput } from '../../db/ids'
 import { computeNextFollowup } from '../../db/longitudinal'
+import { BP_CONTROL_DBP, BP_CONTROL_SBP } from '../../db/careCascade'
 import { normaliseOutcomes } from '../../db/outcomes'
 import { createMember, saveAssessment } from '../../db/repo'
 import { normaliseRiskFactors } from '../../db/riskFactors'
@@ -216,6 +217,23 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
       ) : null}
 
       <RiskLenses findrisc={findrisc} cvd={cvd} htn={htn} />
+
+      {/* Derived BP-control status — only meaningful for someone already on BP
+          treatment, where < 140/90 means controlled (WHO HEARTS threshold). */}
+      {state.outcomes.onBpMeds && Number.isFinite(computed.sbp) && computed.dbp != null
+        ? (() => {
+            const controlled = computed.sbp < BP_CONTROL_SBP && computed.dbp < BP_CONTROL_DBP
+            return (
+              <p
+                className={`mt-3 rounded-xl px-4 py-2 text-center text-sm font-semibold ${
+                  controlled ? 'bg-risk-green/15 text-risk-green' : 'bg-risk-red/10 text-risk-red'
+                }`}
+              >
+                {controlled ? `✓ ${t('result_bp_controlled')}` : `⚠ ${t('result_bp_uncontrolled')}`}
+              </p>
+            )
+          })()
+        : null}
 
       <div className="card mt-4">
         <h3 className="mb-1 font-bold">{t('diabetes_risk')}</h3>

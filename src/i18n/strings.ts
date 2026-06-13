@@ -427,6 +427,16 @@ export const STRINGS = {
   oc_adherence: { en: 'Takes medicine as prescribed?', sw: 'Anatumia dawa kama alivyoelekezwa?' },
   adh_good: { en: 'Good', sw: 'Vizuri' },
   adh_poor: { en: 'Poor', sw: 'Hafifu' },
+  oc_linkage_heading: { en: 'Linkage & control', sw: 'Kufikia huduma na udhibiti' },
+  oc_linkage_hint: {
+    en: 'Did a prior referral lead to facility care, and is treatment working?',
+    sw: 'Je, rufaa ya awali ilimfikisha kituoni, na matibabu yanafanya kazi?',
+  },
+  oc_referral_completed: { en: 'Reached the referral facility?', sw: 'Alifika kituo cha rufaa?' },
+  oc_dm_controlled: {
+    en: 'Diabetes controlled (per clinic)?',
+    sw: 'Kisukari kimedhibitiwa (kulingana na kliniki)?',
+  },
   oc_comp_heading: { en: 'Complications', sw: 'Madhara' },
   oc_comp_hint: { en: 'Tap any that apply.', sw: 'Gusa yanayohusika.' },
   comp_renal: { en: 'Kidney', sw: 'Figo' },
@@ -471,6 +481,27 @@ export const STRINGS = {
   badge_htn: { en: 'Hypertension', sw: 'Shinikizo' },
   badge_remission: { en: 'Remission', sw: 'Amepona' },
   badge_complication: { en: 'Complication', sw: 'Madhara' },
+  badge_linked: { en: 'In care', sw: 'Anapata huduma' },
+  badge_controlled: { en: 'Controlled', sw: 'Imedhibitiwa' },
+  badge_uncontrolled: { en: 'Uncontrolled', sw: 'Haijadhibitiwa' },
+
+  // --- Care cascade (screen → refer → link → treat → control) ---
+  cascade_title: { en: 'Care cascade', sw: 'Mtiririko wa huduma' },
+  cascade_screened: { en: 'Screened', sw: 'Waliochunguzwa' },
+  cascade_referred: { en: 'Referred', sw: 'Waliopewa rufaa' },
+  cascade_linked: { en: 'In care', sw: 'Wanaopata huduma' },
+  cascade_treated: { en: 'On treatment', sw: 'Wanaotibiwa' },
+  cascade_controlled: { en: 'Controlled', sw: 'Waliodhibitiwa' },
+  bp_control_rate: { en: 'BP control rate', sw: 'Kiwango cha udhibiti wa shinikizo' },
+  care_stage_label: { en: 'Care stage', sw: 'Hatua ya huduma' },
+  control_uncontrolled_banner: {
+    en: 'On treatment but not yet controlled — review and support.',
+    sw: 'Anatibiwa lakini bado haijadhibitiwa — kagua na umsaidie.',
+  },
+  result_bp_controlled: { en: 'BP controlled', sw: 'Shinikizo limedhibitiwa' },
+  result_bp_uncontrolled: { en: 'BP not controlled', sw: 'Shinikizo halijadhibitiwa' },
+  dash_confirm_linkage: { en: 'Confirm reached clinic', sw: 'Thibitisha alifika kliniki' },
+  dash_uncontrolled: { en: 'Uncontrolled — review', sw: 'Haijadhibitiwa — kagua' },
 
   // --- Per-condition risk (shared 5-band scale) ---
   risk_lenses_title: { en: 'Risk by condition', sw: 'Hatari kwa kila hali' },
