@@ -1,0 +1,88 @@
+// De-identified CSV export for researchers/supervisors. Joins assessments to
+// their member to attach the STUDY ID and ward only — name/phone (member_pii)
+// are never read here, so the export carries no direct identifiers
+// (Kenya DPA 2019 / GDPR). Study ID is the sole linkage key.
+
+import { db } from './db'
+import type { Ward } from './types'
+
+const COLUMNS = [
+  'study_id',
+  'ward',
+  'sub_county',
+  'county',
+  'sex',
+  'age_at_assessment',
+  'assessment_date',
+  'findrisc_score',
+  'cvd_risk_colour',
+  'combined_risk_level',
+  'sbp',
+  'dbp',
+  'has_dm',
+  'is_smoker',
+  'bmi',
+  'waist_cm',
+  'referral_made',
+  'referral_facility',
+  'instrument_version',
+] as const
+
+function csvCell(v: unknown): string {
+  if (v == null) return ''
+  const s = String(v)
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+}
+
+/** Build a de-identified CSV string of all assessments. */
+export async function buildAssessmentsCsv(): Promise<string> {
+  const [assessments, members, wards] = await Promise.all([
+    db.assessments.toArray(),
+    db.members.toArray(),
+    db.wards.toArray(),
+  ])
+  const memberById = new Map(members.map((m) => [m.id, m]))
+  const wardById = new Map<string, Ward>(wards.map((w) => [w.id, w]))
+
+  const rows = assessments.map((a) => {
+    const m = memberById.get(a.member_id)
+    const w = m?.ward_id ? wardById.get(m.ward_id) : undefined
+    return {
+      study_id: m?.study_id ?? '',
+      ward: w?.name ?? '',
+      sub_county: w?.sub_county ?? '',
+      county: w?.county ?? '',
+      sex: m?.sex ?? '',
+      age_at_assessment: a.age_at_assessment,
+      assessment_date: a.assessment_date,
+      findrisc_score: a.findrisc_score,
+      cvd_risk_colour: a.cvd_risk_colour,
+      combined_risk_level: a.combined_risk_level,
+      sbp: a.sbp,
+      dbp: a.dbp,
+      has_dm: a.has_dm,
+      is_smoker: a.is_smoker,
+      bmi: a.bmi,
+      waist_cm: a.waist_cm,
+      referral_made: a.referral_made,
+      referral_facility: a.referral_facility,
+      instrument_version: a.instrument_version,
+    }
+  })
+
+  const header = COLUMNS.join(',')
+  const lines = rows.map((r) => COLUMNS.map((c) => csvCell(r[c])).join(','))
+  return [header, ...lines].join('\n')
+}
+
+/** Trigger a browser download of the de-identified CSV. */
+export async function downloadAssessmentsCsv(filename = 'afya-risk-assessments.csv'): Promise<void> {
+  const csv = await buildAssessmentsCsv()
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  URL.revokeObjectURL(url)
+}

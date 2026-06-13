@@ -1,0 +1,97 @@
+import { useState } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { Layout } from '../components/Layout'
+import { db } from '../db/db'
+import { downloadAssessmentsCsv } from '../db/export'
+import { useI18n } from '../i18n/I18nContext'
+
+export function SupervisorDashboard() {
+  const { t } = useI18n()
+  const [exporting, setExporting] = useState(false)
+
+  const stats = useLiveQuery(async () => {
+    const [assessments, members, wards, users] = await Promise.all([
+      db.assessments.toArray(),
+      db.members.toArray(),
+      db.wards.toArray(),
+      db.users.toArray(),
+    ])
+    const wardName = new Map(wards.map((w) => [w.id, w.name]))
+    const memberWard = new Map(members.map((m) => [m.id, m.ward_id]))
+
+    // Latest assessment per member drives the headline counts.
+    const latestByMember = new Map<string, (typeof assessments)[number]>()
+    for (const a of assessments) {
+      const cur = latestByMember.get(a.member_id)
+      if (!cur || a.assessment_date > cur.assessment_date) latestByMember.set(a.member_id, a)
+    }
+    const latest = [...latestByMember.values()]
+
+    const byWard = new Map<string, { total: number; high: number; elevated: number }>()
+    for (const a of latest) {
+      const wid = memberWard.get(a.member_id) ?? ''
+      const key = wardName.get(wid) ?? '—'
+      const row = byWard.get(key) ?? { total: 0, high: 0, elevated: 0 }
+      row.total++
+      if (a.combined_risk_level === 'high') row.high++
+      if (a.combined_risk_level === 'elevated') row.elevated++
+      byWard.set(key, row)
+    }
+
+    return {
+      screened: members.length,
+      high: latest.filter((a) => a.combined_risk_level === 'high').length,
+      elevated: latest.filter((a) => a.combined_risk_level === 'elevated').length,
+      referrals: assessments.filter((a) => a.referral_made).length,
+      chps: users.filter((u) => u.role === 'chp').length,
+      byWard: [...byWard.entries()].sort((a, b) => b[1].total - a[1].total),
+    }
+  }, [])
+
+  async function onExport() {
+    setExporting(true)
+    try {
+      await downloadAssessmentsCsv()
+    } finally {
+      setExporting(false)
+    }
+  }
+
+  return (
+    <Layout title={t('supervisor_view')}>
+      <div className="grid grid-cols-2 gap-3">
+        <Stat label={t('sup_total_screened')} value={stats?.screened ?? 0} />
+        <Stat label={t('active_chps')} value={stats?.chps ?? 0} />
+        <Stat label={t('sup_high_risk')} value={stats?.high ?? 0} tone="text-risk-red" />
+        <Stat label={t('sup_elevated_risk')} value={stats?.elevated ?? 0} tone="text-risk-orange" />
+        <Stat label={t('sup_referrals')} value={stats?.referrals ?? 0} />
+      </div>
+
+      <h3 className="mb-2 mt-6 font-bold">{t('sup_by_ward')}</h3>
+      <ul className="space-y-2">
+        {stats?.byWard.map(([ward, row]) => (
+          <li key={ward} className="card flex items-center justify-between">
+            <span className="font-semibold">{ward}</span>
+            <span className="text-sm">
+              {row.total} · <span className="font-bold text-risk-red">{row.high}</span> /{' '}
+              <span className="font-bold text-risk-orange">{row.elevated}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <button className="btn-primary mt-6 w-full" onClick={onExport} disabled={exporting}>
+        ⬇ {exporting ? t('loading') : t('export_csv')}
+      </button>
+    </Layout>
+  )
+}
+
+function Stat({ label, value, tone }: { label: string; value: number; tone?: string }) {
+  return (
+    <div className="card">
+      <p className={`text-3xl font-extrabold ${tone ?? 'text-brand'}`}>{value}</p>
+      <p className="text-sm text-gray-600">{label}</p>
+    </div>
+  )
+}
