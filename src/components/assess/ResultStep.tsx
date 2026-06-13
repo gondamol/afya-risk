@@ -15,6 +15,7 @@ import { bmiFromMeasurements, scoreFindrisc } from '../../scoring/findrisc'
 import { triageBp } from '../../scoring/htn'
 import type { CombinedRiskLevel, FindriscBand, Sex } from '../../scoring/types'
 import { CombinedBanner, CvdBadge } from '../RiskBadge'
+import { RiskLenses } from '../RiskLenses'
 import type { WizardState } from './types'
 
 const FINDRISC_LABEL: Record<FindriscBand, StringKey> = {
@@ -213,6 +214,8 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
           ⚠ {t('crisis_warning')}
         </p>
       ) : null}
+
+      <RiskLenses findrisc={findrisc} cvd={cvd} htn={htn} />
 
       <div className="card mt-4">
         <h3 className="mb-1 font-bold">{t('diabetes_risk')}</h3>

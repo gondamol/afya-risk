@@ -472,6 +472,142 @@ export const STRINGS = {
   badge_remission: { en: 'Remission', sw: 'Amepona' },
   badge_complication: { en: 'Complication', sw: 'Madhara' },
 
+  // --- Per-condition risk (shared 5-band scale) ---
+  risk_lenses_title: { en: 'Risk by condition', sw: 'Hatari kwa kila hali' },
+  risk_lenses_subtitle: {
+    en: 'A separate level for each — so borderline risk is never missed.',
+    sw: 'Kiwango tofauti kwa kila moja — ili hatari ya mpakani isikoswe.',
+  },
+  band_low: { en: 'Low', sw: 'Chini' },
+  band_borderline: { en: 'Borderline', sw: 'Mpakani' },
+  band_raised: { en: 'Raised', sw: 'Imepanda' },
+  band_high: { en: 'High', sw: 'Juu' },
+  band_very_high: { en: 'Very high', sw: 'Juu sana' },
+  mode_maintain: { en: 'Maintain', sw: 'Dumisha' },
+  mode_improve: { en: 'Improve', sw: 'Boresha' },
+  mode_seek_care: { en: 'Seek care', sw: 'Tafuta matibabu' },
+  cond_diabetes: { en: 'Diabetes risk', sw: 'Hatari ya kisukari' },
+  cond_bp: { en: 'Blood pressure', sw: 'Shinikizo la damu' },
+  cond_cvd: { en: 'Heart & stroke (10-yr)', sw: 'Moyo na kiharusi (miaka 10)' },
+
+  // Diabetes (risk of developing T2DM) — explanation + what to do, per band.
+  rl_diabetes_low_explain: {
+    en: 'Low chance of developing diabetes in the coming years.',
+    sw: 'Nafasi ndogo ya kupata kisukari katika miaka ijayo.',
+  },
+  rl_diabetes_low_do: {
+    en: 'Keep a healthy weight, stay active, and eat well to stay low-risk.',
+    sw: 'Dumisha uzito mzuri, fanya mazoezi, na kula vizuri ili kubaki na hatari ndogo.',
+  },
+  rl_diabetes_borderline_explain: {
+    en: 'Slightly raised — on the path toward diabetes if nothing changes.',
+    sw: 'Imepanda kidogo — njiani kuelekea kisukari kama hakuna kinachobadilika.',
+  },
+  rl_diabetes_borderline_do: {
+    en: 'Cut sugary drinks and refined starch, move 30 min daily, and lose a little weight.',
+    sw: 'Punguza vinywaji vya sukari na wanga uliosafishwa, tembea dakika 30 kila siku, na punguza uzito kidogo.',
+  },
+  rl_diabetes_raised_explain: {
+    en: 'Moderate chance of developing diabetes.',
+    sw: 'Nafasi ya wastani ya kupata kisukari.',
+  },
+  rl_diabetes_raised_do: {
+    en: 'Make firm diet and activity changes now, and get a blood-sugar test to check.',
+    sw: 'Fanya mabadiliko thabiti ya lishe na mazoezi sasa, na pima sukari ya damu.',
+  },
+  rl_diabetes_high_explain: {
+    en: 'High chance of developing diabetes.',
+    sw: 'Nafasi kubwa ya kupata kisukari.',
+  },
+  rl_diabetes_high_do: {
+    en: 'Get a fasting blood-sugar test soon, and start serious weight, diet and activity change.',
+    sw: 'Pima sukari ya damu (bila kula) hivi karibuni, na anza mabadiliko makubwa ya uzito, lishe na mazoezi.',
+  },
+
+  // Blood pressure (HTN) — explanation + what to do, per band.
+  rl_bp_low_explain: {
+    en: 'Blood pressure is in the normal range.',
+    sw: 'Shinikizo la damu liko katika kiwango cha kawaida.',
+  },
+  rl_bp_low_do: {
+    en: 'Keep salt low and stay active to keep it there.',
+    sw: 'Punguza chumvi na fanya mazoezi ili libaki hapo.',
+  },
+  rl_bp_borderline_explain: {
+    en: 'Slightly elevated — not yet hypertension, but worth watching.',
+    sw: 'Imepanda kidogo — bado si shinikizo la juu, lakini inafaa kufuatiliwa.',
+  },
+  rl_bp_borderline_do: {
+    en: 'Reduce salt and processed food, stay active, and recheck in a few months.',
+    sw: 'Punguza chumvi na vyakula vilivyosindikwa, fanya mazoezi, na pima tena baada ya miezi michache.',
+  },
+  rl_bp_raised_explain: {
+    en: 'Stage 1 raised blood pressure.',
+    sw: 'Shinikizo la damu hatua ya 1.',
+  },
+  rl_bp_raised_do: {
+    en: 'Lifestyle changes now (salt, weight, activity); recheck within weeks on another day.',
+    sw: 'Mabadiliko ya maisha sasa (chumvi, uzito, mazoezi); pima tena ndani ya wiki siku nyingine.',
+  },
+  rl_bp_high_explain: {
+    en: 'Stage 2 high blood pressure.',
+    sw: 'Shinikizo la damu hatua ya 2.',
+  },
+  rl_bp_high_do: {
+    en: 'Go to a health facility to confirm and start treatment; take any prescribed medicine daily.',
+    sw: 'Nenda kituo cha afya kuthibitisha na kuanza matibabu; tumia dawa ulizoandikiwa kila siku.',
+  },
+  rl_bp_very_high_explain: {
+    en: 'Dangerously high blood pressure (crisis).',
+    sw: 'Shinikizo la damu juu kupita kiasi (dharura).',
+  },
+  rl_bp_very_high_do: {
+    en: 'Go to a health facility today — this needs urgent attention.',
+    sw: 'Nenda kituo cha afya leo — hii inahitaji uangalizi wa haraka.',
+  },
+
+  // CVD (10-year heart attack / stroke) — explanation + what to do, per band.
+  rl_cvd_low_explain: {
+    en: 'Low 10-year risk of a heart attack or stroke (under 10%).',
+    sw: 'Hatari ndogo ya mshtuko wa moyo au kiharusi katika miaka 10 (chini ya 10%).',
+  },
+  rl_cvd_low_do: {
+    en: 'Maintain healthy habits — no tobacco, active, healthy diet.',
+    sw: 'Dumisha tabia bora — bila tumbaku, mazoezi, lishe bora.',
+  },
+  rl_cvd_borderline_explain: {
+    en: 'Borderline 10-year heart/stroke risk (10–20%).',
+    sw: 'Hatari ya mpakani ya moyo/kiharusi katika miaka 10 (10–20%).',
+  },
+  rl_cvd_borderline_do: {
+    en: 'Stop tobacco, cut salt and unhealthy fats, and stay active to bring it down.',
+    sw: 'Acha tumbaku, punguza chumvi na mafuta mabaya, na fanya mazoezi ili kuipunguza.',
+  },
+  rl_cvd_raised_explain: {
+    en: 'Raised 10-year heart/stroke risk (20–30%).',
+    sw: 'Hatari iliyopanda ya moyo/kiharusi katika miaka 10 (20–30%).',
+  },
+  rl_cvd_raised_do: {
+    en: 'Address every risk factor now (tobacco, BP, weight) and see a clinician for review.',
+    sw: 'Shughulikia kila kichocheo sasa (tumbaku, shinikizo, uzito) na muone daktari kwa ukaguzi.',
+  },
+  rl_cvd_high_explain: {
+    en: 'High 10-year heart/stroke risk (30–40%).',
+    sw: 'Hatari kubwa ya moyo/kiharusi katika miaka 10 (30–40%).',
+  },
+  rl_cvd_high_do: {
+    en: 'See a clinician soon — this needs medical management plus lifestyle change.',
+    sw: 'Muone daktari hivi karibuni — hii inahitaji matibabu pamoja na mabadiliko ya maisha.',
+  },
+  rl_cvd_very_high_explain: {
+    en: 'Very high 10-year heart/stroke risk (40% or more).',
+    sw: 'Hatari kubwa sana ya moyo/kiharusi katika miaka 10 (40% au zaidi).',
+  },
+  rl_cvd_very_high_do: {
+    en: 'Urgent clinical review — start treatment and intensive risk-factor control.',
+    sw: 'Ukaguzi wa haraka wa daktari — anza matibabu na udhibiti mkali wa vichocheo.',
+  },
+
   // --- Supervisor cohort ---
   sup_cohort: { en: 'Cohort (followed over time)', sw: 'Kundi (linalofuatiliwa)' },
   sup_followed: { en: 'Followed (2+ visits)', sw: 'Waliofuatiliwa (ziara 2+)' },
