@@ -114,18 +114,55 @@ A consumer-facing extension that democratises prevention:
 - **Remission journeys** — structured support for reversing early T2DM/HTN
   through weight, diet, and activity, with progress you can see.
 
-### Pillar 6 — Analytics & intelligence
-The cohort becomes evidence:
-- **Risk stratification & heat-maps** for counties to target outreach.
-- **Association discovery** — compare the profiles of the *high-risk*, the
-  *diagnosed*, and those *with complications* to surface which factors (including
-  economic and mobility variables) travel with worse outcomes.
-- **Locally recalibrated instruments** — use the platform's own follow-up data to
-  re-validate FINDRISC / WHO charts for the local population: *a self-improving
-  risk engine.*
-- **Predictive & equity-aware models** that flag who will likely progress, with
-  explainability so CHPs and clinicians can trust them.
-- A **community NCD "digital twin"** for planning and natural-experiment evaluation.
+### Pillar 6 — AI & Intelligence
+AI is woven through the platform on three levels — **predictive**, **adaptive
+information**, and **conversational** — all built on an **explainable,
+offline-first foundation** so the system is safe and useful even with no
+connectivity, and smarter when online.
+
+**a) Predictive AI — risk that learns.**
+- Move beyond static printed charts: train **risk-prediction models on the
+  platform's own longitudinal cohort** to estimate each person's probability of
+  developing T2DM/HTN and of progressing to complications.
+- **Locally recalibrated & equity-aware** — the data we collect re-validates
+  FINDRISC / WHO charts for the local population (a *self-improving risk engine*),
+  with fairness checks across sex, age, and economic strata.
+- **Trajectory & early-warning models** flag *who is sliding toward disease* from
+  their changing measurements, lifestyle, and (where connected) wearable signals —
+  enabling action before diagnosis.
+- Always **explainable**: every prediction shows the factors driving it, so CHPs
+  and clinicians can trust and act on it.
+
+**b) Adaptive information & education AI — *knowing what each person needs.***
+- The platform **infers, from the information a person provides, the information
+  they most need back** — turning their inputs into prioritised, personalised,
+  plain-language guidance instead of generic leaflets.
+- It selects and ranks **the few highest-impact, modifiable actions** for *this*
+  person (e.g. salt for a hypertensive, waist/weight for high FINDRISC, cessation
+  for a smoker) and serves matching **local-language micro-lessons**.
+- It **adapts over time** — as follow-ups show what's changing, it shifts the
+  message (reinforce wins, address new risks), and personalises CHP coaching.
+- A deterministic, guideline-aligned **rules engine runs fully offline**; an LLM
+  layer enriches the wording, answers questions, and localises content when online.
+
+**c) Conversational AI assistant (LLM).**
+- A **bilingual assistant for CHPs** — ask "what should I tell someone with Stage 2
+  BP and a tight budget?" and get guideline-grounded, locally-relevant answers
+  (retrieval-augmented from WHO PEN/HEARTS and Kenya NCD guidelines).
+- A **public-facing companion** that explains results, answers lifestyle questions,
+  and supports **remission journeys** in everyday language and local dialects.
+
+**d) Population intelligence.**
+- **Risk stratification & heat-maps**, **association discovery** (compare the
+  *high-risk*, the *diagnosed*, and those *with complications* — including economic
+  and mobility factors), and a **community NCD "digital twin"** for county planning
+  and natural-experiment evaluation.
+
+**Responsible-AI principles:** explainable by default; **human-in-the-loop** (AI
+advises, the CHP/clinician decides); **never a diagnosis**; an offline deterministic
+core so safety never depends on the network; privacy-preserving (no direct
+identifiers sent to any model; on-device or governed inference); and continuous
+**bias/fairness monitoring** across the cohort.
 
 ### Pillar 7 — Interoperability & device ecosystem
 Open by design, so Afya Risk strengthens rather than fragments the system:
@@ -155,6 +192,10 @@ Open by design, so Afya Risk strengthens rather than fragments the system:
    no connectivity — the only way to reach the households that surveillance misses.
 6. **Equity & data sovereignty by design.** Privacy-preserving, consented, and
    structured so communities and national systems — not vendors — own the data.
+7. **AI that learns *what to say* and *who to watch*.** An explainable engine that
+   turns each person's inputs into the personalised information they need, plus
+   predictive models — trained on the cohort the platform itself generates — that
+   flag who is sliding toward disease, all with an offline-safe core.
 
 ---
 
@@ -192,9 +233,10 @@ NCD data is **sensitive personal data**. The platform is built to a high bar:
 | **0 — Screening MVP** | Offline FINDRISC + WHO CVD + BP triage, combined referral, CHP & supervisor views, de-identified export, PWA. | ✅ Built & tested |
 | **1 — Comprehensive capture** | Full WHO-STEPS-aligned risk-factor module + social/economic/mobility variables; consent & re-consent; richer member profile. | Next |
 | **2 — Longitudinal engine** | Scheduled follow-ups, trajectories, outcome & complication tracking, remission metrics; supervisor cohort dashboards. | |
-| **3 — Education & public app** | Animated local-language CHP content; consumer self-screening + self-report + nudges + remission journeys. | |
+| **2.5 — Adaptive guidance (AI core)** | Explainable, offline rules engine that personalises "what information you need" from the inputs given; LLM enrichment when online. | 🛠️ Building now |
+| **3 — Education & public app** | Animated local-language CHP content; consumer self-screening + self-report + nudges + remission journeys; conversational AI assistant. | |
 | **4 — Integrations** | FHIR/DHIS2/eCHIS sync; Health Connect / Google Fit / Samsung Health & Bluetooth device ingestion. | |
-| **5 — Intelligence** | Risk stratification, association discovery, local recalibration, predictive & equity-aware models, county digital twin. | |
+| **5 — Predictive & population AI** | Cohort-trained predictive/trajectory models, local recalibration, risk stratification, association discovery, county digital twin. | |
 
 ---
 
