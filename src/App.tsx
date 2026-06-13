@@ -3,8 +3,11 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 import { Assess } from './pages/Assess'
 import { Dashboard } from './pages/Dashboard'
 import { Login } from './pages/Login'
+import { MemberDetail } from './pages/MemberDetail'
+import { MemberList } from './pages/MemberList'
 import { Register } from './pages/Register'
 import { Saved } from './pages/Saved'
+import { SupervisorDashboard } from './pages/SupervisorDashboard'
 
 export default function App() {
   return (
@@ -32,6 +35,30 @@ export default function App() {
         element={
           <ProtectedRoute>
             <Assess />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/members"
+        element={
+          <ProtectedRoute>
+            <MemberList />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/member/:memberId"
+        element={
+          <ProtectedRoute>
+            <MemberDetail />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/supervisor"
+        element={
+          <ProtectedRoute roles={['supervisor', 'admin']}>
+            <SupervisorDashboard />
           </ProtectedRoute>
         }
       />
