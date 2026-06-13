@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Layout } from '../components/Layout'
 import { RiskLenses } from '../components/RiskLenses'
@@ -7,6 +7,8 @@ import { guidanceEngine } from '../ai/guidance'
 import { ageFromDob } from '../db/ids'
 import { followupStatus } from '../db/longitudinal'
 import { getSelfScreen } from '../db/selfScreen'
+import { getTopic } from '../learn/content'
+import { RISK_BAND_RANK } from '../scoring/perCondition'
 import { notificationPermission, requestNotifications, showNotification } from '../lib/notify'
 import { scoreCvd } from '../scoring/cvd'
 import { bmiFromMeasurements, scoreFindrisc } from '../scoring/findrisc'
@@ -15,6 +17,21 @@ import { combineRisk } from '../scoring/combined'
 import type { RiskBand } from '../scoring/perCondition'
 import { useI18n } from '../i18n/I18nContext'
 import type { StringKey } from '../i18n/strings'
+
+/** Pick the most relevant education topics for this person's risk profile.
+ *  Everyone gets prevent/reverse + know-your-numbers; condition-specific topics
+ *  are added when that condition is raised or worse. */
+function relevantTopics(
+  diabetes: RiskBand,
+  bp: RiskBand | null,
+  cvd: RiskBand,
+): string[] {
+  const ids = ['prevent', 'numbers']
+  const raised = (b: RiskBand | null) => b != null && RISK_BAND_RANK[b] >= RISK_BAND_RANK.raised
+  if (raised(diabetes)) ids.unshift('findrisc')
+  if (raised(cvd) || raised(bp)) ids.unshift('cvd-chart')
+  return [...new Set(ids)].slice(0, 4)
+}
 
 const HEADLINE: Record<RiskBand, { key: StringKey; cls: string }> = {
   low: { key: 'self_head_low', cls: 'bg-risk-green text-white' },
@@ -25,7 +42,7 @@ const HEADLINE: Record<RiskBand, { key: StringKey; cls: string }> = {
 }
 
 export function SelfResult() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const navigate = useNavigate()
   const { id = '' } = useParams()
   const [reminderOn, setReminderOn] = useState(notificationPermission() === 'granted')
@@ -113,6 +130,28 @@ export function SelfResult() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mt-5">
+        <h3 className="font-bold">📚 {t('self_learn_title')}</h3>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {relevantTopics(rec.diabetes_band, rec.bp_band, rec.cvd_band).map((id) => {
+            const topic = getTopic(id)
+            if (!topic) return null
+            return (
+              <Link
+                key={id}
+                to={`/library/${id}`}
+                className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1.5 text-sm font-semibold text-brand active:bg-brand/10"
+              >
+                {topic.icon} {topic.title[lang]}
+              </Link>
+            )
+          })}
+        </div>
+        <button className="btn-secondary mt-3 w-full" onClick={() => navigate('/coach')}>
+          💬 {t('self_ask_coach')}
+        </button>
       </section>
 
       <section className="card mt-5">
