@@ -1,29 +1,142 @@
 import { Link } from 'react-router-dom'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { useAuth } from '../auth/AuthContext'
 import { Layout } from '../components/Layout'
+import { db } from '../db/db'
+import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
+import type { StringKey } from '../i18n/strings'
 
-// Minimal home screen; the full CHP dashboard (member list, stats) is built
-// in the dashboards milestone.
+const LEVEL_DOT: Record<CombinedRiskLevel, string> = {
+  low: 'bg-risk-green',
+  elevated: 'bg-risk-orange',
+  high: 'bg-risk-red',
+}
+const LEVEL_KEY: Record<CombinedRiskLevel, StringKey> = {
+  low: 'combined_low',
+  elevated: 'combined_elevated',
+  high: 'combined_high',
+}
+
 export function Dashboard() {
   const { t } = useI18n()
   const { user } = useAuth()
+  const isChp = user?.role === 'chp'
+
+  const data = useLiveQuery(async () => {
+    if (!user) return null
+    const members = isChp
+      ? await db.members.where('chp_id').equals(user.id).toArray()
+      : await db.members.toArray()
+    const memberIds = new Set(members.map((m) => m.id))
+    const studyById = new Map(members.map((m) => [m.id, m.study_id]))
+    const allAssessments = isChp
+      ? await db.assessments.where('chp_id').equals(user.id).toArray()
+      : await db.assessments.toArray()
+    const assessments = allAssessments.filter((a) => memberIds.has(a.member_id))
+
+    // Latest per member drives the risk counts.
+    const latest = new Map<string, (typeof assessments)[number]>()
+    for (const a of assessments) {
+      const cur = latest.get(a.member_id)
+      if (!cur || a.assessment_date > cur.assessment_date) latest.set(a.member_id, a)
+    }
+    const latestArr = [...latest.values()]
+
+    const recent = [...assessments]
+      .sort((a, b) => b.assessment_date.localeCompare(a.assessment_date))
+      .slice(0, 5)
+      .map((a) => ({ a, study_id: studyById.get(a.member_id) ?? '—' }))
+
+    return {
+      members: members.length,
+      screened: assessments.length,
+      high: latestArr.filter((a) => a.combined_risk_level === 'high').length,
+      elevated: latestArr.filter((a) => a.combined_risk_level === 'elevated').length,
+      recent,
+    }
+  }, [user?.id, isChp])
+
+  const firstName = user?.name?.split(' ')[0] ?? ''
 
   return (
-    <Layout title={t('dashboard')}>
-      <p className="mb-4 text-lg font-semibold">{t('welcome', { name: user?.name ?? '' })}</p>
+    <Layout title={t('welcome', { name: firstName })} subtitle={t('app_tagline')} tabs>
+      {/* Stat cards */}
+      <div className="grid grid-cols-2 gap-3 animate-in">
+        <Stat icon="👥" value={data?.members ?? 0} label={t('my_members')} />
+        <Stat icon="🩺" value={data?.screened ?? 0} label={t('sup_total_screened')} />
+        <Stat icon="🔴" value={data?.high ?? 0} label={t('sup_high_risk')} tone="text-risk-red" />
+        <Stat icon="🟠" value={data?.elevated ?? 0} label={t('sup_elevated_risk')} tone="text-risk-orange" />
+      </div>
 
-      <Link to="/assess" className="btn-primary mb-3 w-full">
-        ➕ {t('new_assessment')}
+      {/* Primary action */}
+      <Link to="/assess" className="btn-primary mt-4 w-full text-base">
+        ＋ {t('new_assessment')}
       </Link>
-      <Link to="/members" className="btn-secondary mb-3 w-full">
-        👥 {t('my_members')}
+
+      {/* Recent screenings */}
+      <div className="mt-6 flex items-center justify-between">
+        <h2 className="font-bold">{t('recent_screenings')}</h2>
+        <Link to="/members" className="text-sm font-semibold text-brand">
+          {t('view_all')} →
+        </Link>
+      </div>
+      {data && data.recent.length > 0 ? (
+        <ul className="mt-2 space-y-2">
+          {data.recent.map(({ a, study_id }) => (
+            <li key={a.id}>
+              <Link to={`/member/${a.member_id}`} className="card flex items-center gap-3">
+                <span className={`h-3 w-3 flex-shrink-0 rounded-full ${LEVEL_DOT[a.combined_risk_level]}`} />
+                <span className="flex-1">
+                  <span className="font-semibold">{study_id}</span>
+                  <span className="block text-xs text-gray-500">{a.assessment_date.slice(0, 10)}</span>
+                </span>
+                <span className="text-xs font-semibold text-gray-600">
+                  {t(LEVEL_KEY[a.combined_risk_level])}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2 text-sm text-gray-500">{t('no_members')}</p>
+      )}
+
+      {/* Learn + supervisor */}
+      <Link to="/learn" className="card mt-6 flex items-center gap-3 active:bg-gray-50">
+        <span className="text-2xl">📚</span>
+        <span className="flex-1 font-semibold">{t('learn_explore')}</span>
+        <span className="text-gray-400">→</span>
       </Link>
       {user && user.role !== 'chp' ? (
-        <Link to="/supervisor" className="btn-secondary w-full">
-          📊 {t('supervisor_view')}
+        <Link to="/supervisor" className="card mt-3 flex items-center gap-3 active:bg-gray-50">
+          <span className="text-2xl">📊</span>
+          <span className="flex-1 font-semibold">{t('supervisor_view')}</span>
+          <span className="text-gray-400">→</span>
         </Link>
       ) : null}
     </Layout>
+  )
+}
+
+function Stat({
+  icon,
+  value,
+  label,
+  tone,
+}: {
+  icon: string
+  value: number
+  label: string
+  tone?: string
+}) {
+  return (
+    <div className="stat-card animate-pop">
+      <div className="flex items-center justify-between">
+        <span className="text-xl">{icon}</span>
+        <span className={`text-3xl font-extrabold ${tone ?? 'text-brand'}`}>{value}</span>
+      </div>
+      <p className="mt-1 text-xs text-gray-600">{label}</p>
+    </div>
   )
 }

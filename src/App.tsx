@@ -2,72 +2,40 @@ import { Route, Routes } from 'react-router-dom'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { Assess } from './pages/Assess'
 import { Dashboard } from './pages/Dashboard'
+import { Learn } from './pages/Learn'
+import { LearnTopic } from './pages/LearnTopic'
 import { Login } from './pages/Login'
 import { MemberDetail } from './pages/MemberDetail'
 import { MemberList } from './pages/MemberList'
+import { More } from './pages/More'
 import { Register } from './pages/Register'
 import { Saved } from './pages/Saved'
 import { SupervisorDashboard } from './pages/SupervisorDashboard'
+
+function Protected({ children, roles }: { children: React.ReactNode; roles?: ('chp' | 'supervisor' | 'admin')[] }) {
+  return <ProtectedRoute roles={roles}>{children}</ProtectedRoute>
+}
 
 export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route
-        path="/"
-        element={
-          <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/assess"
-        element={
-          <ProtectedRoute>
-            <Assess />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/assess/:memberId"
-        element={
-          <ProtectedRoute>
-            <Assess />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/members"
-        element={
-          <ProtectedRoute>
-            <MemberList />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/member/:memberId"
-        element={
-          <ProtectedRoute>
-            <MemberDetail />
-          </ProtectedRoute>
-        }
-      />
+      <Route path="/" element={<Protected><Dashboard /></Protected>} />
+      <Route path="/assess" element={<Protected><Assess /></Protected>} />
+      <Route path="/assess/:memberId" element={<Protected><Assess /></Protected>} />
+      <Route path="/saved" element={<Protected><Saved /></Protected>} />
+      <Route path="/members" element={<Protected><MemberList /></Protected>} />
+      <Route path="/member/:memberId" element={<Protected><MemberDetail /></Protected>} />
+      <Route path="/learn" element={<Protected><Learn /></Protected>} />
+      <Route path="/learn/:topicId" element={<Protected><LearnTopic /></Protected>} />
+      <Route path="/more" element={<Protected><More /></Protected>} />
       <Route
         path="/supervisor"
         element={
-          <ProtectedRoute roles={['supervisor', 'admin']}>
+          <Protected roles={['supervisor', 'admin']}>
             <SupervisorDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/saved"
-        element={
-          <ProtectedRoute>
-            <Saved />
-          </ProtectedRoute>
+          </Protected>
         }
       />
     </Routes>

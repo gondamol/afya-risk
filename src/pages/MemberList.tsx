@@ -39,7 +39,7 @@ export function MemberList() {
   )
 
   return (
-    <Layout title={t('my_members')}>
+    <Layout title={t('my_members')} tabs>
       <input
         className="field mb-4"
         placeholder={t('study_id')}
