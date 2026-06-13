@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useAuth } from '../../auth/AuthContext'
+import { guidanceEngine } from '../../ai/guidance'
 import { ageFromDob } from '../../db/ids'
 import { createMember, saveAssessment } from '../../db/repo'
 import { useI18n } from '../../i18n/I18nContext'
@@ -80,7 +81,24 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
     })
     const htn = state.hasBpDevice && dbp != null ? triageBp(sbp, dbp) : undefined
     const combined = combineRisk(findrisc, cvd, htn)
-    return { sex, age, bmi, waist, sbp, dbp, findrisc, cvd, htn, combined }
+
+    // Adaptive guidance — personalised, prioritised actions for this person.
+    const guidance = guidanceEngine.advise({
+      sex,
+      ageYears: age,
+      bmi,
+      waistCm: waist,
+      isSmoker: state.isSmoker ?? false,
+      hasDiabetes: state.hasDiabetes ?? false,
+      onAntihypertensives: state.onAntihypertensives ?? false,
+      findriscRefer: findrisc.referForGlucoseTest,
+      cvdColour: cvd.colour,
+      htnCategory: htn?.category,
+      isCrisis: htn?.isCrisis ?? false,
+      combinedLevel: combined.level,
+    })
+
+    return { sex, age, bmi, waist, sbp, dbp, findrisc, cvd, htn, combined, guidance }
   }, [state])
 
   async function handleSave() {
@@ -125,7 +143,9 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
     }
   }
 
-  const { findrisc, cvd, htn, combined } = computed
+  const { findrisc, cvd, htn, combined, guidance } = computed
+  const topGuidance = guidance.slice(0, 5)
+  const URGENT = new Set(['emergency', 'referral', 'blood_pressure', 'glucose'])
 
   return (
     <div>
@@ -172,6 +192,24 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
           ) : null}
         </div>
       ) : null}
+
+      <section className="mt-5">
+        <h3 className="font-bold">🧭 {t('guidance_title')}</h3>
+        <p className="mb-2 text-sm text-gray-500">{t('guidance_subtitle')}</p>
+        <ul className="space-y-2">
+          {topGuidance.map((g) => (
+            <li
+              key={g.id}
+              className={`rounded-xl border-l-4 bg-white p-3 shadow-sm ${
+                URGENT.has(g.category) ? 'border-risk-orange' : 'border-brand'
+              }`}
+            >
+              <p className="font-semibold">{t(g.titleKey)}</p>
+              <p className="text-sm text-gray-700">{t(g.messageKey)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div className="card mt-4">
         <label className="flex items-center gap-3">

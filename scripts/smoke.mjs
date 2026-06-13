@@ -107,6 +107,8 @@ try {
   assert(body.includes('18/18'), 'FINDRISC score 18/18')
   assert(body.includes('30% to < 40%'), 'CVD red band')
   assert(body.includes('Shinikizo la damu liko juu sana'), 'crisis warning shown')
+  assert(body.includes('Ushauri binafsi'), 'personalised guidance section shown')
+  assert(body.includes('Dharura — peleka sasa'), 'emergency guidance item shown')
 
   await clickText('Maliza na hifadhi')
   await page.waitForFunction(() => document.body.textContent.includes('Uchunguzi umehifadhiwa'))

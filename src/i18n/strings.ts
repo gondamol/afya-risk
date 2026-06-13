@@ -166,6 +166,87 @@ export const STRINGS = {
   sup_by_ward: { en: 'By ward', sw: 'Kwa wadi' },
   export_csv: { en: 'Export CSV (de-identified)', sw: 'Hamisha CSV (bila vitambulisho)' },
   active_chps: { en: 'Active CHPs', sw: 'CHP wanaofanya kazi' },
+
+  // --- Adaptive guidance (AI core) ---
+  guidance_title: { en: 'Personalised guidance', sw: 'Ushauri binafsi' },
+  guidance_subtitle: {
+    en: 'Top actions for this person, based on their answers',
+    sw: 'Hatua muhimu kwa mtu huyu, kulingana na majibu yake',
+  },
+  g_emergency_title: { en: 'Emergency — refer now', sw: 'Dharura — peleka sasa' },
+  g_emergency_msg: {
+    en: 'Blood pressure is dangerously high. Take the person to a health facility immediately.',
+    sw: 'Shinikizo la damu liko juu kupita kiasi. Mpeleke mtu huyu kituo cha afya mara moja.',
+  },
+  g_refer_today_title: { en: 'Refer today', sw: 'Peleka hospitali leo' },
+  g_refer_today_msg: {
+    en: 'Overall risk is high. The person should be seen at a health facility today.',
+    sw: 'Hatari kwa ujumla iko juu. Mtu huyu aonwe kituo cha afya leo.',
+  },
+  g_bp_confirm_title: { en: 'Confirm high blood pressure', sw: 'Thibitisha shinikizo la juu' },
+  g_bp_confirm_msg: {
+    en: 'BP is in the high range. Refer to confirm the diagnosis and start management.',
+    sw: 'Shinikizo liko juu. Peleka kuthibitisha na kuanza matibabu.',
+  },
+  g_glucose_title: { en: 'Get a blood-sugar test', sw: 'Pima sukari ya damu' },
+  g_glucose_msg: {
+    en: 'Diabetes risk is raised. Refer for a fasting blood-glucose test.',
+    sw: 'Hatari ya kisukari imepanda. Peleka kupima sukari ya damu akiwa hajala.',
+  },
+  g_diabetes_care_title: { en: 'Diabetes care', sw: 'Utunzaji wa kisukari' },
+  g_diabetes_care_msg: {
+    en: 'Take medicines as prescribed, and check feet and eyes regularly to prevent complications.',
+    sw: 'Tumia dawa kama ulivyoelekezwa, na kagua miguu na macho mara kwa mara kuzuia madhara.',
+  },
+  g_med_adherence_title: { en: 'Take BP medicine daily', sw: 'Tumia dawa ya shinikizo kila siku' },
+  g_med_adherence_msg: {
+    en: 'Keep taking blood-pressure medicine every day, even when feeling well. Do not stop without advice.',
+    sw: 'Endelea kutumia dawa ya shinikizo kila siku, hata ukijihisi mzima. Usiache bila ushauri.',
+  },
+  g_smoking_title: { en: 'Stop smoking', sw: 'Acha kuvuta sigara' },
+  g_smoking_msg: {
+    en: 'Quitting tobacco is the single biggest step to lower heart and stroke risk. Ask about support to stop.',
+    sw: 'Kuacha tumbaku ni hatua kubwa zaidi ya kupunguza hatari ya moyo na kiharusi. Uliza msaada wa kuacha.',
+  },
+  g_weight_title: { en: 'Reduce weight', sw: 'Punguza uzito' },
+  g_weight_msg: {
+    en: 'Losing even 5–10% of body weight greatly lowers diabetes and BP risk. Smaller portions and less sugar help.',
+    sw: 'Kupunguza hata 5–10% ya uzito hupunguza sana hatari ya kisukari na shinikizo. Sehemu ndogo za chakula na sukari kidogo husaidia.',
+  },
+  g_overweight_title: { en: 'Avoid gaining weight', sw: 'Epuka kuongeza uzito' },
+  g_overweight_msg: {
+    en: 'Weight is a little high. Keep it from rising with healthy food and daily activity.',
+    sw: 'Uzito uko juu kidogo. Uzuie usiongezeke kwa chakula bora na mazoezi ya kila siku.',
+  },
+  g_waist_title: { en: 'Trim the waistline', sw: 'Punguza kiuno' },
+  g_waist_msg: {
+    en: 'Fat around the waist raises diabetes and heart risk. Daily activity and less sugary/fatty food reduce it.',
+    sw: 'Mafuta kiunoni huongeza hatari ya kisukari na moyo. Mazoezi ya kila siku na kupunguza vyakula vya sukari/mafuta husaidia.',
+  },
+  g_bp_recheck_title: { en: 'Recheck blood pressure', sw: 'Pima shinikizo tena' },
+  g_bp_recheck_msg: {
+    en: 'BP is slightly raised. Reduce salt, stay active, and recheck within 3 months.',
+    sw: 'Shinikizo limepanda kidogo. Punguza chumvi, fanya mazoezi, na pima tena ndani ya miezi 3.',
+  },
+  g_diet_title: { en: 'Eat healthier', sw: 'Kula chakula bora' },
+  g_diet_msg: {
+    en: 'Less salt, sugar and fried food; more vegetables, fruit and whole grains.',
+    sw: 'Chumvi, sukari na vyakula vya kukaanga kidogo; mboga, matunda na nafaka nzima zaidi.',
+  },
+  g_activity_title: { en: 'Be active daily', sw: 'Fanya mazoezi kila siku' },
+  g_activity_msg: {
+    en: 'Aim for about 30 minutes of brisk activity (e.g. walking) most days.',
+    sw: 'Lenga dakika 30 za mazoezi (kama kutembea haraka) siku nyingi.',
+  },
+  g_followup_title: { en: 'Next check-up', sw: 'Uchunguzi ujao' },
+  g_followup_today: { en: 'Follow up today at a health facility.', sw: 'Fuatilia leo kituo cha afya.' },
+  g_followup_week: { en: 'Follow up at a health facility this week.', sw: 'Fuatilia kituo cha afya wiki hii.' },
+  g_followup_12m: { en: 'Re-screen in 12 months.', sw: 'Pima tena baada ya miezi 12.' },
+  g_keepup_title: { en: 'Keep it up', sw: 'Endelea hivyo' },
+  g_keepup_msg: {
+    en: 'Risk is low — healthy habits are working. Keep eating well and staying active.',
+    sw: 'Hatari iko chini — tabia bora zinafanya kazi. Endelea kula vizuri na kufanya mazoezi.',
+  },
 } as const satisfies Record<string, Entry>
 
 export type StringKey = keyof typeof STRINGS
