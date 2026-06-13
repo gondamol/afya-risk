@@ -1,0 +1,198 @@
+import { useMemo, useState } from 'react'
+import { useAuth } from '../../auth/AuthContext'
+import { ageFromDob } from '../../db/ids'
+import { createMember, saveAssessment } from '../../db/repo'
+import { useI18n } from '../../i18n/I18nContext'
+import type { StringKey } from '../../i18n/strings'
+import { scoreCvd } from '../../scoring/cvd'
+import { combineRisk } from '../../scoring/combined'
+import { bmiFromMeasurements, scoreFindrisc } from '../../scoring/findrisc'
+import { triageBp } from '../../scoring/htn'
+import type { CombinedRiskLevel, FindriscBand, Sex } from '../../scoring/types'
+import { CombinedBanner, CvdBadge } from '../RiskBadge'
+import type { WizardState } from './types'
+
+const FINDRISC_LABEL: Record<FindriscBand, StringKey> = {
+  low: 'findrisc_low',
+  slightly_elevated: 'findrisc_slightly_elevated',
+  moderate: 'findrisc_moderate',
+  high: 'findrisc_high',
+}
+const LEVEL_TITLE: Record<CombinedRiskLevel, StringKey> = {
+  low: 'combined_low',
+  elevated: 'combined_elevated',
+  high: 'combined_high',
+}
+const LEVEL_ACTION: Record<CombinedRiskLevel, StringKey> = {
+  low: 'action_low',
+  elevated: 'action_elevated',
+  high: 'action_high',
+}
+const HTN_LABEL: Record<string, StringKey> = {
+  normal: 'htn_normal',
+  elevated: 'htn_elevated',
+  stage1: 'htn_stage1',
+  stage2: 'htn_stage2',
+  crisis: 'htn_crisis',
+}
+
+interface Props {
+  state: WizardState
+  set: (patch: Partial<WizardState>) => void
+  onBack: () => void
+  onSaved: () => void
+}
+
+/** Step 4 — combined result: runs all instruments, shows the traffic-light
+ *  with bilingual action messages, captures a referral, and persists. */
+export function ResultStep({ state, set, onBack, onSaved }: Props) {
+  const { t } = useI18n()
+  const { user } = useAuth()
+  const [busy, setBusy] = useState(false)
+
+  const computed = useMemo(() => {
+    const sex = (state.sex || 'male') as Sex
+    const age = ageFromDob(state.dob)
+    const bmi = bmiFromMeasurements(parseFloat(state.weight), parseFloat(state.height))
+    const waist = parseFloat(state.waist)
+    const sbp = parseFloat(state.sbp)
+    const dbp = state.dbp ? parseFloat(state.dbp) : null
+
+    const findrisc = scoreFindrisc({
+      ageYears: age,
+      bmi,
+      waistCm: waist,
+      sex,
+      onAntihypertensives: state.onAntihypertensives ?? false,
+      historyHighGlucose: state.historyHighGlucose ?? false,
+    })
+    const cvd = scoreCvd({
+      hasDiabetes: state.hasDiabetes ?? false,
+      sex,
+      isSmoker: state.isSmoker ?? false,
+      ageYears: age,
+      sbp,
+    })
+    const htn = state.hasBpDevice && dbp != null ? triageBp(sbp, dbp) : undefined
+    const combined = combineRisk(findrisc, cvd, htn)
+    return { sex, age, bmi, waist, sbp, dbp, findrisc, cvd, htn, combined }
+  }, [state])
+
+  async function handleSave() {
+    if (!user) return
+    setBusy(true)
+    try {
+      let memberId = state.memberId
+      if (!memberId) {
+        const m = await createMember({
+          study_id: state.study_id,
+          chp_id: user.id,
+          dob: state.dob,
+          sex: computed.sex,
+          ward_id: state.ward_id || null,
+          name: state.name,
+          phone: state.phone || null,
+          gps_lat: state.gps_lat,
+          gps_lng: state.gps_lng,
+          consented: state.consented,
+        })
+        memberId = m.id
+      }
+      await saveAssessment({
+        member_id: memberId,
+        chp_id: user.id,
+        findrisc_score: computed.findrisc.score,
+        cvd_risk_colour: computed.cvd.colour,
+        combined_risk_level: computed.combined.level,
+        sbp: Number.isFinite(computed.sbp) ? computed.sbp : null,
+        dbp: computed.dbp,
+        has_dm: state.hasDiabetes ?? false,
+        is_smoker: state.isSmoker ?? false,
+        bmi: computed.bmi,
+        waist_cm: computed.waist,
+        age_at_assessment: computed.age,
+        referral_made: state.referral_made,
+        referral_facility: state.referral_facility || null,
+      })
+      onSaved()
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const { findrisc, cvd, htn, combined } = computed
+
+  return (
+    <div>
+      <CombinedBanner
+        level={combined.level}
+        title={t(LEVEL_TITLE[combined.level])}
+        action={t(LEVEL_ACTION[combined.level])}
+      />
+
+      {htn?.isCrisis ? (
+        <p className="mt-3 rounded-xl bg-risk-deepred p-3 text-center font-bold text-white">
+          ⚠ {t('crisis_warning')}
+        </p>
+      ) : null}
+
+      <div className="card mt-4">
+        <h3 className="mb-1 font-bold">{t('diabetes_risk')}</h3>
+        <p className="text-2xl font-extrabold text-brand">{findrisc.score}/18</p>
+        <p className="text-gray-700">{t(FINDRISC_LABEL[findrisc.band])}</p>
+        {findrisc.referForGlucoseTest ? (
+          <p className="mt-2 font-semibold text-risk-orange">→ {t('refer_glucose')}</p>
+        ) : null}
+      </div>
+
+      <div className="card mt-4">
+        <h3 className="mb-2 font-bold">{t('cvd_risk')}</h3>
+        <CvdBadge colour={cvd.colour} label={cvd.riskRange} />
+        {cvd.ageBelowChart ? (
+          <p className="mt-2 text-sm text-gray-500">{t('cvd_age_caveat')}</p>
+        ) : null}
+      </div>
+
+      {htn ? (
+        <div className="card mt-4">
+          <h3 className="mb-1 font-bold">{t('htn_title')}</h3>
+          <p className="text-lg font-semibold">{t(HTN_LABEL[htn.category])}</p>
+        </div>
+      ) : null}
+
+      <div className="card mt-4">
+        <label className="flex items-center gap-3">
+          <input
+            type="checkbox"
+            className="h-6 w-6"
+            checked={state.referral_made}
+            onChange={(e) => set({ referral_made: e.target.checked })}
+          />
+          <span className="font-semibold">{t('record_referral')}</span>
+        </label>
+        {state.referral_made ? (
+          <div className="mt-3">
+            <label className="label" htmlFor="facility">
+              {t('referral_facility')}
+            </label>
+            <input
+              id="facility"
+              className="field"
+              value={state.referral_facility}
+              onChange={(e) => set({ referral_facility: e.target.value })}
+            />
+          </div>
+        ) : null}
+      </div>
+
+      <div className="mt-5 flex gap-3">
+        <button type="button" className="btn-secondary flex-1" onClick={onBack}>
+          {t('back')}
+        </button>
+        <button type="button" className="btn-primary flex-1" disabled={busy} onClick={handleSave}>
+          {busy ? t('loading') : t('finish')}
+        </button>
+      </div>
+    </div>
+  )
+}
