@@ -46,9 +46,40 @@ export const STRINGS = {
   login_failed: { en: 'Wrong phone number or PIN', sw: 'Nambari ya simu au PIN si sahihi' },
   phone_taken: { en: 'That phone number is already registered', sw: 'Nambari hiyo tayari imesajiliwa' },
   pin_hint: { en: 'Choose a 4-digit PIN', sw: 'Chagua PIN ya tarakimu 4' },
+  demo_try: { en: 'Try the demo', sw: 'Jaribu onyesho' },
+  demo_as_chp: { en: 'Enter as CHP', sw: 'Ingia kama CHP' },
+  demo_as_supervisor: { en: 'Enter as Supervisor', sw: 'Ingia kama Msimamizi' },
+  demo_hint: {
+    en: 'Loaded with sample community members and screenings.',
+    sw: 'Imejaa mfano wa wanajamii na uchunguzi.',
+  },
+
+  // --- Navigation ---
+  nav_home: { en: 'Home', sw: 'Nyumbani' },
+  nav_members: { en: 'People', sw: 'Watu' },
+  nav_screen: { en: 'Screen', sw: 'Pima' },
+  nav_learn: { en: 'Learn', sw: 'Jifunze' },
+  nav_more: { en: 'More', sw: 'Zaidi' },
 
   // --- Dashboard ---
   dashboard: { en: 'Home', sw: 'Nyumbani' },
+  today: { en: 'Today', sw: 'Leo' },
+  this_week: { en: 'This week', sw: 'Wiki hii' },
+  recent_screenings: { en: 'Recent screenings', sw: 'Uchunguzi wa hivi karibuni' },
+  view_all: { en: 'View all', sw: 'Ona yote' },
+  quick_actions: { en: 'Quick actions', sw: 'Vitendo vya haraka' },
+  learn_explore: { en: 'Learn & educate', sw: 'Jifunze na fundisha' },
+  profile: { en: 'Profile', sw: 'Wasifu' },
+  about: { en: 'About', sw: 'Kuhusu' },
+  about_text: {
+    en: 'Afya Risk helps Community Health Promoters screen, educate, and follow community members for diabetes and hypertension risk — offline-first.',
+    sw: 'Afya Risk husaidia Wahudumu wa Afya kuchunguza, kufundisha, na kufuatilia wanajamii kuhusu hatari ya kisukari na shinikizo la damu — bila kuhitaji intaneti.',
+  },
+  data_privacy: { en: 'Data & privacy', sw: 'Data na faragha' },
+  privacy_text: {
+    en: 'Names and phone numbers are stored only on this device and never appear in exports or AI requests. Exports use study IDs only.',
+    sw: 'Majina na nambari za simu huhifadhiwa kwenye kifaa hiki pekee na hayaonekani kwenye mauzo wala maombi ya AI. Mauzo hutumia nambari za utafiti pekee.',
+  },
   welcome: { en: 'Welcome, {name}', sw: 'Karibu, {name}' },
   new_assessment: { en: 'New screening', sw: 'Uchunguzi mpya' },
   my_members: { en: 'My community members', sw: 'Wanajamii wangu' },
