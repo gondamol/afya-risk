@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { Assess } from './pages/Assess'
 import { Dashboard } from './pages/Dashboard'
+import { EditMember } from './pages/EditMember'
 import { Learn } from './pages/Learn'
 import { LearnTopic } from './pages/LearnTopic'
 import { Login } from './pages/Login'
@@ -27,6 +28,7 @@ export default function App() {
       <Route path="/saved" element={<Protected><Saved /></Protected>} />
       <Route path="/members" element={<Protected><MemberList /></Protected>} />
       <Route path="/member/:memberId" element={<Protected><MemberDetail /></Protected>} />
+      <Route path="/member/:memberId/edit" element={<Protected><EditMember /></Protected>} />
       <Route path="/learn" element={<Protected><Learn /></Protected>} />
       <Route path="/learn/:topicId" element={<Protected><LearnTopic /></Protected>} />
       <Route path="/more" element={<Protected><More /></Protected>} />

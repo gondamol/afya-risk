@@ -195,6 +195,21 @@ export const STRINGS = {
     sw: 'Shinikizo la damu liko juu sana — mpeleke hospitali mara moja.',
   },
 
+  edit: { en: 'Edit', sw: 'Hariri' },
+  edit_member: { en: 'Edit details', sw: 'Hariri maelezo' },
+  delete: { en: 'Delete', sw: 'Futa' },
+  delete_member: { en: 'Delete this member', sw: 'Futa mwanajamii huyu' },
+  delete_assessment: { en: 'Delete this screening', sw: 'Futa uchunguzi huu' },
+  confirm_delete_member: {
+    en: 'Delete this member and all their screenings? This cannot be undone.',
+    sw: 'Futa mwanajamii huyu na uchunguzi wake wote? Haiwezi kutenduliwa.',
+  },
+  confirm_delete_assessment: {
+    en: 'Delete this screening? This cannot be undone.',
+    sw: 'Futa uchunguzi huu? Haiwezi kutenduliwa.',
+  },
+  saved_changes: { en: 'Changes saved', sw: 'Mabadiliko yamehifadhiwa' },
+
   record_referral: { en: 'Record referral', sw: 'Rekodi rufaa' },
   referral_facility: { en: 'Referral facility', sw: 'Kituo cha rufaa' },
   finish: { en: 'Finish & save', sw: 'Maliza na hifadhi' },

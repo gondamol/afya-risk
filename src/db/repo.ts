@@ -4,7 +4,7 @@
 
 import { db } from './db'
 import { ageFromDob, newId, nowIso } from './ids'
-import { enqueue } from './sync'
+import { dropPending, enqueue } from './sync'
 import {
   INSTRUMENT_VERSION,
   type Assessment,
@@ -96,6 +96,65 @@ export function listAssessmentsByMember(memberId: string): Promise<Assessment[]>
 
 export function getMemberPii(memberId: string): Promise<MemberPii | undefined> {
   return db.memberPii.get(memberId)
+}
+
+export interface MemberPatch {
+  study_id?: string
+  dob?: string
+  sex?: Sex
+  ward_id?: string | null
+  name?: string
+  phone?: string | null
+}
+
+/** Edit a member's details (e.g. fix a duplicate study id). Re-queues an
+ *  upsert so the correction propagates to the cloud. PII stays local. */
+export async function updateMember(id: string, patch: MemberPatch): Promise<void> {
+  await db.transaction('rw', db.members, db.memberPii, db.syncQueue, async () => {
+    const m = await db.members.get(id)
+    if (!m) return
+    const updated: CommunityMember = {
+      ...m,
+      study_id: patch.study_id ?? m.study_id,
+      dob: patch.dob ?? m.dob,
+      sex: patch.sex ?? m.sex,
+      ward_id: patch.ward_id !== undefined ? patch.ward_id : m.ward_id,
+    }
+    await db.members.put(updated)
+    const pii = await db.memberPii.get(id)
+    await db.memberPii.put({
+      member_id: id,
+      name: patch.name ?? pii?.name ?? '',
+      phone: patch.phone !== undefined ? patch.phone : (pii?.phone ?? null),
+    })
+    await enqueue('community_members', id, updated)
+  })
+}
+
+/** Delete a single assessment locally and queue a cloud delete. */
+export async function deleteAssessment(id: string): Promise<void> {
+  await db.transaction('rw', db.assessments, db.syncQueue, async () => {
+    await db.assessments.delete(id)
+    await dropPending(id)
+    await enqueue('assessments', id, { id }, 'delete')
+  })
+}
+
+/** Delete a member and all their assessments locally, and queue cloud deletes.
+ *  PII is removed locally (it was never synced). */
+export async function deleteMember(id: string): Promise<void> {
+  await db.transaction('rw', db.members, db.memberPii, db.assessments, db.syncQueue, async () => {
+    const assessments = await db.assessments.where('member_id').equals(id).toArray()
+    for (const a of assessments) {
+      await db.assessments.delete(a.id)
+      await dropPending(a.id)
+      await enqueue('assessments', a.id, { id: a.id }, 'delete')
+    }
+    await db.memberPii.delete(id)
+    await db.members.delete(id)
+    await dropPending(id)
+    await enqueue('community_members', id, { id }, 'delete')
+  })
 }
 
 export async function seedWards(wards: Ward[]): Promise<void> {

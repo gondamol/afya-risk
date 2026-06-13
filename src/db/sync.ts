@@ -14,15 +14,31 @@ import type { SyncQueueRow } from './types'
 export type SyncTable = SyncQueueRow['table_name']
 
 /** Queue a row for cloud sync. Call inside the same tx as the data write. */
-export async function enqueue(table: SyncTable, rowId: string, row: unknown): Promise<void> {
+export async function enqueue(
+  table: SyncTable,
+  rowId: string,
+  row: unknown,
+  op: 'upsert' | 'delete' = 'upsert',
+): Promise<void> {
   await db.syncQueue.add({
     id: newId(),
     table_name: table,
     row_id: rowId,
-    payload: JSON.stringify(row),
+    payload: JSON.stringify(row ?? {}),
+    op,
     created_at: nowIso(),
     synced_at: null,
   })
+}
+
+/** Drop any unsynced queue entries for a row (e.g. pending upserts superseded
+ *  by a delete). Returns how many were removed. */
+export async function dropPending(rowId: string): Promise<number> {
+  const stale = await db.syncQueue
+    .filter((r) => r.row_id === rowId && r.synced_at === null)
+    .primaryKeys()
+  await db.syncQueue.bulkDelete(stale)
+  return stale.length
 }
 
 export async function pendingCount(): Promise<number> {
@@ -122,8 +138,12 @@ export async function flushSyncQueue(): Promise<FlushResult> {
 
   for (const item of pending) {
     try {
-      const payload = mapForCloud(item.table_name, JSON.parse(item.payload), cloudUserId)
-      const { error } = await supabase.from(item.table_name).upsert(payload)
+      const { error } =
+        item.op === 'delete'
+          ? await supabase.from(item.table_name).delete().eq('id', item.row_id)
+          : await supabase
+              .from(item.table_name)
+              .upsert(mapForCloud(item.table_name, JSON.parse(item.payload), cloudUserId))
       if (error) {
         return {
           pushed,

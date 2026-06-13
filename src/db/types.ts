@@ -76,7 +76,9 @@ export interface SyncQueueRow {
   id: string
   table_name: 'users' | 'community_members' | 'assessments' | 'wards'
   row_id: string
-  payload: string // JSON of the row
+  payload: string // JSON of the row (for upsert; ignored for delete)
+  /** Operation to apply in the cloud. Older rows without this are upserts. */
+  op?: 'upsert' | 'delete'
   created_at: string
   synced_at: string | null
 }
