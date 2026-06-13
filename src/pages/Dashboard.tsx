@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useAuth } from '../auth/AuthContext'
 import { Layout } from '../components/Layout'
 import { db } from '../db/db'
+import { followupStatus, memberNextFollowup } from '../db/longitudinal'
 import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
 import type { StringKey } from '../i18n/strings'
@@ -48,12 +49,25 @@ export function Dashboard() {
       .slice(0, 5)
       .map((a) => ({ a, study_id: studyById.get(a.member_id) ?? '—' }))
 
+    // Follow-ups that are due or overdue, soonest first — the CHP's worklist.
+    const due = latestArr
+      .map((a) => ({
+        member_id: a.member_id,
+        study_id: studyById.get(a.member_id) ?? '—',
+        next: memberNextFollowup([a]),
+        status: followupStatus(memberNextFollowup([a])),
+      }))
+      .filter((d) => d.status === 'overdue' || d.status === 'due_soon')
+      .sort((a, b) => (a.next ?? '').localeCompare(b.next ?? ''))
+      .slice(0, 8)
+
     return {
       members: members.length,
       screened: assessments.length,
       high: latestArr.filter((a) => a.combined_risk_level === 'high').length,
       elevated: latestArr.filter((a) => a.combined_risk_level === 'elevated').length,
       recent,
+      due,
     }
   }, [user?.id, isChp])
 
@@ -73,6 +87,34 @@ export function Dashboard() {
       <Link to="/find" className="btn-primary mt-4 w-full text-base">
         ＋ {t('new_assessment')}
       </Link>
+
+      {/* Follow-ups due */}
+      {data && data.due.length > 0 ? (
+        <section className="mt-6">
+          <h2 className="mb-2 font-bold">🔔 {t('followup_due_title')}</h2>
+          <ul className="space-y-2">
+            {data.due.map((d) => (
+              <li key={d.member_id}>
+                <Link to={`/member/${d.member_id}`} className="card flex items-center gap-3">
+                  <span
+                    className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${
+                      d.status === 'overdue' ? 'bg-risk-red' : 'bg-risk-orange'
+                    }`}
+                  />
+                  <span className="flex-1 font-semibold">{d.study_id}</span>
+                  <span
+                    className={`text-xs font-semibold ${
+                      d.status === 'overdue' ? 'text-risk-red' : 'text-risk-orange'
+                    }`}
+                  >
+                    {d.status === 'overdue' ? t('followup_overdue') : d.next?.slice(0, 10)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {/* Recent screenings */}
       <div className="mt-6 flex items-center justify-between">

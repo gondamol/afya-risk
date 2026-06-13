@@ -1,5 +1,6 @@
 import type { Sex } from '../../scoring/types'
 import type { RiskFactors } from '../../db/riskFactors'
+import type { Outcomes } from '../../db/outcomes'
 
 /** Mutable form state carried across the assessment wizard steps. Numeric
  *  inputs are held as strings (raw input) and parsed when scoring. */
@@ -34,6 +35,9 @@ export interface WizardState {
   // --- Lifestyle & context (all optional) ---
   riskFactors: RiskFactors
 
+  // --- Clinical outcomes (all optional) ---
+  outcomes: Outcomes
+
   // --- Referral ---
   referral_made: boolean
   referral_facility: string
@@ -61,6 +65,7 @@ export const emptyWizard: WizardState = {
   sbp: '',
   dbp: '',
   riskFactors: {},
+  outcomes: {},
   referral_made: false,
   referral_facility: '',
 }

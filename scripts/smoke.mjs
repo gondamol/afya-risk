@@ -44,15 +44,12 @@ try {
   await type('#rphone', '0700111222')
   await type('#rpin', '1234')
   await clickText('Fungua akaunti')
-  await $('a[href="/assess"]')
+  await $('a[href="/find"]')
   log('registered + on dashboard')
 
   await page.goto(`${URL}/assess`, { waitUntil: 'networkidle0' })
   // Member step: text/tel/date inputs share class .field; selects are sex, ward.
   await $('main input.field')
-  const memInputs = await page.$$('main input.field') // [study, name, phone, dob]
-  await memInputs[0].type('SMK-001')
-  await memInputs[1].type('Jane Test')
   await page.evaluate(() => {
     // React 19 tracks value via a hidden setter; bypass it to trigger onChange.
     const setNative = (el, proto, val) => {
@@ -60,6 +57,10 @@ try {
       el.dispatchEvent(new Event('input', { bubbles: true }))
       el.dispatchEvent(new Event('change', { bubbles: true }))
     }
+    const inputs = [...document.querySelectorAll('main input.field')] // [study, name, phone, nationalId, ...]
+    // study_id is auto-generated on mount — overwrite it (don't append).
+    setNative(inputs[0], window.HTMLInputElement, 'SMK-001')
+    setNative(inputs[1], window.HTMLInputElement, 'Jane Test')
     setNative(document.querySelector('input[type="date"]'), window.HTMLInputElement, '1958-01-01')
     setNative(document.querySelector('main select.field'), window.HTMLSelectElement, 'male')
   })
@@ -109,6 +110,11 @@ try {
   })
   await clickText('Endelea')
   log('lifestyle step done')
+
+  // Clinical outcomes step (all optional) — skip straight through.
+  await page.waitForFunction(() => document.body.textContent.includes('Matokeo ya kiafya'))
+  await clickText('Endelea')
+  log('outcomes step done')
 
   // Result
   await page.waitForFunction(() => document.body.textContent.includes('HATARI KUBWA'))

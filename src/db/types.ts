@@ -5,6 +5,7 @@
 
 import type { CombinedRiskLevel, CvdColour, Sex } from '../scoring/types'
 import type { RiskFactors } from './riskFactors'
+import type { Outcomes } from './outcomes'
 
 export type Role = 'chp' | 'supervisor' | 'admin'
 
@@ -71,6 +72,12 @@ export interface Assessment {
   referral_facility: string | null
   /** Optional comprehensive risk-factor snapshot (WHO STEPS + determinants). */
   risk_factors?: RiskFactors
+  /** Optional longitudinal clinical outcomes snapshot (diagnoses, meds,
+   *  complications, remission). */
+  outcomes?: Outcomes
+  /** When the next visit is due. Set explicitly by the CHP, or derived from the
+   *  risk level. Null/absent means "derive on read". */
+  next_followup_at?: string | null
   created_at: string
 }
 
