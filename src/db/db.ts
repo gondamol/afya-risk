@@ -11,6 +11,7 @@ import type {
   User,
   Ward,
 } from './types'
+import type { SelfScreen } from './selfScreen'
 
 export class AfyaDB extends Dexie {
   users!: Table<User, string>
@@ -19,6 +20,8 @@ export class AfyaDB extends Dexie {
   assessments!: Table<Assessment, string>
   wards!: Table<Ward, string>
   syncQueue!: Table<SyncQueueRow, string>
+  /** Public self-screenings — local-only, never synced (consumer self-tracking). */
+  selfScreens!: Table<SelfScreen, string>
 
   constructor() {
     super('afya-risk')
@@ -30,6 +33,10 @@ export class AfyaDB extends Dexie {
       assessments: 'id, member_id, chp_id, assessment_date, combined_risk_level',
       wards: 'id, sub_county, county',
       syncQueue: 'id, synced_at, created_at',
+    })
+    // v2 adds the public self-screening store (local device only).
+    this.version(2).stores({
+      selfScreens: 'id, created_at',
     })
   }
 }

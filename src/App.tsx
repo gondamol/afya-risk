@@ -12,6 +12,9 @@ import { MemberList } from './pages/MemberList'
 import { More } from './pages/More'
 import { Register } from './pages/Register'
 import { Saved } from './pages/Saved'
+import { SelfHome } from './pages/SelfHome'
+import { SelfResult } from './pages/SelfResult'
+import { SelfScreen } from './pages/SelfScreen'
 import { SupervisorDashboard } from './pages/SupervisorDashboard'
 
 function Protected({ children, roles }: { children: React.ReactNode; roles?: ('chp' | 'supervisor' | 'admin')[] }) {
@@ -23,6 +26,10 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      {/* Public self-screening — no login required, data stays on device. */}
+      <Route path="/screen" element={<SelfHome />} />
+      <Route path="/screen/new" element={<SelfScreen />} />
+      <Route path="/screen/result/:id" element={<SelfResult />} />
       <Route path="/" element={<Protected><Dashboard /></Protected>} />
       <Route path="/find" element={<Protected><Find /></Protected>} />
       <Route path="/assess" element={<Protected><Assess /></Protected>} />

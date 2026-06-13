@@ -88,6 +88,19 @@ export function Login() {
         </Link>
       </form>
 
+      {/* Public self-screening — no account needed. */}
+      <Link
+        to="/screen"
+        className="card mt-4 flex items-center gap-3 text-gray-900 active:bg-gray-50"
+      >
+        <span className="text-2xl">🧍</span>
+        <span className="flex-1">
+          <span className="block font-bold">{t('self_cta_title')}</span>
+          <span className="block text-sm text-gray-500">{t('self_cta_sub')}</span>
+        </span>
+        <span className="text-gray-400">→</span>
+      </Link>
+
       {/* One-tap demo access */}
       <div className="card mt-4 text-gray-900">
         <h3 className="font-bold">🚀 {t('demo_try')}</h3>

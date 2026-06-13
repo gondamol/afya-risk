@@ -608,6 +608,59 @@ export const STRINGS = {
     sw: 'Ukaguzi wa haraka wa daktari — anza matibabu na udhibiti mkali wa vichocheo.',
   },
 
+  // --- Public self-screening ---
+  self_cta_title: { en: 'Check your own risk', sw: 'Pima hatari yako mwenyewe' },
+  self_cta_sub: { en: 'Free self-screening — no account needed', sw: 'Uchunguzi wa bure — bila akaunti' },
+  self_home_title: { en: 'My health check', sw: 'Uchunguzi wangu wa afya' },
+  self_hero_title: { en: 'Know your diabetes & heart risk', sw: 'Jua hatari yako ya kisukari na moyo' },
+  self_hero_text: {
+    en: 'A 2-minute self-check using the same validated tools health workers use. Your answers stay on your phone.',
+    sw: 'Uchunguzi wa dakika 2 ukitumia vifaa vilevile vilivyothibitishwa vinavyotumiwa na wahudumu wa afya. Majibu yako hubaki kwenye simu yako.',
+  },
+  self_start: { en: 'Start my health check', sw: 'Anza uchunguzi wangu' },
+  self_history: { en: 'My past checks', sw: 'Uchunguzi wangu wa awali' },
+  self_no_history: { en: 'No checks yet — start your first above.', sw: 'Hakuna uchunguzi bado — anza wa kwanza hapo juu.' },
+  self_chp_login: { en: 'Health worker? Sign in', sw: 'Mhudumu wa afya? Ingia' },
+
+  self_screen_title: { en: 'My health check', sw: 'Uchunguzi wangu wa afya' },
+  self_screen_intro: {
+    en: 'Answer what you can. Weight, height, age and sex are needed; the rest improves accuracy.',
+    sw: 'Jibu unavyoweza. Uzito, urefu, umri na jinsia vinahitajika; mengine huboresha usahihi.',
+  },
+  self_optional: { en: 'optional', sw: 'si lazima' },
+  self_know_bp: { en: 'Do you know your blood pressure?', sw: 'Je, unajua shinikizo lako la damu?' },
+  self_see_result: { en: 'See my result', sw: 'Ona matokeo yangu' },
+  self_privacy_note: {
+    en: 'Your answers are stored only on this device and never uploaded.',
+    sw: 'Majibu yako huhifadhiwa kwenye kifaa hiki pekee na hayapakiwi.',
+  },
+
+  self_result_title: { en: 'My result', sw: 'Matokeo yangu' },
+  self_result_for: { en: 'Based on what you entered (age {age})', sw: 'Kwa kuzingatia uliyoweka (umri {age})' },
+  self_head_low: { en: "You're doing well", sw: 'Unaendelea vizuri' },
+  self_head_borderline: { en: 'Worth watching', sw: 'Inafaa kufuatiliwa' },
+  self_head_raised: { en: 'Time to take action', sw: 'Wakati wa kuchukua hatua' },
+  self_head_high: { en: 'Please see a clinician', sw: 'Tafadhali muone daktari' },
+  self_head_very_high: { en: 'Get medical care now', sw: 'Pata matibabu sasa' },
+  self_actions_title: { en: 'What you can do', sw: 'Unachoweza kufanya' },
+  self_actions_subtitle: {
+    en: 'Practical steps to maintain, improve or reverse your risk.',
+    sw: 'Hatua za vitendo za kudumisha, kuboresha au kupunguza hatari yako.',
+  },
+  self_recheck_title: { en: 'Check again', sw: 'Pima tena' },
+  self_recheck_on: { en: 'Plan your next check around {date}.', sw: 'Panga uchunguzi wako ujao karibu na {date}.' },
+  self_recheck_overdue: { en: "It's time to check again.", sw: 'Ni wakati wa kupima tena.' },
+  self_reminder_enable: { en: '🔔 Remind me', sw: '🔔 Nikumbushe' },
+  self_reminder_on: { en: 'Reminder is on for this device.', sw: 'Ukumbusho umewashwa kwa kifaa hiki.' },
+  self_reminder_set_title: { en: 'Reminder set', sw: 'Ukumbusho umewekwa' },
+  self_reminder_set_body: { en: 'We will remind you around {date}.', sw: 'Tutakukumbusha karibu na {date}.' },
+  self_disclaimer: {
+    en: 'This is a screening guide, not a diagnosis. See a health worker for confirmation.',
+    sw: 'Huu ni mwongozo wa uchunguzi, si utambuzi. Muone mhudumu wa afya kwa uthibitisho.',
+  },
+  self_screen_again: { en: 'Do a new check', sw: 'Fanya uchunguzi mpya' },
+  self_view_history: { en: 'View my history', sw: 'Ona historia yangu' },
+
   // --- Supervisor cohort ---
   sup_cohort: { en: 'Cohort (followed over time)', sw: 'Kundi (linalofuatiliwa)' },
   sup_followed: { en: 'Followed (2+ visits)', sw: 'Waliofuatiliwa (ziara 2+)' },
