@@ -104,6 +104,20 @@ Public accounts use the same Supabase Auth pool as CHPs but never touch CHP or
 community-member data — RLS scopes each consumer to their own rows. With Supabase
 unconfigured, the account UI is hidden and self-screens stay on the device.
 
+### Push re-screen reminders (optional)
+
+To send signed-in consumers a re-screen reminder even when the app is closed:
+
+1. Apply migration `0010_push.sql` (per-user `push_subscriptions` + a dedupe
+   marker on `self_screens`).
+2. Generate VAPID keys once: `npx web-push generate-vapid-keys`.
+3. Set env: `VITE_VAPID_PUBLIC_KEY` (client) and, **server-only** (no `VITE_`),
+   `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`,
+   `SUPABASE_SERVICE_ROLE_KEY`, and `CRON_SECRET`.
+4. The daily Vercel Cron (`vercel.json` → `/api/push/dispatch`) notifies anyone
+   whose `next_screen_at` is due. Without these vars the dispatcher returns 503
+   and the app still shows its in-app reminder banner.
+
 How sync auth works: each CHP logs in locally with phone + PIN, and the app
 transparently signs them into Supabase Auth (`<phone>@<domain>` + a PIN-derived
 password) when online. Row Level Security keys on the Supabase user id, and the

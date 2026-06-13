@@ -32,7 +32,7 @@ export async function requestNotifications(): Promise<NotifyPermission> {
 export function showNotification(title: string, body: string): void {
   if (!notificationsSupported() || Notification.permission !== 'granted') return
   try {
-    new Notification(title, { body, icon: '/icon-192.png', badge: '/icon-192.png' })
+    new Notification(title, { body, icon: '/pwa-192.png', badge: '/pwa-192.png' })
   } catch {
     // Some browsers require notifications to be shown via the service worker;
     // failing silently is acceptable for this best-effort confirmation.
