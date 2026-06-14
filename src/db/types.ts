@@ -50,6 +50,22 @@ export interface MemberPii {
   /** National ID — a direct identifier; local-only, never synced or exported.
    *  Used (with phone) to find a returning person across visits. */
   national_id?: string | null
+  /** Whether the member consented to receive SMS reminders on their phone.
+   *  Local-only (lives with the phone number, which never leaves the device). */
+  sms_opt_in?: boolean
+  sms_opt_in_at?: string | null
+}
+
+/** SMS reminder kinds the CHP can send to a consenting member. */
+export type SmsKind = 'rescreen' | 'linkage' | 'clinic'
+
+/** Local-only log of SMS reminders sent, for cooldown/dedupe. Never synced —
+ *  it references a member by id and carries no phone number. */
+export interface SmsLogRow {
+  id: string
+  member_id: string
+  kind: SmsKind
+  sent_at: string
 }
 
 export interface Assessment {
