@@ -59,9 +59,74 @@ export const STATS_SOURCE: Bilingual = {
   sw: 'Vyanzo: STEPS Kenya 2015 (Mohamed 2018); Duhuze Karera 2023. Marejeo kamili kwenye ukurasa wa Sayansi.',
 }
 
+/** Confident, value-led eyebrow for the hero (NOT a "we need money" line). */
+export const CATEGORY: Bilingual = {
+  en: 'Community NCD prevention · Implementation research · Western Kenya',
+  sw: 'Kinga ya magonjwa sugu ya jamii · Utafiti wa utekelezaji · Magharibi mwa Kenya',
+}
+
+/** Footer mission line. */
+export const MISSION: Bilingual = {
+  en: 'Catching diabetes and high blood pressure early — and reversing them where we can — in the communities that surveillance misses.',
+  sw: 'Kugundua kisukari na shinikizo la damu mapema — na kuvigeuza pale tunapoweza — katika jamii ambazo ufuatiliaji haujafikia.',
+}
+
 export const FUNDER_CTA: Bilingual = {
-  en: 'We are seeking partners and funding to validate and scale this work — counties, researchers, implementers, and funders who want community NCD prevention that learns over time. The platform is built and tested; the next step is a county pilot and a study of community-delivered remission.',
-  sw: 'Tunatafuta washirika na ufadhili wa kuthibitisha na kupanua kazi hii — kaunti, watafiti, watekelezaji, na wafadhili wanaotaka kinga ya magonjwa sugu ya jamii inayojifunza kwa muda. Jukwaa limejengwa na kujaribiwa; hatua inayofuata ni jaribio la kaunti na utafiti wa kupona kupitia jamii.',
+  en: 'Back a program that turns routine community visits into measurable prevention — and the evidence to scale it nationally. The platform is built and tested; with partners and funding the next step is a county rollout and the first study of community-delivered diabetes remission in sub-Saharan Africa. We work with counties, researchers, implementers, and funders.',
+  sw: 'Unga mkono mpango unaogeuza ziara za kawaida za jamii kuwa kinga inayopimika — na ushahidi wa kuupanua kitaifa. Jukwaa limejengwa na kujaribiwa; kwa washirika na ufadhili, hatua inayofuata ni utekelezaji wa kaunti na utafiti wa kwanza wa kupona kwa kisukari kupitia jamii Afrika Kusini mwa Jangwa. Tunafanya kazi na kaunti, watafiti, watekelezaji, na wafadhili.',
+}
+
+/** Companion implementation/action-research studies that run alongside the
+ *  platform — shows this is a research PROGRAMME, not just an app. */
+export const RESEARCH_PROGRAM: { intro: Bilingual; items: { h: Bilingual; p: Bilingual }[] } = {
+  intro: {
+    en: 'This is action and implementation research: the platform delivers care and generates the evidence at the same time. Several studies run alongside it, each a fundable output on its own.',
+    sw: 'Huu ni utafiti wa hatua na utekelezaji: jukwaa hutoa huduma na kuzalisha ushahidi kwa wakati mmoja. Tafiti kadhaa huendeshwa pamoja nalo, kila moja ikiwa matokeo yanayoweza kufadhiliwa peke yake.',
+  },
+  items: [
+    {
+      h: { en: 'A locally-validated Kenyan risk score', sw: 'Alama ya hatari ya Kenya iliyothibitishwa kienyeji' },
+      p: {
+        en: 'Recalibrate the imported FINDRISC and WHO charts on local data into the first risk score validated for this population.',
+        sw: 'Rekebisha chati za FINDRISC na WHO zilizoletwa kwa data ya ndani kuwa alama ya kwanza ya hatari iliyothibitishwa kwa watu hawa.',
+      },
+    },
+    {
+      h: { en: 'Community-delivered remission study', sw: 'Utafiti wa kupona kupitia jamii' },
+      p: {
+        en: 'A feasibility study, then a trial, of whether CHP-supported lifestyle change can put early type 2 diabetes into drug-free remission — a first for the region.',
+        sw: 'Utafiti wa uwezekano, kisha jaribio, la kama mabadiliko ya mtindo wa maisha yanayoungwa mkono na CHP yanaweza kuleta kupona kwa kisukari bila dawa — la kwanza kanda hii.',
+      },
+    },
+    {
+      h: { en: 'Health economics & cost-effectiveness', sw: 'Uchumi wa afya na ufanisi wa gharama' },
+      p: {
+        en: 'Cost per person screened and per case controlled — the evidence counties and the MoH need to budget for community NCD prevention.',
+        sw: 'Gharama kwa kila mtu aliyechunguzwa na kila kesi iliyodhibitiwa — ushahidi ambao kaunti na Wizara ya Afya zinahitaji kupanga bajeti ya kinga ya magonjwa sugu.',
+      },
+    },
+    {
+      h: { en: 'CHP training & implementation evaluation', sw: 'Tathmini ya mafunzo na utekelezaji wa CHP' },
+      p: {
+        en: 'Co-design and evaluate the CHP training package against a baseline — what it takes to deliver NCD prevention at community scale.',
+        sw: 'Buni pamoja na tathmini kifurushi cha mafunzo ya CHP dhidi ya msingi — kinachohitajika kutoa kinga ya magonjwa sugu kwa kiwango cha jamii.',
+      },
+    },
+    {
+      h: { en: 'Determinants: food security, gender & climate', sw: 'Visababishi: usalama wa chakula, jinsia na hali ya hewa' },
+      p: {
+        en: 'Link diet, food insecurity, gender roles and seasonal climate to cardiometabolic risk — the real drivers of the LMIC NCD transition.',
+        sw: 'Unganisha lishe, ukosefu wa chakula, majukumu ya kijinsia na hali ya hewa ya msimu na hatari ya moyo — visababishi halisi vya mabadiliko ya magonjwa sugu.',
+      },
+    },
+    {
+      h: { en: 'Evidence for county & national NCD policy', sw: 'Ushahidi wa sera za magonjwa sugu za kaunti na kitaifa' },
+      p: {
+        en: 'Aggregate, ward-level NCD intelligence (via DHIS2/KHIS) to inform planning, UHC, and Kenya’s NCD strategy.',
+        sw: 'Akili ya magonjwa sugu ya kiwango cha wadi (kupitia DHIS2/KHIS) kuongoza upangaji, UHC, na mkakati wa magonjwa sugu wa Kenya.',
+      },
+    },
+  ],
 }
 
 export interface SiteSection {
