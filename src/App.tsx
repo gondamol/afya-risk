@@ -20,6 +20,9 @@ import { SelfHome } from './pages/SelfHome'
 import { SelfResult } from './pages/SelfResult'
 import { SelfScreen } from './pages/SelfScreen'
 import { SupervisorDashboard } from './pages/SupervisorDashboard'
+import { Landing } from './pages/site/Landing'
+import { Science } from './pages/site/Science'
+import { Insights } from './pages/site/Insights'
 
 function Protected({ children, roles }: { children: React.ReactNode; roles?: ('chp' | 'supervisor' | 'admin')[] }) {
   return <ProtectedRoute roles={roles}>{children}</ProtectedRoute>
@@ -30,6 +33,10 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      {/* Public marketing & science site (Linda Afya) — no login. CHP app stays at "/". */}
+      <Route path="/about" element={<Landing />} />
+      <Route path="/science" element={<Science />} />
+      <Route path="/insights" element={<Insights />} />
       {/* Public self-screening — no login required, data stays on device. */}
       <Route path="/screen" element={<SelfHome />} />
       <Route path="/screen/new" element={<SelfScreen />} />
