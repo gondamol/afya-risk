@@ -28,7 +28,7 @@ export function Landing() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/screen"
-              className="min-h-tap inline-flex items-center rounded-xl bg-white px-5 py-3 font-bold text-brand shadow-sm transition hover:bg-white/90"
+              className="min-h-tap inline-flex items-center rounded-xl bg-accent px-5 py-3 font-bold text-white shadow-sm transition hover:bg-accent-dark"
             >
               {t('site_cta_screen')}
             </Link>
@@ -118,7 +118,7 @@ export function Landing() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="min-h-tap inline-flex items-center rounded-xl bg-white px-5 py-3 font-bold text-brand transition hover:bg-white/90"
+              className="min-h-tap inline-flex items-center rounded-xl bg-accent px-5 py-3 font-bold text-white transition hover:bg-accent-dark"
             >
               {t('site_contact')}
             </a>

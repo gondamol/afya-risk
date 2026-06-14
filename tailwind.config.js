@@ -16,6 +16,11 @@ export default {
           DEFAULT: '#0d7d56', // Kenyan health-green
           dark: '#095c3f',
         },
+        // Warm gold accent for public-site calls-to-action (pairs with the green).
+        accent: {
+          DEFAULT: '#d97706', // amber-600
+          dark: '#b45309', // amber-700
+        },
       },
       minHeight: { tap: '44px' },
       minWidth: { tap: '44px' },

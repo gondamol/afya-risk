@@ -9,26 +9,38 @@ export function DocsHub() {
   const { t, lang } = useI18n()
   return (
     <SiteShell>
-      <h1 className="text-2xl font-extrabold text-brand">{t('docs_title')}</h1>
-      <p className="mt-1 text-gray-700">{t('docs_intro')}</p>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <header className="rounded-3xl border border-gray-100 bg-white p-7 shadow-sm">
+        <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
+          📖 {t('site_nav_docs')}
+        </span>
+        <h1 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">{t('docs_title')}</h1>
+        <p className="mt-3 max-w-2xl text-gray-600">{t('docs_intro')}</p>
+      </header>
+
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {DOC_TOPICS.map((d) => (
           <li key={d.id}>
-            <Link to={`/docs/${d.id}`} className="card flex h-full items-start gap-3 active:bg-gray-50">
-              <span className="text-2xl">{d.icon}</span>
+            <Link
+              to={`/docs/${d.id}`}
+              className="flex h-full items-start gap-3 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:border-brand/30 hover:shadow-md"
+            >
+              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-2xl">
+                {d.icon}
+              </span>
               <span>
-                <span className="block font-bold text-brand">{d.title[lang]}</span>
-                <span className="block text-sm text-gray-600">{d.summary[lang]}</span>
+                <span className="block font-bold text-gray-900">{d.title[lang]}</span>
+                <span className="mt-0.5 block text-sm text-gray-600">{d.summary[lang]}</span>
               </span>
             </Link>
           </li>
         ))}
       </ul>
+
       <a
         href={GITHUB_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-secondary mt-6 inline-block"
+        className="mt-8 inline-flex items-center rounded-xl border border-gray-300 px-4 py-2 font-bold text-gray-700 transition hover:bg-gray-50"
       >
         {t('docs_github')} ↗
       </a>
@@ -58,22 +70,27 @@ export function DocsTopic() {
       <Link to="/docs" className="text-sm font-semibold text-brand">
         ← {t('docs_title')}
       </Link>
-      <h1 className="mt-2 flex items-center gap-2 text-2xl font-extrabold text-brand">
-        <span>{topic.icon}</span>
-        {topic.title[lang]}
-      </h1>
-      <p className="mt-1 text-gray-700">{topic.summary[lang]}</p>
 
-      <div className="mt-5 space-y-5">
+      <header className="mt-3 rounded-3xl border border-gray-100 bg-white p-7 shadow-sm">
+        <div className="flex items-center gap-3">
+          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-2xl">
+            {topic.icon}
+          </span>
+          <h1 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">{topic.title[lang]}</h1>
+        </div>
+        <p className="mt-3 text-gray-600">{topic.summary[lang]}</p>
+      </header>
+
+      <article className="mt-6 space-y-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
         {topic.sections.map((s, i) => (
           <section key={i}>
-            {s.h ? <h2 className="mb-1 font-bold text-gray-900">{s.h[lang]}</h2> : null}
-            {s.p ? <p className="text-gray-700">{s.p[lang]}</p> : null}
+            {s.h ? <h2 className="mb-1.5 text-lg font-bold text-gray-900">{s.h[lang]}</h2> : null}
+            {s.p ? <p className="leading-relaxed text-gray-600">{s.p[lang]}</p> : null}
             {s.bullets ? (
-              <ul className="mt-2 space-y-1">
+              <ul className="mt-2 space-y-1.5">
                 {s.bullets.map((b, j) => (
                   <li key={j} className="flex gap-2 text-sm text-gray-700">
-                    <span className="text-brand">•</span>
+                    <span className="mt-0.5 text-brand">•</span>
                     <span>{b[lang]}</span>
                   </li>
                 ))}
@@ -81,7 +98,7 @@ export function DocsTopic() {
             ) : null}
           </section>
         ))}
-      </div>
+      </article>
     </SiteShell>
   )
 }
