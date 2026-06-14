@@ -303,7 +303,9 @@ export const STRINGS = {
 
   // --- Public website (Linda Afya) ---
   site_nav_home: { en: 'Home', sw: 'Nyumbani' },
+  site_nav_approach: { en: 'Approach', sw: 'Mbinu' },
   site_nav_science: { en: 'The science', sw: 'Sayansi' },
+  site_nav_team: { en: 'Team', sw: 'Timu' },
   site_nav_insights: { en: 'Insights', sw: 'Takwimu' },
   site_nav_docs: { en: 'Docs', sw: 'Nyaraka' },
   site_nav_app: { en: 'Open the app', sw: 'Fungua programu' },
@@ -336,6 +338,55 @@ export const STRINGS = {
     sw: 'Wazo tunalotafuta ufadhili wa kulithibitisha na kulipanua.',
   },
   site_footer_opensource: { en: 'Open source on GitHub', sw: 'Msimbo wa wazi kwenye GitHub' },
+  // Landing: track record, theory-of-change teaser, funder alignment
+  site_track_title: { en: 'A team already in the field', sw: 'Timu iliyopo nyanjani tayari' },
+  site_track_link: { en: 'Meet the team & see our work', sw: 'Kutana na timu na uone kazi yetu' },
+  site_toc_teaser: {
+    en: 'See exactly how a routine community visit becomes measurable prevention — and how we plan to prove it, from feasibility to trials.',
+    sw: 'Ona hasa jinsi ziara ya kawaida ya jamii inavyokuwa kinga inayopimika — na jinsi tunavyopanga kuithibitisha, kutoka uwezekano hadi majaribio.',
+  },
+  site_toc_link: { en: 'See the Theory of Change', sw: 'Ona Nadharia ya Mabadiliko' },
+  site_alignment_title: { en: 'How this aligns with global & national priorities', sw: 'Jinsi hii inavyolingana na vipaumbele vya kimataifa na kitaifa' },
+
+  // --- Approach / Theory of Change page ---
+  approach_kicker: { en: 'Theory of Change · Evidence ladder', sw: 'Nadharia ya Mabadiliko · Ngazi ya ushahidi' },
+  approach_title: { en: 'Theory of Change', sw: 'Nadharia ya Mabadiliko' },
+  approach_intro: {
+    en: 'Our logic of how change happens — from the resources we deploy to the population impact we contribute to — and the staged, fundable path by which we build the evidence to prove and scale it.',
+    sw: 'Mantiki yetu ya jinsi mabadiliko yanavyotokea — kutoka rasilimali tunazoweka hadi athari kwa jamii tunayochangia — na njia ya hatua, inayoweza kufadhiliwa, ya kujenga ushahidi wa kuithibitisha na kuipanua.',
+  },
+  approach_pathways_title: { en: 'The four causal pathways', sw: 'Njia nne za kisababishi' },
+  approach_pathways_intro: {
+    en: 'The impact above is reached along four reinforcing pathways. Each one is a distinct, testable line of change.',
+    sw: 'Athari iliyo juu hufikiwa kupitia njia nne zinazoimarishana. Kila moja ni mstari tofauti, unaoweza kupimwa, wa mabadiliko.',
+  },
+  approach_ladder_title: { en: 'From idea to evidence: the staged ladder', sw: 'Kutoka wazo hadi ushahidi: ngazi ya hatua' },
+  approach_trial_tag: { en: 'Trial', sw: 'Jaribio' },
+  approach_ladder_note: {
+    en: 'Discipline first: the platform screens and refers — it does not diagnose. Any remission work is on early type 2 diabetes only, under clinician supervision, with lab-confirmed outcomes. We do not claim a validated Kenyan risk score until confirmatory testing and pre-registered analysis are in the protocol.',
+    sw: 'Nidhamu kwanza: jukwaa huchunguza na kupeleka rufaa — halitambui ugonjwa. Kazi yoyote ya kupona ni kwa kisukari cha awali pekee, chini ya usimamizi wa tabibu, na matokeo yaliyothibitishwa na maabara. Hatudai kipimo cha hatari cha Kenya kilichothibitishwa hadi upimaji wa uthibitisho na uchambuzi uliosajiliwa mapema viwe kwenye itifaki.',
+  },
+  approach_cta_line: { en: 'Want the full proposal, logframe and budget?', sw: 'Unahitaji pendekezo kamili, mfumo wa mantiki na bajeti?' },
+
+  // --- Team & partners page ---
+  team_title: { en: 'The team & partners', sw: 'Timu na washirika' },
+  team_intro: {
+    en: 'A community-rooted research and delivery team — already published, already trusted on the ground, and backed by an established Belgium–Kenya university partnership.',
+    sw: 'Timu ya utafiti na utoaji huduma iliyojikita katika jamii — iliyochapisha tayari, inayoaminika nyanjani, na inayoungwa mkono na ushirikiano imara wa vyuo vikuu wa Ubelgiji–Kenya.',
+  },
+  team_leads_title: { en: 'Leadership', sw: 'Uongozi' },
+  team_wider_title: { en: 'Wider team', sw: 'Timu pana' },
+  team_partners_title: { en: 'Partners & institutions', sw: 'Washirika na taasisi' },
+  team_partners_intro: {
+    en: 'We work through institutions that have already vetted and backed this work — a signal that it is serious, governed, and built to last.',
+    sw: 'Tunafanya kazi kupitia taasisi ambazo tayari zimepitia na kuunga mkono kazi hii — ishara kwamba ni ya dhati, inayosimamiwa, na iliyojengwa kudumu.',
+  },
+  team_pubs_title: { en: 'Published track record', sw: 'Rekodi ya machapisho' },
+  team_pubs_intro: {
+    en: 'Peer-reviewed studies from our team on NCD primary care in Kisumu County — the field evidence the platform is built to act on.',
+    sw: 'Tafiti zilizopitiwa na wenzao kutoka timu yetu kuhusu huduma ya msingi ya magonjwa sugu Kaunti ya Kisumu — ushahidi wa nyanjani ambao jukwaa limejengwa kuufanyia kazi.',
+  },
+  team_cta_line: { en: 'Interested in partnering or co-funding this work?', sw: 'Una nia ya kushirikiana au kufadhili kazi hii?' },
 
   // --- Science page ---
   science_title: { en: 'The science', sw: 'Sayansi' },

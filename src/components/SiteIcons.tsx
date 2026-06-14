@@ -186,8 +186,45 @@ const Chart = ({ className }: IconProps) =>
     className,
   )
 
+/** People — the team behind the programme. */
+const People = ({ className }: IconProps) =>
+  base(
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" />
+      <path d="M16 5.2a3 3 0 0 1 0 5.6" />
+      <path d="M17.5 14.2a5.5 5.5 0 0 1 3 5.3" />
+    </>,
+    className,
+  )
+
+/** Branching nodes — the theory of change / causal pathways. */
+const Flow = ({ className }: IconProps) =>
+  base(
+    <>
+      <circle cx="5" cy="12" r="2.2" />
+      <circle cx="18.5" cy="6" r="2.2" />
+      <circle cx="18.5" cy="18" r="2.2" />
+      <path d="M7.2 11 16.4 6.8M7.2 13l9.2 4.2" />
+    </>,
+    className,
+  )
+
+/** Steps — the staged evidence ladder up to trials. */
+const Steps = ({ className }: IconProps) =>
+  base(
+    <>
+      <path d="M4 19.5h4v-4h4v-4h4v-4h4" />
+      <path d="M4 19.5v-4h4" />
+    </>,
+    className,
+  )
+
 const REGISTRY = {
   problem: Search,
+  team: People,
+  approach: Flow,
+  trial: Steps,
   'why-siaya': Pin,
   how: Screen,
   cascade: Cascade,

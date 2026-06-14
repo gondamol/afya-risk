@@ -24,6 +24,8 @@ import { Landing } from './pages/site/Landing'
 import { Science } from './pages/site/Science'
 import { Insights } from './pages/site/Insights'
 import { DocsHub, DocsTopic } from './pages/site/Docs'
+import { Approach } from './pages/site/Approach'
+import { Team } from './pages/site/Team'
 
 function Protected({ children, roles }: { children: React.ReactNode; roles?: ('chp' | 'supervisor' | 'admin')[] }) {
   return <ProtectedRoute roles={roles}>{children}</ProtectedRoute>
@@ -39,6 +41,8 @@ export default function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/about" element={<Navigate to="/" replace />} />
       <Route path="/science" element={<Science />} />
+      <Route path="/approach" element={<Approach />} />
+      <Route path="/team" element={<Team />} />
       <Route path="/insights" element={<Insights />} />
       <Route path="/docs" element={<DocsHub />} />
       <Route path="/docs/:topicId" element={<DocsTopic />} />

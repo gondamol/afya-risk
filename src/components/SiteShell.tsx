@@ -29,8 +29,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <NavLink to="/" className={navLink} end>
               {t('site_nav_home')}
             </NavLink>
+            <NavLink to="/approach" className={navLink}>
+              {t('site_nav_approach')}
+            </NavLink>
             <NavLink to="/science" className={navLink}>
               {t('site_nav_science')}
+            </NavLink>
+            <NavLink to="/team" className={navLink}>
+              {t('site_nav_team')}
             </NavLink>
             <NavLink to="/insights" className={navLink}>
               {t('site_nav_insights')}
