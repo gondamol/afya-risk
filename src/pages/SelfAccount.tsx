@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Layout } from '../components/Layout'
 import {
@@ -9,6 +9,8 @@ import {
 } from '../auth/publicAuth'
 import { usePublicSession } from '../auth/usePublicSession'
 import { syncSelfScreens } from '../db/selfSync'
+import { getSmsConsent, saveSmsConsent } from '../db/smsConsent'
+import { normaliseKePhone } from '../db/smsRecall'
 import { useI18n } from '../i18n/I18nContext'
 
 /** Public account screen: create an account / sign in to back up and sync the
@@ -68,6 +70,9 @@ export function SelfAccount() {
             <p className="font-semibold">{user.email}</p>
             <p className="mt-2 text-sm text-gray-600">{t('self_acct_synced')}</p>
           </div>
+
+          <SmsOptIn />
+
           <button
             className="btn-secondary mt-4 w-full"
             disabled={busy}
@@ -124,5 +129,94 @@ export function SelfAccount() {
         </form>
       )}
     </Layout>
+  )
+}
+
+/** Consumer SMS re-screen reminders: enter a phone, opt in/out. The phone lives
+ *  in the user's own RLS-scoped Supabase row; a daily cron texts those due. */
+function SmsOptIn() {
+  const { t, lang } = useI18n()
+  const [phone, setPhone] = useState('')
+  const [optedIn, setOptedIn] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+
+  useEffect(() => {
+    let alive = true
+    void getSmsConsent().then((c) => {
+      if (alive && c) {
+        setPhone(c.phone)
+        setOptedIn(c.opted_in)
+      }
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  async function set(optIn: boolean) {
+    setErr(null)
+    setSaved(false)
+    const e164 = normaliseKePhone(phone)
+    if (optIn && !e164) {
+      setErr(t('sms_consumer_invalid'))
+      return
+    }
+    setBusy(true)
+    const ok = await saveSmsConsent(e164 ?? phone, lang, optIn)
+    setBusy(false)
+    if (!ok) {
+      setErr(t('sms_consumer_unavailable'))
+      return
+    }
+    setOptedIn(optIn)
+    setSaved(true)
+  }
+
+  return (
+    <div className="card mt-4">
+      <h3 className="font-bold">📲 {t('sms_consumer_title')}</h3>
+      <p className="mt-1 text-sm text-gray-600">{t('sms_consumer_hint')}</p>
+      <label className="label mt-3" htmlFor="sms-phone">
+        {t('sms_consumer_phone')}
+      </label>
+      <input
+        id="sms-phone"
+        type="tel"
+        inputMode="tel"
+        autoComplete="tel"
+        placeholder="+2547…"
+        className="field"
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
+      />
+      {err ? <p className="mt-2 text-sm font-semibold text-risk-red">{err}</p> : null}
+      {optedIn ? (
+        <div className="mt-3">
+          <p className="text-sm font-semibold text-risk-green">✓ {t('sms_consumer_on')}</p>
+          <button
+            type="button"
+            className="btn-secondary mt-2 w-full"
+            disabled={busy}
+            onClick={() => void set(false)}
+          >
+            {t('sms_consumer_off')}
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="btn-primary mt-3 w-full"
+          disabled={busy}
+          onClick={() => void set(true)}
+        >
+          {busy ? t('loading') : t('sms_consumer_save')}
+        </button>
+      )}
+      {saved && !optedIn ? (
+        <p className="mt-2 text-sm font-semibold text-brand">{t('sms_consumer_saved')}</p>
+      ) : null}
+    </div>
   )
 }

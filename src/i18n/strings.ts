@@ -347,6 +347,20 @@ export const STRINGS = {
   insights_suppressed: { en: 'Hidden (small group)', sw: 'Imefichwa (kikundi kidogo)' },
   insights_high_share: { en: 'high risk', sw: 'hatari kubwa' },
 
+  // --- Consumer SMS reminders (public self-screen accounts) ---
+  sms_consumer_title: { en: 'SMS reminders', sw: 'Vikumbusho vya SMS' },
+  sms_consumer_hint: {
+    en: 'Get a text message when it is time to screen again. Reply STOP anytime to opt out.',
+    sw: 'Pokea ujumbe wa SMS wakati wa kupima tena. Jibu ACHA wakati wowote kuacha.',
+  },
+  sms_consumer_phone: { en: 'Phone number', sw: 'Nambari ya simu' },
+  sms_consumer_save: { en: 'Turn on SMS reminders', sw: 'Washa vikumbusho vya SMS' },
+  sms_consumer_on: { en: 'SMS reminders are on', sw: 'Vikumbusho vya SMS vimewashwa' },
+  sms_consumer_off: { en: 'Turn off', sw: 'Zima' },
+  sms_consumer_saved: { en: 'Saved ✓', sw: 'Imehifadhiwa ✓' },
+  sms_consumer_invalid: { en: 'Enter a valid phone number', sw: 'Weka nambari sahihi ya simu' },
+  sms_consumer_unavailable: { en: 'SMS is not enabled on this build', sw: 'SMS haijawashwa kwenye toleo hili' },
+
   // --- Lifestyle & context (comprehensive risk factors) ---
   lifestyle_title: { en: 'Lifestyle & context', sw: 'Maisha na mazingira' },
   lifestyle_subtitle: {
