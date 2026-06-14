@@ -23,6 +23,7 @@ import { SupervisorDashboard } from './pages/SupervisorDashboard'
 import { Landing } from './pages/site/Landing'
 import { Science } from './pages/site/Science'
 import { Insights } from './pages/site/Insights'
+import { DocsHub, DocsTopic } from './pages/site/Docs'
 
 function Protected({ children, roles }: { children: React.ReactNode; roles?: ('chp' | 'supervisor' | 'admin')[] }) {
   return <ProtectedRoute roles={roles}>{children}</ProtectedRoute>
@@ -37,6 +38,8 @@ export default function App() {
       <Route path="/about" element={<Landing />} />
       <Route path="/science" element={<Science />} />
       <Route path="/insights" element={<Insights />} />
+      <Route path="/docs" element={<DocsHub />} />
+      <Route path="/docs/:topicId" element={<DocsTopic />} />
       {/* Public self-screening — no login required, data stays on device. */}
       <Route path="/screen" element={<SelfHome />} />
       <Route path="/screen/new" element={<SelfScreen />} />

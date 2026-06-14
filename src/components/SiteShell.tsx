@@ -29,6 +29,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <NavLink to="/insights" className={navLink}>
               {t('site_nav_insights')}
             </NavLink>
+            <NavLink to="/docs" className={navLink}>
+              {t('site_nav_docs')}
+            </NavLink>
             <a
               href={GITHUB_URL}
               target="_blank"

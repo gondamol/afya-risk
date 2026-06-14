@@ -305,7 +305,16 @@ export const STRINGS = {
   site_nav_home: { en: 'Home', sw: 'Nyumbani' },
   site_nav_science: { en: 'The science', sw: 'Sayansi' },
   site_nav_insights: { en: 'Insights', sw: 'Takwimu' },
+  site_nav_docs: { en: 'Docs', sw: 'Nyaraka' },
   site_nav_app: { en: 'Open the app', sw: 'Fungua programu' },
+  // Documentation hub
+  docs_title: { en: 'Documentation', sw: 'Nyaraka' },
+  docs_intro: {
+    en: 'How Linda Afya works — for community health workers, counties, implementers, and developers.',
+    sw: 'Jinsi Linda Afya inavyofanya kazi — kwa wahudumu wa afya, kaunti, watekelezaji, na wasanidi.',
+  },
+  docs_github: { en: 'Source code & technical docs on GitHub', sw: 'Msimbo na nyaraka za kiufundi kwenye GitHub' },
+  docs_not_found: { en: 'That documentation page was not found.', sw: 'Ukurasa huo wa nyaraka haukupatikana.' },
   site_nav_github: { en: 'Code (GitHub)', sw: 'Msimbo (GitHub)' },
   site_cta_screen: { en: 'Screen yourself free', sw: 'Jipime bure' },
   site_cta_science: { en: 'See the evidence', sw: 'Ona ushahidi' },
