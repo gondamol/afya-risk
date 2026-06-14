@@ -3,23 +3,26 @@ import { useI18n } from '../i18n/I18nContext'
 import { LangToggle } from './LangToggle'
 import { BRAND, DISCLAIMER, GITHUB_URL } from '../site/content'
 
-/** Public marketing/science site chrome for Linda Afya. Wraps the landing,
- *  science, and insights pages with a shared header nav (incl. a GitHub link)
- *  and a footer carrying the standing safe-claim disclaimer. */
+/** Public marketing/science site chrome for Linda Afya. Sticky header nav (incl.
+ *  a GitHub link), a wide content container, and a footer with the standing
+ *  safe-claim disclaimer. */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const { t, lang } = useI18n()
 
   const navLink = ({ isActive }: { isActive: boolean }) =>
-    `min-h-tap px-2 py-1 text-sm font-semibold ${isActive ? 'text-white' : 'text-white/70'}`
+    `min-h-tap rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
+      isActive ? 'bg-white/15 text-white' : 'text-white/75 hover:text-white'
+    }`
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-gradient-to-br from-brand to-brand-dark text-white">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+    <div className="flex min-h-screen flex-col bg-gray-50">
+      <header className="sticky top-0 z-20 bg-gradient-to-r from-brand to-brand-dark text-white shadow-sm">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <Link to="/" className="mr-auto flex items-center gap-2">
-            <span className="text-xl font-extrabold tracking-tight">{BRAND.name}</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 text-base">🌿</span>
+            <span className="text-lg font-extrabold tracking-tight">{BRAND.name}</span>
           </Link>
-          <nav className="flex items-center gap-1">
+          <nav className="flex flex-wrap items-center gap-1">
             <NavLink to="/" className={navLink} end>
               {t('site_nav_home')}
             </NavLink>
@@ -36,23 +39,28 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-tap px-2 py-1 text-sm font-semibold text-white/70 hover:text-white"
+              className="min-h-tap rounded-lg px-3 py-1.5 text-sm font-semibold text-white/75 transition-colors hover:text-white"
               aria-label={t('site_nav_github')}
             >
               GitHub ↗
             </a>
+            <span className="ml-1">
+              <LangToggle />
+            </span>
           </nav>
-          <LangToggle />
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
 
       <footer className="mt-8 border-t bg-white">
-        <div className="mx-auto max-w-3xl space-y-3 px-4 py-6 text-sm text-gray-600">
+        <div className="mx-auto max-w-5xl space-y-3 px-4 py-6 text-sm text-gray-600">
           <p className="rounded-xl bg-amber-50 p-3 text-amber-900">⚠ {DISCLAIMER[lang]}</p>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-semibold text-brand">{BRAND.name}</span>
+            <span className="flex items-center gap-2 font-bold text-brand">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-brand/10">🌿</span>
+              {BRAND.name}
+            </span>
             <a
               href={GITHUB_URL}
               target="_blank"
