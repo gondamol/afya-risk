@@ -33,15 +33,25 @@ export function Landing() {
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-white/5 blur-2xl" />
         <HeroArt className="pointer-events-none absolute inset-0 h-full w-full opacity-60" />
         <div className="relative max-w-2xl">
-          <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide">
+          <span className="animate-in inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide">
             {CATEGORY[lang]}
           </span>
-          <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+          <h1
+            className="animate-in mt-4 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl"
+            style={{ animationDelay: '60ms' }}
+          >
             {BRAND.tagline[lang]}
           </h1>
-          <p className="mt-3 text-base font-semibold text-white/90 sm:text-lg">{BRAND.funderLine[lang]}</p>
-          <p className="mt-3 text-white/85">{HERO[lang]}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <p
+            className="animate-in mt-3 text-base font-semibold text-white/90 sm:text-lg"
+            style={{ animationDelay: '120ms' }}
+          >
+            {BRAND.funderLine[lang]}
+          </p>
+          <p className="animate-in mt-3 text-white/85" style={{ animationDelay: '180ms' }}>
+            {HERO[lang]}
+          </p>
+          <div className="animate-in mt-6 flex flex-wrap gap-3" style={{ animationDelay: '240ms' }}>
             <Link
               to="/screen"
               className="min-h-tap inline-flex items-center rounded-xl bg-accent px-5 py-3 font-bold text-white shadow-sm transition hover:bg-accent-dark"
@@ -70,7 +80,8 @@ export function Landing() {
           {STATS.map((s, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+              className="animate-in rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+              style={{ animationDelay: `${i * 70}ms` }}
             >
               <p className={`text-3xl font-extrabold tracking-tight sm:text-4xl ${STAT_TONE[i % STAT_TONE.length]}`}>
                 {s.value}
@@ -167,34 +178,39 @@ export function Landing() {
       </section>
 
       {/* Get-involved / funder CTA */}
-      <section className="relative mt-12 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-8 text-center text-white shadow-lg">
-        <div className="pointer-events-none absolute -right-16 -bottom-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+      <section className="relative mt-12 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-8 text-center text-white shadow-lg ring-1 ring-accent/25 sm:p-12">
+        <div className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+        <div className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-accent/25 blur-3xl" />
         <div className="relative mx-auto max-w-2xl">
-          <h2 className="text-2xl font-extrabold sm:text-3xl">{t('site_cta_involved')}</h2>
-          <p className="mt-3 text-white/90">{FUNDER_CTA[lang]}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <h2 className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">{t('site_cta_involved')}</h2>
+          <p className="mx-auto mt-3 max-w-xl text-white/90">{FUNDER_CTA[lang]}</p>
+          {/* Primary action stands alone; partner/connect are clearly secondary. */}
+          <div className="mt-7 flex justify-center">
             <a
               href={mailto('Funding — Linda Afya')}
-              className="min-h-tap inline-flex items-center rounded-xl bg-accent px-5 py-3 font-bold text-white shadow-sm transition hover:bg-accent-dark"
+              className="min-h-tap inline-flex items-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-lg font-bold text-white shadow-[0_10px_34px_-6px_rgba(217,119,6,0.6)] transition hover:-translate-y-0.5 hover:bg-accent-dark hover:shadow-[0_14px_40px_-6px_rgba(217,119,6,0.7)]"
             >
               {t('site_cta_fund')}
+              <span aria-hidden="true">→</span>
             </a>
+          </div>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
             <a
               href={mailto('Partnership — Linda Afya')}
-              className="min-h-tap inline-flex items-center rounded-xl bg-white px-5 py-3 font-bold text-brand transition hover:bg-white/90"
+              className="min-h-tap inline-flex items-center rounded-xl bg-white/95 px-5 py-2.5 font-bold text-brand transition hover:bg-white"
             >
               {t('site_cta_partner')}
             </a>
             <a
               href={mailto('Hello — Linda Afya')}
-              className="min-h-tap inline-flex items-center rounded-xl border border-white/60 px-5 py-3 font-bold text-white transition hover:bg-white/10"
+              className="min-h-tap inline-flex items-center rounded-xl border border-white/50 px-5 py-2.5 font-bold text-white transition hover:bg-white/10"
             >
               {t('site_cta_connect')}
             </a>
           </div>
           <a
             href={mailto('Proposal & budget request — Linda Afya')}
-            className="mt-4 inline-block text-sm font-semibold text-white/85 underline underline-offset-2"
+            className="mt-5 inline-block text-sm font-semibold text-white/85 underline underline-offset-2 hover:text-white"
           >
             {t('site_cta_proposal')} →
           </a>
