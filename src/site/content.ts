@@ -129,6 +129,55 @@ export const RESEARCH_PROGRAM: { intro: Bilingual; items: { h: Bilingual; p: Bil
   ],
 }
 
+/** Proof of execution — the team has already studied NCD care in Seme/Kisumu.
+ *  Referenced on the landing as a credibility band; full list on /team. */
+export const TRACK_RECORD: { intro: Bilingual; points: Bilingual[] } = {
+  intro: {
+    en: 'This is not a standing start. Our team — a JOOUST × University of Antwerp group, supported by VLIR-UOS — has spent years studying NCD care in Kisumu County, including Seme. We documented the gaps; the platform is how we act on them.',
+    sw: 'Huu si mwanzo mtupu. Timu yetu — kikundi cha JOOUST na Chuo Kikuu cha Antwerp, kinachoungwa mkono na VLIR-UOS — imetumia miaka kusoma huduma za magonjwa sugu Kaunti ya Kisumu, ikiwemo Seme. Tulibainisha mapengo; jukwaa ndilo tunavyoyafanyia kazi.',
+  },
+  points: [
+    { en: 'Peer-reviewed studies of primary-care capacity, training and financing for diabetes and hypertension in Kisumu County.', sw: 'Tafiti zilizopitiwa za uwezo wa huduma ya msingi, mafunzo na ufadhili wa kisukari na shinikizo la damu Kaunti ya Kisumu.' },
+    { en: 'Embedded with county health teams and local universities — already trusted on the ground.', sw: 'Tumeshikamana na timu za afya za kaunti na vyuo vikuu vya ndani — tunaaminika tayari nyanjani.' },
+    { en: 'Built on an existing Belgium–Kenya research partnership, not a one-off pilot.', sw: 'Imejengwa juu ya ushirikiano uliopo wa utafiti wa Ubelgiji–Kenya, si jaribio la mara moja.' },
+  ],
+}
+
+/** How the programme maps onto major funder & policy priorities — mirrored back
+ *  without a direct "give us money" ask. */
+export const ALIGNMENT: { intro: Bilingual; items: { h: Bilingual; p: Bilingual }[] } = {
+  intro: {
+    en: 'The programme advances priorities funders, the Ministry of Health and global bodies already hold — and turns them into measurable community action.',
+    sw: 'Mpango unaendeleza vipaumbele ambavyo wafadhili, Wizara ya Afya na mashirika ya kimataifa tayari wanavyo — na kuvigeuza kuwa hatua za jamii zinazopimika.',
+  },
+  items: [
+    {
+      h: { en: 'WHO Global NCD targets & HEARTS', sw: 'Malengo ya kimataifa ya WHO ya magonjwa sugu na HEARTS' },
+      p: { en: 'Operationalises the HEARTS care cascade at community level — detection, treatment and control of hypertension and diabetes.', sw: 'Hutekeleza mtiririko wa huduma wa HEARTS kwa kiwango cha jamii — ugunduzi, matibabu na udhibiti wa shinikizo la damu na kisukari.' },
+    },
+    {
+      h: { en: 'SDG 3.4 — premature NCD mortality', sw: 'SDG 3.4 — vifo vya mapema vya magonjwa sugu' },
+      p: { en: 'Directly targets the one-third reduction in premature death from NCDs by 2030 in a high-burden, under-measured population.', sw: 'Hulenga moja kwa moja kupunguza theluthi moja ya vifo vya mapema vya magonjwa sugu ifikapo 2030 katika jamii yenye mzigo mkubwa, isiyopimwa vya kutosha.' },
+    },
+    {
+      h: { en: 'Kenya UHC & SHA reforms', sw: 'UHC ya Kenya na mageuzi ya SHA' },
+      p: { en: 'Strengthens the community tier of universal health coverage and generates the cost evidence counties need to budget for NCD prevention.', sw: 'Huimarisha ngazi ya jamii ya huduma kwa wote na huzalisha ushahidi wa gharama ambao kaunti zinahitaji kupanga bajeti ya kinga ya magonjwa sugu.' },
+    },
+    {
+      h: { en: 'Health equity & the last mile', sw: 'Usawa wa afya na maeneo ya mbali' },
+      p: { en: 'Offline-first design reaches the rural households that episodic surveys miss — explicitly monitoring fairness across sex, age and economic strata.', sw: 'Muundo wa bila intaneti hufikia kaya za vijijini ambazo tafiti za mara kwa mara hazifiki — ukifuatilia usawa kwa jinsia, umri na hali ya kiuchumi.' },
+    },
+    {
+      h: { en: 'Health-systems & data strengthening', sw: 'Kuimarisha mifumo ya afya na data' },
+      p: { en: 'Feeds interoperable, ward-level data into national systems (DHIS2/FHIR) — building lasting capacity, not a parallel silo.', sw: 'Hulisha data inayounganishika ya kiwango cha wadi kwenye mifumo ya kitaifa (DHIS2/FHIR) — ikijenga uwezo wa kudumu, si ghala sambamba.' },
+    },
+    {
+      h: { en: 'Open science & local ownership', sw: 'Sayansi huria na umiliki wa kienyeji' },
+      p: { en: 'Open-source and community-owned by design, so counties and the health system — not a vendor — own the data and the model.', sw: 'Msimbo huria na unaomilikiwa na jamii kwa muundo, ili kaunti na mfumo wa afya — si muuzaji — wamiliki data na kipimo.' },
+    },
+  ],
+}
+
 export interface SiteSection {
   id: string
   icon: string

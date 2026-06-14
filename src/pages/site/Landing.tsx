@@ -4,6 +4,7 @@ import { HeroArt } from '../../components/Logo'
 import { SiteIcon } from '../../components/SiteIcons'
 import { useI18n } from '../../i18n/I18nContext'
 import {
+  ALIGNMENT,
   BRAND,
   CATEGORY,
   EVIDENCE,
@@ -13,6 +14,7 @@ import {
   SECTIONS,
   STATS,
   STATS_SOURCE,
+  TRACK_RECORD,
 } from '../../site/content'
 
 const CONTACT_EMAIL = 'info@gpakgirls.org'
@@ -126,6 +128,26 @@ export function Landing() {
         ))}
       </div>
 
+      {/* Track record — proof of execution (the Seme/Kisumu work) */}
+      <section className="mt-12 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="flex items-center gap-2.5 text-balance text-xl font-extrabold tracking-tight text-gray-900">
+          <SiteIcon name="team" className="h-6 w-6 flex-shrink-0 text-brand" />
+          {t('site_track_title')}
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">{TRACK_RECORD.intro[lang]}</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {TRACK_RECORD.points.map((p, i) => (
+            <li key={i} className="flex gap-2 rounded-2xl bg-gray-50/60 p-4 text-sm leading-snug text-gray-700">
+              <span className="mt-0.5 flex-shrink-0 text-brand">✓</span>
+              <span>{p[lang]}</span>
+            </li>
+          ))}
+        </ul>
+        <Link to="/team" className="mt-4 inline-block text-sm font-semibold text-brand">
+          {t('site_track_link')} →
+        </Link>
+      </section>
+
       {/* Research program */}
       <section className="mt-12 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
         <h2 className="flex items-center gap-2.5 text-balance text-xl font-extrabold tracking-tight text-gray-900">
@@ -144,6 +166,23 @@ export function Landing() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Theory of Change teaser */}
+      <section className="mt-12 flex flex-col gap-4 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="max-w-2xl">
+          <h2 className="flex items-center gap-2.5 text-balance text-xl font-extrabold tracking-tight text-gray-900">
+            <SiteIcon name="approach" className="h-6 w-6 flex-shrink-0 text-brand" />
+            {t('approach_title')}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('site_toc_teaser')}</p>
+        </div>
+        <Link
+          to="/approach"
+          className="min-h-tap inline-flex flex-shrink-0 items-center self-start rounded-xl border border-brand px-5 py-3 font-bold text-brand transition hover:bg-brand/5 sm:self-auto"
+        >
+          {t('site_toc_link')} →
+        </Link>
       </section>
 
       {/* Evidence teaser */}
@@ -172,6 +211,20 @@ export function Landing() {
                 <br />
                 {e.source}
               </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Funder & policy alignment */}
+      <section className="mt-12">
+        <h2 className="text-balance text-xl font-extrabold tracking-tight text-gray-900">{t('site_alignment_title')}</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">{ALIGNMENT.intro[lang]}</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ALIGNMENT.items.map((it, i) => (
+            <div key={i} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+              <p className="font-bold text-gray-900">{it.h[lang]}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{it.p[lang]}</p>
             </div>
           ))}
         </div>
