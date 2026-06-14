@@ -1,7 +1,8 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nContext'
 import { LangToggle } from './LangToggle'
-import { BRAND, DISCLAIMER, GITHUB_URL } from '../site/content'
+import { Logo } from './Logo'
+import { BRAND, DISCLAIMER, GITHUB_URL, MISSION } from '../site/content'
 
 /** Public marketing/science site chrome for Linda Afya. Sticky header nav (incl.
  *  a GitHub link), a wide content container, and a footer with the standing
@@ -19,7 +20,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-20 bg-gradient-to-r from-brand to-brand-dark text-white shadow-sm">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <Link to="/" className="mr-auto flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 text-base">🌿</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white">
+              <Logo className="h-6 w-6" />
+            </span>
             <span className="text-lg font-extrabold tracking-tight">{BRAND.name}</span>
           </Link>
           <nav className="flex flex-wrap items-center gap-1">
@@ -58,7 +61,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <p className="rounded-xl bg-amber-50 p-3 text-amber-900">⚠ {DISCLAIMER[lang]}</p>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-2 font-bold text-brand">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-brand/10">🌿</span>
+              <Logo className="h-6 w-6" />
               {BRAND.name}
             </span>
             <a
@@ -70,7 +73,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               {t('site_footer_opensource')} ↗
             </a>
           </div>
-          <p className="text-xs text-gray-500">{t('site_seeking')}</p>
+          <p className="text-xs text-gray-500">{MISSION[lang]}</p>
         </div>
       </footer>
     </div>
