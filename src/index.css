@@ -73,4 +73,12 @@
   .animate-pop {
     animation: popIn 0.25s ease-out both;
   }
+
+  /* Reduced motion: keep content visible, drop the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-in,
+    .animate-pop {
+      animation: none;
+    }
+  }
 }
