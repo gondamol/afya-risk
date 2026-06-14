@@ -1,15 +1,31 @@
+import { useEffect, useState } from 'react'
 import { SiteShell } from '../../components/SiteShell'
 import { useI18n } from '../../i18n/I18nContext'
-import { demoAggregate } from '../../insights/demoData'
+import { aggregate, demoAggregate } from '../../insights/demoData'
+import { fetchLiveInsights, type LiveInsights } from '../../insights/liveData'
 import type { StringKey } from '../../i18n/strings'
 
 const pct = (x: number) => `${Math.round(x * 100)}%`
 
-/** Public, de-identified community insights (/insights). Demo data with
- *  small-cell suppression until a governed real-data feed is approved. */
+/** Public, de-identified community insights (/insights). Prefers the real
+ *  service-role aggregate feed (small cells suppressed server-side); falls back
+ *  to clearly-labelled demo data when no real cohort exists yet. */
 export function Insights() {
   const { t } = useI18n()
-  const a = demoAggregate()
+  const [live, setLive] = useState<LiveInsights | null>(null)
+
+  useEffect(() => {
+    let alive = true
+    void fetchLiveInsights().then((l) => {
+      if (alive) setLive(l)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const a = live ? aggregate(live.wards, live.chps, live.totals, live.wardsSeen) : demoAggregate()
+  const isDemo = !live
   const bandTotal = a.bands.low + a.bands.elevated + a.bands.high || 1
 
   const cascadeRows: { key: StringKey; value: number; tone: string }[] = [
@@ -24,9 +40,15 @@ export function Insights() {
     <SiteShell>
       <h1 className="text-2xl font-extrabold text-brand">{t('insights_title')}</h1>
       <p className="mt-1 text-gray-700">{t('insights_subtitle')}</p>
-      <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
-        ⚠ {t('insights_demo_banner')}
-      </p>
+      {isDemo ? (
+        <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
+          ⚠ {t('insights_demo_banner')}
+        </p>
+      ) : (
+        <p className="mt-3 rounded-xl bg-brand/5 p-3 text-xs text-brand">
+          ● {t('insights_live_note')}
+        </p>
+      )}
 
       {/* Headline tiles */}
       <div className="mt-4 grid grid-cols-2 gap-3">

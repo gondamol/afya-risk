@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { demoAggregate, suppress, MIN_CELL, DEMO_WARDS } from '../demoData'
+import { aggregate, demoAggregate, suppress, MIN_CELL, DEMO_WARDS } from '../demoData'
+import type { DemoWard, WardTotals } from '../demoData'
 
 describe('suppress (small-cell)', () => {
   it('hides counts below MIN_CELL and keeps the rest', () => {
@@ -41,5 +42,34 @@ describe('demoAggregate', () => {
 
   it('risk bands sum to the screened total', () => {
     expect(a.bands.low + a.bands.elevated + a.bands.high).toBe(a.screened)
+  })
+})
+
+describe('aggregate (live feed path)', () => {
+  it('uses provided totals for headline/cascade while tiles come from wards', () => {
+    // Server sends only the visible (>=10) ward, but totals over ALL wards
+    // (including a suppressed small ward) so headline figures stay accurate.
+    const visibleWards: DemoWard[] = [
+      { ward: 'Karemo', subCounty: 'Alego', screened: 300, elevated: 50, high: 30, referred: 80, linked: 60, treated: 40, controlled: 22, remission: 5 },
+    ]
+    const totals: WardTotals = {
+      screened: 307, // 300 visible + 7 hidden small-ward
+      elevated: 51,
+      high: 31,
+      referred: 82,
+      linked: 61,
+      treated: 41,
+      controlled: 22,
+      remission: 5,
+    }
+    const out = aggregate(visibleWards, 12, totals, 2 /* wardsSeen incl. the hidden ward */)
+    // headline/cascade reflect the grand totals (incl. the hidden ward)...
+    expect(out.screened).toBe(307)
+    expect(out.cascade.referred).toBe(82)
+    expect(out.wards).toBe(2)
+    expect(out.chps).toBe(12)
+    // ...but only the visible ward is tiled (no small cell leaks)
+    expect(out.wardTiles).toHaveLength(1)
+    expect(out.wardTiles[0].screened).toBe(300)
   })
 })
