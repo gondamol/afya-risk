@@ -10,7 +10,7 @@ interface Tab {
 }
 
 const TABS: Tab[] = [
-  { to: '/', icon: '🏠', label: 'nav_home', end: true },
+  { to: '/app', icon: '🏠', label: 'nav_home', end: true },
   { to: '/members', icon: '👥', label: 'nav_members' },
   { to: '/learn', icon: '📚', label: 'nav_learn' },
   { to: '/more', icon: '⋯', label: 'nav_more' },

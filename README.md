@@ -46,15 +46,18 @@ scoring function. **No other cut-offs are used.**
 
 The same app serves a small, science-forward **public website** — branded
 **Linda Afya** (*Protect health. Detect early. Thrive.*) — for funders, the
-Ministry of Health, and the general public. The CHP app stays at `/`; the site
-lives at public, no-login routes:
+Ministry of Health, and the general public. **The site root `/` is the public
+landing**; the CHP app lives under `/app` (login at `/login`). Public, no-login
+routes:
 
 | Route | Purpose |
 |---|---|
-| `/about` | Landing — problem, why Siaya/Kisumu, how it works, the care cascade, get involved |
+| `/` | Landing — the problem in numbers, why Siaya/Kisumu, how it works, the care cascade, what makes it different, how it scales, evidence, and a funder CTA |
 | `/science` | The evidence base — each claim linked to a verified peer-reviewed source |
-| `/insights` | Public, **de-identified** community insights — aggregate figures with **small-cell suppression** (counts under 10 hidden). Demo data until a governed real-data feed is approved |
+| `/insights` | Public, **de-identified** community insights — aggregate figures with **small-cell suppression** (counts under 10 hidden). Real Supabase feed when configured, else labelled demo data |
+| `/docs` | Documentation hub (overview, how it works, instruments, cascade, privacy, interoperability, reminders, deploy, open source) |
 | `/screen`, `/library`, `/coach` | Public self-screening, education, and the AI coach |
+| `/app` | The CHP app (protected; login at `/login`) |
 
 Framing discipline (enforced in copy and in `docs/`): this is a **screening and
 prevention** tool, **not a diagnosis**; remission is **a goal under study, never

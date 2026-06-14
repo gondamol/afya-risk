@@ -16,7 +16,7 @@ export function Saved() {
       <Link to="/find" className="btn-primary mt-10 w-full">
         {t('new_assessment')}
       </Link>
-      <Link to="/" className="btn-secondary mt-3 w-full">
+      <Link to="/app" className="btn-secondary mt-3 w-full">
         {t('dashboard')}
       </Link>
     </Layout>

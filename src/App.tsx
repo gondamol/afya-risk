@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { Assess } from './pages/Assess'
 import { Dashboard } from './pages/Dashboard'
@@ -34,8 +34,10 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      {/* Public marketing & science site (Linda Afya) — no login. CHP app stays at "/". */}
-      <Route path="/about" element={<Landing />} />
+      {/* Public marketing & science site (Linda Afya) — no login. "/" is the
+          public landing; the CHP app lives under "/app". */}
+      <Route path="/" element={<Landing />} />
+      <Route path="/about" element={<Navigate to="/" replace />} />
       <Route path="/science" element={<Science />} />
       <Route path="/insights" element={<Insights />} />
       <Route path="/docs" element={<DocsHub />} />
@@ -48,7 +50,7 @@ export default function App() {
       <Route path="/library/:topicId" element={<PublicTopic />} />
       <Route path="/coach" element={<Coach />} />
       <Route path="/screen/account" element={<SelfAccount />} />
-      <Route path="/" element={<Protected><Dashboard /></Protected>} />
+      <Route path="/app" element={<Protected><Dashboard /></Protected>} />
       <Route path="/find" element={<Protected><Find /></Protected>} />
       <Route path="/assess" element={<Protected><Assess /></Protected>} />
       <Route path="/assess/:memberId" element={<Protected><Assess /></Protected>} />

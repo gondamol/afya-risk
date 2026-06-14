@@ -43,7 +43,7 @@ export function Find() {
   }, [user?.id, q])
 
   return (
-    <Layout title={t('find_person')} onBack={() => navigate('/')}>
+    <Layout title={t('find_person')} onBack={() => navigate('/app')}>
       <p className="mb-3 text-sm text-gray-600">{t('find_intro')}</p>
       <input
         className="field mb-4"

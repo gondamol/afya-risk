@@ -33,7 +33,7 @@ export function Register() {
       ward_id: wardId || null,
     })
     setBusy(false)
-    if (res.ok) navigate('/')
+    if (res.ok) navigate('/app')
     else setError(res.error === 'phone_taken' ? t('phone_taken') : t('login_failed'))
   }
 
