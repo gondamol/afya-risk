@@ -36,6 +36,9 @@ __pycache__/
 research_*.txt
 *_notes.*
 
+# Local design-tooling state (impeccable skill: PRODUCT.md/DESIGN.md/sidecar/live).
+.impeccable/
+
 # --- Editor / OS ---
 .vscode/*
 !.vscode/extensions.json
