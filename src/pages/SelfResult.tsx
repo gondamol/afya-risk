@@ -132,9 +132,12 @@ export function SelfResult() {
         <p className="mb-2 text-sm text-gray-500">{t('self_actions_subtitle')}</p>
         <ul className="space-y-2">
           {guidance.map((g) => (
-            <li key={g.id} className="rounded-xl border-l-4 border-brand bg-white p-3 shadow-sm">
-              <p className="font-semibold">{t(g.titleKey)}</p>
-              <p className="text-sm text-gray-700">{t(g.messageKey)}</p>
+            <li key={g.id} className="flex gap-2.5 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
+              <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-brand" aria-hidden="true" />
+              <div>
+                <p className="font-semibold">{t(g.titleKey)}</p>
+                <p className="text-sm text-gray-700">{t(g.messageKey)}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -176,7 +179,7 @@ export function SelfResult() {
         )}
       </section>
 
-      <p className="mt-4 text-center text-xs text-gray-400">{t('self_disclaimer')}</p>
+      <p className="mt-4 text-center text-xs text-gray-500">{t('self_disclaimer')}</p>
 
       <button className="btn-primary mt-4 w-full" onClick={() => navigate('/screen/new')}>
         {t('self_screen_again')}

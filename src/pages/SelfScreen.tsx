@@ -172,7 +172,7 @@ export function SelfScreen() {
       <button className="btn-primary mt-2 w-full" disabled={!ready || busy} onClick={() => void onSubmit()}>
         {busy ? t('loading') : t('self_see_result')}
       </button>
-      <p className="mt-3 text-center text-xs text-gray-400">{t('self_privacy_note')}</p>
+      <p className="mt-3 text-center text-xs text-gray-500">{t('self_privacy_note')}</p>
     </Layout>
   )
 }

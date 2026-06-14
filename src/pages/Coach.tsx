@@ -105,7 +105,7 @@ export function Coach() {
               {m.text}
             </li>
           ))}
-          {busy ? <li className="text-sm text-gray-400">{t('coach_thinking')}</li> : null}
+          {busy ? <li className="text-sm text-gray-500">{t('coach_thinking')}</li> : null}
           <div ref={endRef} />
         </ul>
       )}
@@ -127,7 +127,7 @@ export function Coach() {
           {t('coach_send')}
         </button>
       </form>
-      <p className="mt-2 text-center text-xs text-gray-400">{t('coach_disclaimer')}</p>
+      <p className="mt-2 text-center text-xs text-gray-500">{t('coach_disclaimer')}</p>
     </Layout>
   )
 }
