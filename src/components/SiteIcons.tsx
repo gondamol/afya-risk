@@ -101,6 +101,90 @@ const Evidence = ({ className }: IconProps) =>
     className,
   )
 
+/** Globe — overview / what this is. */
+const Globe = ({ className }: IconProps) =>
+  base(
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17" />
+      <path d="M12 3.5c2.6 2.4 2.6 14.6 0 17c-2.6-2.4-2.6-14.6 0-17Z" />
+    </>,
+    className,
+  )
+
+/** Ruler — the measurement instruments. */
+const Ruler = ({ className }: IconProps) =>
+  base(
+    <>
+      <rect x="3.5" y="8" width="17" height="8" rx="1.5" />
+      <path d="M7.5 8v2.8M11.5 8v3.6M15.5 8v2.8" />
+    </>,
+    className,
+  )
+
+/** Lock — privacy & data governance. */
+const Lock = ({ className }: IconProps) =>
+  base(
+    <>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+      <path d="M12 14.5v2.5" />
+    </>,
+    className,
+  )
+
+/** Chain link — interoperability (FHIR / DHIS2). */
+const LinkIcon = ({ className }: IconProps) =>
+  base(
+    <>
+      <path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5L11.8 7.2" />
+      <path d="M13.5 10.5a3.5 3.5 0 0 0-5 0L6 13a3.5 3.5 0 0 0 5 5l1.2-1.2" />
+    </>,
+    className,
+  )
+
+/** Bell — re-screen reminders. */
+const Bell = ({ className }: IconProps) =>
+  base(
+    <>
+      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2.2H4.4z" />
+      <path d="M10 19.5a2 2 0 0 0 4 0" />
+    </>,
+    className,
+  )
+
+/** Gear — deployment & configuration. */
+const Gear = ({ className }: IconProps) =>
+  base(
+    <>
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8" />
+    </>,
+    className,
+  )
+
+/** Angle brackets — open source. */
+const Code = ({ className }: IconProps) =>
+  base(
+    <>
+      <path d="M9 7.5 4.5 12 9 16.5" />
+      <path d="M15 7.5 19.5 12 15 16.5" />
+    </>,
+    className,
+  )
+
+/** Bar chart — community insights. */
+const Chart = ({ className }: IconProps) =>
+  base(
+    <>
+      <path d="M4 4v16h16" />
+      <rect x="7" y="11" width="2.8" height="6" />
+      <rect x="11.6" y="7.5" width="2.8" height="9.5" />
+      <rect x="16.2" y="13.5" width="2.8" height="3.5" />
+    </>,
+    className,
+  )
+
 const REGISTRY = {
   problem: Search,
   'why-siaya': Pin,
@@ -110,6 +194,17 @@ const REGISTRY = {
   scale: Scale,
   research: Flask,
   evidence: Evidence,
+  // Docs topics + insights
+  overview: Globe,
+  'how-it-works': Screen,
+  instruments: Ruler,
+  'care-cascade': Cascade,
+  privacy: Lock,
+  interoperability: LinkIcon,
+  reminders: Bell,
+  deploy: Gear,
+  'open-source': Code,
+  insights: Chart,
 } as const
 
 export type SiteIconName = keyof typeof REGISTRY

@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { SiteShell } from '../../components/SiteShell'
+import { SiteIcon } from '../../components/SiteIcons'
 import { useI18n } from '../../i18n/I18nContext'
 import { DOC_TOPICS } from '../../site/docs'
 import { GITHUB_URL } from '../../site/content'
@@ -10,11 +11,14 @@ export function DocsHub() {
   return (
     <SiteShell>
       <header className="rounded-3xl border border-gray-100 bg-white p-7 shadow-sm">
-        <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
-          📖 {t('site_nav_docs')}
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
+          <SiteIcon name="overview" className="h-3.5 w-3.5" />
+          {t('site_nav_docs')}
         </span>
-        <h1 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">{t('docs_title')}</h1>
-        <p className="mt-3 max-w-2xl text-gray-600">{t('docs_intro')}</p>
+        <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          {t('docs_title')}
+        </h1>
+        <p className="mt-3 max-w-2xl text-pretty text-gray-600">{t('docs_intro')}</p>
       </header>
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -22,14 +26,14 @@ export function DocsHub() {
           <li key={d.id}>
             <Link
               to={`/docs/${d.id}`}
-              className="flex h-full items-start gap-3 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:border-brand/30 hover:shadow-md"
+              className="group flex h-full items-start gap-3 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:border-brand/30 hover:shadow-md"
             >
-              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-2xl">
-                {d.icon}
+              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand transition-colors group-hover:bg-brand/15">
+                <SiteIcon name={d.id} className="h-6 w-6" />
               </span>
               <span>
                 <span className="block font-bold text-gray-900">{d.title[lang]}</span>
-                <span className="mt-0.5 block text-sm text-gray-600">{d.summary[lang]}</span>
+                <span className="mt-0.5 block text-sm leading-snug text-gray-600">{d.summary[lang]}</span>
               </span>
             </Link>
           </li>
@@ -73,10 +77,12 @@ export function DocsTopic() {
 
       <header className="mt-3 rounded-3xl border border-gray-100 bg-white p-7 shadow-sm">
         <div className="flex items-center gap-3">
-          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-2xl">
-            {topic.icon}
+          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand">
+            <SiteIcon name={topic.id} className="h-6 w-6" />
           </span>
-          <h1 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">{topic.title[lang]}</h1>
+          <h1 className="text-balance text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+            {topic.title[lang]}
+          </h1>
         </div>
         <p className="mt-3 text-gray-600">{topic.summary[lang]}</p>
       </header>
