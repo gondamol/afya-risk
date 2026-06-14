@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useAuth } from '../auth/AuthContext'
@@ -8,7 +9,9 @@ import { ageFromDob } from '../db/ids'
 import { daysUntil, followupStatus, memberNextFollowup } from '../db/longitudinal'
 import { careStage, isBpControlled, isUncontrolledOnTreatment } from '../db/careCascade'
 import { hasAnyComplication } from '../db/outcomes'
+import { sendMemberSms, type SmsSendResult } from '../db/smsRecall'
 import type { CareStage } from '../db/careCascade'
+import type { SmsKind } from '../db/types'
 import type { StringKey } from '../i18n/strings'
 import { deleteAssessment, deleteMember } from '../db/repo'
 import { flushSyncQueue } from '../db/sync'
@@ -93,6 +96,15 @@ export function MemberDetail() {
       <FollowupBanner assessments={assessments} />
 
       <CareStatus assessments={assessments} />
+
+      {isOwner ? (
+        <SmsReminders
+          memberId={member.id}
+          phone={pii?.phone ?? null}
+          optIn={pii?.sms_opt_in ?? false}
+          needsLinkage={careStage(assessments) === 'referred'}
+        />
+      ) : null}
 
       <Trajectory assessments={assessments} />
 
@@ -194,6 +206,104 @@ function CareStatus({ assessments }: { assessments: Assessment[] }) {
           ⚠ {t('control_uncontrolled_banner')}
         </p>
       ) : null}
+    </div>
+  )
+}
+
+const SMS_RESULT_KEY: Record<Exclude<SmsSendResult, { ok: true }>['reason'], StringKey> = {
+  cooldown: 'sms_err_cooldown',
+  offline: 'sms_err_offline',
+  not_configured: 'sms_err_not_configured',
+  unauthorized: 'sms_err_unauthorized',
+  no_phone: 'sms_err_no_phone',
+  error: 'sms_err_error',
+}
+
+/** CHP-side SMS reminders for one member. The phone number stays on the device;
+ *  sending goes through the stateless relay only with the member's consent. */
+function SmsReminders({
+  memberId,
+  phone,
+  optIn,
+  needsLinkage,
+}: {
+  memberId: string
+  phone: string | null
+  optIn: boolean
+  needsLinkage: boolean
+}) {
+  const { t } = useI18n()
+  const [enabled, setEnabled] = useState(optIn)
+  const [busy, setBusy] = useState<SmsKind | null>(null)
+  const [result, setResult] = useState<{ kind: SmsKind; res: SmsSendResult } | null>(null)
+
+  async function toggle(v: boolean) {
+    setEnabled(v)
+    await db.memberPii.update(memberId, {
+      sms_opt_in: v,
+      sms_opt_in_at: v ? new Date().toISOString() : null,
+    })
+  }
+
+  async function send(kind: SmsKind, msgKey: StringKey) {
+    setBusy(kind)
+    setResult(null)
+    const res = await sendMemberSms({ memberId, phone, kind, message: t(msgKey) })
+    setResult({ kind, res })
+    setBusy(null)
+  }
+
+  const buttons: { kind: SmsKind; labelKey: StringKey; msgKey: StringKey }[] = [
+    { kind: 'rescreen', labelKey: 'sms_send_rescreen', msgKey: 'sms_msg_rescreen' },
+    { kind: 'clinic', labelKey: 'sms_send_clinic', msgKey: 'sms_msg_clinic' },
+    ...(needsLinkage
+      ? [{ kind: 'linkage' as SmsKind, labelKey: 'sms_send_linkage' as StringKey, msgKey: 'sms_msg_linkage' as StringKey }]
+      : []),
+  ]
+
+  return (
+    <div className="card mb-4">
+      <h3 className="mb-1 font-bold">📲 {t('sms_section')}</h3>
+      {!phone ? (
+        <p className="text-sm text-gray-500">{t('sms_err_no_phone')}</p>
+      ) : (
+        <>
+          <label className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              className="h-6 w-6"
+              checked={enabled}
+              onChange={(e) => void toggle(e.target.checked)}
+            />
+            <span className="text-sm font-semibold">{t('sms_optin_label')}</span>
+          </label>
+          <p className="mt-1 text-xs text-gray-500">{t('sms_optin_hint')}</p>
+          {enabled ? (
+            <div className="mt-3 space-y-2">
+              {buttons.map((b) => (
+                <button
+                  key={b.kind}
+                  type="button"
+                  className="btn-secondary w-full"
+                  disabled={busy !== null}
+                  onClick={() => void send(b.kind, b.msgKey)}
+                >
+                  {busy === b.kind ? t('sms_sending') : t(b.labelKey)}
+                </button>
+              ))}
+              {result ? (
+                <p
+                  className={`text-sm font-semibold ${
+                    result.res.ok ? 'text-risk-green' : 'text-risk-orange'
+                  }`}
+                >
+                  {result.res.ok ? t('sms_sent') : t(SMS_RESULT_KEY[result.res.reason])}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+        </>
+      )}
     </div>
   )
 }

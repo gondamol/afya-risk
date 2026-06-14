@@ -1,0 +1,115 @@
+import { SiteShell } from '../../components/SiteShell'
+import { useI18n } from '../../i18n/I18nContext'
+import { demoAggregate } from '../../insights/demoData'
+import type { StringKey } from '../../i18n/strings'
+
+const pct = (x: number) => `${Math.round(x * 100)}%`
+
+/** Public, de-identified community insights (/insights). Demo data with
+ *  small-cell suppression until a governed real-data feed is approved. */
+export function Insights() {
+  const { t } = useI18n()
+  const a = demoAggregate()
+  const bandTotal = a.bands.low + a.bands.elevated + a.bands.high || 1
+
+  const cascadeRows: { key: StringKey; value: number; tone: string }[] = [
+    { key: 'cascade_screened', value: a.cascade.screened, tone: 'bg-brand' },
+    { key: 'cascade_referred', value: a.cascade.referred, tone: 'bg-brand' },
+    { key: 'cascade_linked', value: a.cascade.linked, tone: 'bg-brand' },
+    { key: 'cascade_treated', value: a.cascade.treated, tone: 'bg-brand' },
+    { key: 'cascade_controlled', value: a.cascade.controlled, tone: 'bg-risk-green' },
+  ]
+
+  return (
+    <SiteShell>
+      <h1 className="text-2xl font-extrabold text-brand">{t('insights_title')}</h1>
+      <p className="mt-1 text-gray-700">{t('insights_subtitle')}</p>
+      <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
+        ⚠ {t('insights_demo_banner')}
+      </p>
+
+      {/* Headline tiles */}
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <Tile value={a.screened.toLocaleString()} label={t('insights_screened')} />
+        <Tile value={a.chps} label={t('active_chps')} />
+        <Tile value={a.wards} label={t('insights_wards')} />
+        <Tile value={a.remission} label={t('insights_remission')} tone="text-risk-green" />
+        <Tile value={pct(a.elevatedPct)} label={t('insights_elevated_pct')} tone="text-risk-orange" />
+        <Tile value={pct(a.highPct)} label={t('insights_high_pct')} tone="text-risk-red" />
+      </div>
+
+      {/* Risk distribution (stacked bar) */}
+      <h2 className="mb-2 mt-6 font-bold">{t('insights_risk_dist')}</h2>
+      <div className="card">
+        <div className="flex h-5 w-full overflow-hidden rounded-full">
+          <span className="bg-risk-green" style={{ width: pct(a.bands.low / bandTotal) }} />
+          <span className="bg-risk-orange" style={{ width: pct(a.bands.elevated / bandTotal) }} />
+          <span className="bg-risk-red" style={{ width: pct(a.bands.high / bandTotal) }} />
+        </div>
+        <div className="mt-2 flex justify-between text-xs text-gray-600">
+          <span>🟢 {t('combined_low')}</span>
+          <span>🟠 {t('combined_elevated')}</span>
+          <span>🔴 {t('combined_high')}</span>
+        </div>
+      </div>
+
+      {/* Care cascade funnel */}
+      <h2 className="mb-2 mt-6 font-bold">{t('insights_cascade_title')}</h2>
+      <div className="card space-y-2">
+        {cascadeRows.map((r) => (
+          <div key={r.key}>
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-semibold text-gray-700">{t(r.key)}</span>
+              <span className="text-gray-600">{r.value.toLocaleString()}</span>
+            </div>
+            <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-gray-200">
+              <div
+                className={`h-full rounded-full ${r.tone}`}
+                style={{ width: pct(a.cascade.screened ? r.value / a.cascade.screened : 0) }}
+              />
+            </div>
+          </div>
+        ))}
+        {a.bpControlRate != null ? (
+          <p className="pt-1 text-sm text-gray-600">
+            {t('insights_bp_control')}:{' '}
+            <span className="font-bold text-brand">{pct(a.bpControlRate)}</span>
+          </p>
+        ) : null}
+      </div>
+
+      {/* Per-ward tiles (with small-cell suppression) */}
+      <h2 className="mb-2 mt-6 font-bold">{t('insights_by_ward')}</h2>
+      <ul className="grid grid-cols-2 gap-3">
+        {a.wardTiles.map((w) => (
+          <li key={w.ward} className="card">
+            <p className="font-bold">{w.ward}</p>
+            <p className="text-xs text-gray-500">{w.subCounty}</p>
+            {w.screened == null ? (
+              <p className="mt-2 text-sm italic text-gray-400">{t('insights_suppressed')}</p>
+            ) : (
+              <p className="mt-2 text-sm">
+                <span className="text-xl font-extrabold text-brand">{w.screened.toLocaleString()}</span>{' '}
+                {t('insights_screened').toLowerCase()}
+                {w.highPct != null ? (
+                  <span className="block text-xs text-risk-red">
+                    {pct(w.highPct)} {t('insights_high_share')}
+                  </span>
+                ) : null}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </SiteShell>
+  )
+}
+
+function Tile({ value, label, tone }: { value: string | number; label: string; tone?: string }) {
+  return (
+    <div className="card">
+      <p className={`text-2xl font-extrabold ${tone ?? 'text-brand'}`}>{value}</p>
+      <p className="text-xs text-gray-600">{label}</p>
+    </div>
+  )
+}

@@ -253,6 +253,100 @@ export const STRINGS = {
   },
   active_chps: { en: 'Active CHPs', sw: 'CHP wanaofanya kazi' },
 
+  // --- DHIS2 / KHIS aggregate reporting (counts per ward only — no PII) ---
+  dhis2_push: { en: 'Push to KHIS (aggregate)', sw: 'Tuma KHIS (jumla)' },
+  dhis2_push_hint: {
+    en: 'Sends de-identified counts per ward to DHIS2/KHIS — no names or per-person data.',
+    sw: 'Hutuma idadi za jumla kwa kila wadi kwa DHIS2/KHIS — bila majina wala data ya mtu binafsi.',
+  },
+  dhis2_pushed: { en: 'Sent to KHIS ✓', sw: 'Imetumwa KHIS ✓' },
+  dhis2_err_offline: { en: 'Go online to push to KHIS', sw: 'Unganisha intaneti kutuma KHIS' },
+  dhis2_err_not_configured: { en: 'KHIS/DHIS2 is not enabled on this build', sw: 'KHIS/DHIS2 haijawashwa kwenye toleo hili' },
+  dhis2_err_unauthorized: { en: 'Sign in to cloud to push to KHIS', sw: 'Ingia kwenye wingu kutuma KHIS' },
+  dhis2_err_empty: { en: 'No data to send yet', sw: 'Hakuna data ya kutuma bado' },
+  dhis2_err_error: { en: 'Could not push to KHIS', sw: 'Imeshindwa kutuma KHIS' },
+
+  // --- SMS reminders (CHP-side; phone stays on the device) ---
+  sms_section: { en: 'SMS reminders', sw: 'Vikumbusho vya SMS' },
+  sms_optin_label: {
+    en: 'Member consents to SMS reminders',
+    sw: 'Mwanajamii amekubali vikumbusho vya SMS',
+  },
+  sms_optin_hint: {
+    en: 'The phone number stays on this device. Reminders are sent only with consent.',
+    sw: 'Nambari ya simu inabaki kwenye kifaa hiki. Vikumbusho hutumwa kwa ridhaa pekee.',
+  },
+  sms_send_rescreen: { en: 'Send re-screen reminder', sw: 'Tuma kikumbusho cha kupima tena' },
+  sms_send_clinic: { en: 'Send clinic-visit reminder', sw: 'Tuma kikumbusho cha kliniki' },
+  sms_send_linkage: { en: 'Send "reach the clinic" reminder', sw: 'Tuma kikumbusho cha kufika kliniki' },
+  sms_sent: { en: 'Reminder sent ✓', sw: 'Kikumbusho kimetumwa ✓' },
+  sms_sending: { en: 'Sending…', sw: 'Inatuma…' },
+  sms_err_cooldown: { en: 'Already sent in the last 14 days', sw: 'Tayari kimetumwa katika siku 14' },
+  sms_err_offline: { en: 'Go online to send SMS', sw: 'Unganisha intaneti kutuma SMS' },
+  sms_err_not_configured: { en: 'SMS is not enabled on this build', sw: 'SMS haijawashwa kwenye toleo hili' },
+  sms_err_unauthorized: { en: 'Sign in to cloud to send SMS', sw: 'Ingia kwenye wingu kutuma SMS' },
+  sms_err_no_phone: { en: 'No phone number on file', sw: 'Hakuna nambari ya simu' },
+  sms_err_error: { en: 'Could not send SMS', sw: 'Imeshindwa kutuma SMS' },
+  // The SMS body the recipient receives (kept short; opt-out handled via the CHP).
+  sms_msg_rescreen: {
+    en: 'Hello from your community health worker. It is time to re-check your health (blood pressure / sugar). Please contact your CHP.',
+    sw: 'Habari kutoka kwa mhudumu wa afya. Ni wakati wa kupima afya yako tena (shinikizo / kisukari). Tafadhali wasiliana na CHP wako.',
+  },
+  sms_msg_clinic: {
+    en: 'Hello from your community health worker. Please visit the health facility for your blood pressure / diabetes follow-up.',
+    sw: 'Habari kutoka kwa mhudumu wa afya. Tafadhali tembelea kituo cha afya kwa ufuatiliaji wa shinikizo / kisukari.',
+  },
+  sms_msg_linkage: {
+    en: 'Hello from your community health worker. Please make sure you visit the health facility you were referred to.',
+    sw: 'Habari kutoka kwa mhudumu wa afya. Tafadhali hakikisha umetembelea kituo cha afya ulipopewa rufaa.',
+  },
+
+  // --- Public website (Linda Afya) ---
+  site_nav_home: { en: 'Home', sw: 'Nyumbani' },
+  site_nav_science: { en: 'The science', sw: 'Sayansi' },
+  site_nav_insights: { en: 'Insights', sw: 'Takwimu' },
+  site_nav_app: { en: 'Open the app', sw: 'Fungua programu' },
+  site_nav_github: { en: 'Code (GitHub)', sw: 'Msimbo (GitHub)' },
+  site_cta_screen: { en: 'Screen yourself free', sw: 'Jipime bure' },
+  site_cta_science: { en: 'See the evidence', sw: 'Ona ushahidi' },
+  site_cta_involved: { en: 'Partner or fund this', sw: 'Shiriki au fadhili' },
+  site_seeking: {
+    en: 'An idea we are seeking funding to validate and scale.',
+    sw: 'Wazo tunalotafuta ufadhili wa kulithibitisha na kulipanua.',
+  },
+  site_footer_opensource: { en: 'Open source on GitHub', sw: 'Msimbo wa wazi kwenye GitHub' },
+
+  // --- Science page ---
+  science_title: { en: 'The science', sw: 'Sayansi' },
+  science_intro: {
+    en: 'Every claim below is tied to a peer-reviewed source. This is a screening and prevention tool, not a diagnosis.',
+    sw: 'Kila dai hapa chini limeunganishwa na chanzo kilichopitiwa na wenzao. Hiki ni kifaa cha uchunguzi na kinga, si utambuzi wa ugonjwa.',
+  },
+  science_source: { en: 'Source', sw: 'Chanzo' },
+  science_more_docs: { en: 'Full documentation & code on GitHub', sw: 'Nyaraka kamili na msimbo kwenye GitHub' },
+
+  // --- Insights dashboard ---
+  insights_title: { en: 'Community insights', sw: 'Takwimu za jamii' },
+  insights_subtitle: {
+    en: 'What community screening reveals — aggregate and de-identified.',
+    sw: 'Yale uchunguzi wa jamii unayodhihirisha — kwa jumla na bila vitambulisho.',
+  },
+  insights_demo_banner: {
+    en: 'Illustrative demo figures — not real patient data. Small groups (under 10) are hidden to protect privacy.',
+    sw: 'Takwimu za mfano — si data halisi ya wagonjwa. Vikundi vidogo (chini ya 10) vimefichwa kulinda faragha.',
+  },
+  insights_screened: { en: 'People screened', sw: 'Watu waliochunguzwa' },
+  insights_wards: { en: 'Wards', sw: 'Wadi' },
+  insights_elevated_pct: { en: 'At elevated risk', sw: 'Wenye hatari ya wastani' },
+  insights_high_pct: { en: 'At high risk', sw: 'Wenye hatari kubwa' },
+  insights_remission: { en: 'Reached remission', sw: 'Waliopona' },
+  insights_risk_dist: { en: 'Risk distribution', sw: 'Mgawanyo wa hatari' },
+  insights_cascade_title: { en: 'Care cascade', sw: 'Mtiririko wa huduma' },
+  insights_bp_control: { en: 'Blood-pressure control rate', sw: 'Kiwango cha udhibiti wa shinikizo' },
+  insights_by_ward: { en: 'By ward', sw: 'Kwa wadi' },
+  insights_suppressed: { en: 'Hidden (small group)', sw: 'Imefichwa (kikundi kidogo)' },
+  insights_high_share: { en: 'high risk', sw: 'hatari kubwa' },
+
   // --- Lifestyle & context (comprehensive risk factors) ---
   lifestyle_title: { en: 'Lifestyle & context', sw: 'Maisha na mazingira' },
   lifestyle_subtitle: {

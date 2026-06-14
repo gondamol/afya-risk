@@ -4,6 +4,7 @@ import { Layout } from '../components/Layout'
 import { db } from '../db/db'
 import { downloadAssessmentsCsv } from '../db/export'
 import { downloadFhirBundle } from '../db/fhir'
+import { pushToDhis2, type Dhis2PushResult } from '../db/dhis2'
 import { followupStatus, isInRemission, memberNextFollowup, riskTrend } from '../db/longitudinal'
 import { cascadeCounts } from '../db/careCascade'
 import { hasAnyComplication } from '../db/outcomes'
@@ -14,6 +15,8 @@ export function SupervisorDashboard() {
   const { t } = useI18n()
   const [exporting, setExporting] = useState(false)
   const [exportingFhir, setExportingFhir] = useState(false)
+  const [pushing, setPushing] = useState(false)
+  const [pushMsg, setPushMsg] = useState<Dhis2PushResult | null>(null)
 
   const stats = useLiveQuery(async () => {
     const [assessments, members, wards, users] = await Promise.all([
@@ -99,6 +102,16 @@ export function SupervisorDashboard() {
     }
   }
 
+  async function onPushDhis2() {
+    setPushing(true)
+    setPushMsg(null)
+    try {
+      setPushMsg(await pushToDhis2())
+    } finally {
+      setPushing(false)
+    }
+  }
+
   return (
     <Layout title={t('supervisor_view')}>
       <div className="grid grid-cols-2 gap-3">
@@ -154,8 +167,30 @@ export function SupervisorDashboard() {
         ⬇ {exportingFhir ? t('loading') : t('export_fhir')}
       </button>
       <p className="mt-2 text-center text-xs text-gray-500">{t('export_fhir_hint')}</p>
+
+      <button className="btn-secondary mt-3 w-full" onClick={onPushDhis2} disabled={pushing}>
+        ☁ {pushing ? t('loading') : t('dhis2_push')}
+      </button>
+      <p className="mt-2 text-center text-xs text-gray-500">{t('dhis2_push_hint')}</p>
+      {pushMsg ? (
+        <p
+          className={`mt-1 text-center text-sm font-semibold ${
+            pushMsg.ok ? 'text-risk-green' : 'text-risk-orange'
+          }`}
+        >
+          {pushMsg.ok ? t('dhis2_pushed') : t(DHIS2_RESULT_KEY[pushMsg.reason])}
+        </p>
+      ) : null}
     </Layout>
   )
+}
+
+const DHIS2_RESULT_KEY: Record<Exclude<Dhis2PushResult, { ok: true }>['reason'], import('../i18n/strings').StringKey> = {
+  offline: 'dhis2_err_offline',
+  not_configured: 'dhis2_err_not_configured',
+  unauthorized: 'dhis2_err_unauthorized',
+  empty: 'dhis2_err_empty',
+  error: 'dhis2_err_error',
 }
 
 /** One horizontal bar in the care-cascade funnel, widthed by share of screened. */
