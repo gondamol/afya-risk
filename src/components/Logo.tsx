@@ -23,20 +23,34 @@ export function Logo({ className = 'h-8 w-8' }: { className?: string }) {
   )
 }
 
-/** A larger decorative hero graphic — soft hills + sun + a horizon pulse line,
- *  evoking the Lake Victoria region and community health. Inline SVG (no photo),
- *  rendered low-opacity behind the hero text. */
+/** A larger decorative hero graphic — soft layered hills + a glowing sun + a
+ *  drawn-in horizon pulse line, evoking the Lake Victoria region and early
+ *  detection. Inline SVG (no photo), rendered low-opacity behind the hero text.
+ *  The pulse line animates once on mount (and is static under reduced motion). */
 export function HeroArt({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 200" fill="none" className={className} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <circle cx="320" cy="64" r="34" fill="white" fillOpacity="0.12" />
-      <path d="M0 150 Q90 110 180 140 T400 130 V200 H0 Z" fill="white" fillOpacity="0.08" />
-      <path d="M0 170 Q120 140 240 165 T400 158 V200 H0 Z" fill="white" fillOpacity="0.06" />
+      <defs>
+        <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="white" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {/* Sun: a soft glow with a crisper core. */}
+      <circle cx="322" cy="60" r="58" fill="url(#sun)" />
+      <circle cx="322" cy="60" r="30" fill="white" fillOpacity="0.14" />
+      {/* Three layered hills receding to the horizon. */}
+      <path d="M0 138 Q80 104 168 132 T400 120 V200 H0 Z" fill="white" fillOpacity="0.09" />
+      <path d="M0 158 Q120 130 236 154 T400 146 V200 H0 Z" fill="white" fillOpacity="0.06" />
+      <path d="M0 178 Q150 156 270 172 T400 168 V200 H0 Z" fill="white" fillOpacity="0.04" />
+      {/* Heartbeat / horizon pulse — draws itself in. ~360px path length. */}
       <path
-        d="M0 96 H120 L140 60 L168 132 L190 96 H400"
+        className="hero-pulse"
+        style={{ ['--pulse-len' as string]: 360 }}
+        d="M0 96 H116 L134 62 L150 124 L170 84 L186 96 H400"
         stroke="white"
-        strokeOpacity="0.5"
-        strokeWidth="2"
+        strokeOpacity="0.55"
+        strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
