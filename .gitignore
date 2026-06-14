@@ -46,3 +46,7 @@ research_*.txt
 *.njsproj
 *.sln
 *.sw?
+.vercel
+.env*.local
+.vercel_token
+.env

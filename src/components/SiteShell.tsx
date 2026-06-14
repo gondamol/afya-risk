@@ -16,11 +16,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-gray-50">
       <header className="bg-gradient-to-br from-brand to-brand-dark text-white">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-          <Link to="/about" className="mr-auto flex items-center gap-2">
+          <Link to="/" className="mr-auto flex items-center gap-2">
             <span className="text-xl font-extrabold tracking-tight">{BRAND.name}</span>
           </Link>
           <nav className="flex items-center gap-1">
-            <NavLink to="/about" className={navLink} end>
+            <NavLink to="/" className={navLink} end>
               {t('site_nav_home')}
             </NavLink>
             <NavLink to="/science" className={navLink}>

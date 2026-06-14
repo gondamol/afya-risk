@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import { SiteShell } from '../../components/SiteShell'
 import { useI18n } from '../../i18n/I18nContext'
-import { BRAND, HERO, SECTIONS } from '../../site/content'
+import { BRAND, EVIDENCE, FUNDER_CTA, HERO, SECTIONS, STATS, STATS_SOURCE } from '../../site/content'
 
-/** Public landing page for Linda Afya (/about). Science-forward, funder-facing. */
+const CONTACT_EMAIL = 'info@gpakgirls.org'
+
+/** Public landing page for Linda Afya (the site root "/"). Science-forward and
+ *  funder-facing; the CHP app lives under /app. */
 export function Landing() {
   const { t, lang } = useI18n()
   return (
@@ -14,6 +17,7 @@ export function Landing() {
           {t('site_seeking')}
         </p>
         <h1 className="mt-2 text-3xl font-extrabold leading-tight">{BRAND.tagline[lang]}</h1>
+        <p className="mt-2 text-sm font-semibold text-white/80">{BRAND.funderLine[lang]}</p>
         <p className="mt-3 text-white/90">{HERO[lang]}</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link to="/screen" className="btn-primary bg-white !text-brand">
@@ -23,6 +27,23 @@ export function Landing() {
             {t('site_cta_science')}
           </Link>
         </div>
+        <Link to="/app" className="mt-4 inline-block text-sm font-semibold text-white/80 underline">
+          {t('site_for_chps')}
+        </Link>
+      </section>
+
+      {/* The problem in numbers */}
+      <section className="mt-6">
+        <h2 className="mb-2 font-bold text-brand">{t('site_stats_title')}</h2>
+        <div className="grid grid-cols-2 gap-3">
+          {STATS.map((s, i) => (
+            <div key={i} className="card">
+              <p className="text-3xl font-extrabold text-brand">{s.value}</p>
+              <p className="mt-1 text-xs text-gray-600">{s.label[lang]}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-gray-400">{STATS_SOURCE[lang]}</p>
       </section>
 
       {/* Narrative sections */}
@@ -53,18 +74,40 @@ export function Landing() {
         ))}
       </div>
 
-      {/* Get-involved CTA */}
-      <section className="mt-6 rounded-2xl bg-brand/5 p-6 text-center">
-        <p className="text-lg font-bold text-brand">{t('site_cta_involved')}</p>
+      {/* Evidence teaser */}
+      <section className="mt-6">
+        <h2 className="mb-2 font-bold text-brand">📚 {t('site_evidence_title')}</h2>
+        <ul className="space-y-2">
+          {EVIDENCE.slice(0, 3).map((e, i) => (
+            <li key={i} className="card">
+              <p className="text-sm font-semibold text-gray-900">{e.claim[lang]}</p>
+              <p className="mt-1 text-xs text-gray-500">
+                {t('site_source_label')}: {e.source}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <Link to="/science" className="mt-3 inline-block font-semibold text-brand">
+          {t('site_evidence_more')} →
+        </Link>
+      </section>
+
+      {/* Get-involved / funder CTA */}
+      <section className="mt-6 rounded-2xl bg-brand/5 p-6">
+        <h2 className="text-center text-lg font-bold text-brand">{t('site_cta_involved')}</h2>
+        <p className="mt-2 text-center text-sm text-gray-700">{FUNDER_CTA[lang]}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="btn-primary">
+            {t('site_contact')}
+          </a>
           <Link to="/science" className="btn-secondary">
             {t('site_cta_science')}
           </Link>
           <Link to="/insights" className="btn-secondary">
             {t('site_nav_insights')}
           </Link>
-          <Link to="/" className="btn-primary">
-            {t('site_nav_app')}
+          <Link to="/docs" className="btn-secondary">
+            {t('site_cta_docs')}
           </Link>
         </div>
       </section>

@@ -20,7 +20,7 @@ export function Login() {
     setError(false)
     const ok = await login(phone, pin)
     setBusy(false)
-    if (ok) navigate('/')
+    if (ok) navigate('/app')
     else setError(true)
   }
 
@@ -29,7 +29,7 @@ export function Login() {
     setError(false)
     const ok = await login(creds.phone, creds.pin)
     setBusy(false)
-    if (ok) navigate('/')
+    if (ok) navigate('/app')
     else setError(true)
   }
 

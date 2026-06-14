@@ -58,7 +58,7 @@ export function Assess() {
   return (
     <Layout
       title={`${t(TITLES[step])}`}
-      onBack={step === 0 ? () => navigate('/') : () => go((step - 1) as Step)}
+      onBack={step === 0 ? () => navigate('/app') : () => go((step - 1) as Step)}
     >
       <StepDots step={step} />
       {step === 0 && <MemberStep state={state} set={set} onNext={() => go(1)} />}

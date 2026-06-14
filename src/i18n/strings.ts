@@ -319,6 +319,13 @@ export const STRINGS = {
   site_cta_screen: { en: 'Screen yourself free', sw: 'Jipime bure' },
   site_cta_science: { en: 'See the evidence', sw: 'Ona ushahidi' },
   site_cta_involved: { en: 'Partner or fund this', sw: 'Shiriki au fadhili' },
+  site_stats_title: { en: 'The problem in numbers', sw: 'Tatizo kwa namba' },
+  site_evidence_title: { en: 'The evidence', sw: 'Ushahidi' },
+  site_evidence_more: { en: 'See all the evidence', sw: 'Ona ushahidi wote' },
+  site_for_chps: { en: 'Are you a Community Health Promoter? Open the app →', sw: 'Wewe ni Mhudumu wa Afya? Fungua programu →' },
+  site_cta_docs: { en: 'Read the docs', sw: 'Soma nyaraka' },
+  site_contact: { en: 'Talk to us', sw: 'Wasiliana nasi' },
+  site_source_label: { en: 'Source', sw: 'Chanzo' },
   site_seeking: {
     en: 'An idea we are seeking funding to validate and scale.',
     sw: 'Wazo tunalotafuta ufadhili wa kulithibitisha na kulipanua.',

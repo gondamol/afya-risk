@@ -20,6 +20,50 @@ export const BRAND = {
   } as Bilingual,
 }
 
+export interface Stat {
+  value: string
+  label: Bilingual
+}
+
+/** The problem in numbers — headline stats for the landing band. */
+export const STATS: Stat[] = [
+  {
+    value: '15.6%',
+    label: {
+      en: 'of people with high blood pressure even know they have it',
+      sw: 'ya wenye shinikizo la damu wanaojua wanalo',
+    },
+  },
+  {
+    value: '~7%',
+    label: { en: 'of people with diabetes have it under control', sw: 'ya wenye kisukari waliodhibiti' },
+  },
+  {
+    value: '100,000+',
+    label: {
+      en: 'government Community Health Promoters we can reach',
+      sw: 'Wahudumu wa Afya wa serikali tunaoweza kuwafikia',
+    },
+  },
+  {
+    value: '0',
+    label: {
+      en: 'trials of community-delivered diabetes remission in sub-Saharan Africa — until now',
+      sw: 'majaribio ya kupona kisukari kupitia jamii Afrika Kusini mwa Jangwa — hadi sasa',
+    },
+  },
+]
+
+export const STATS_SOURCE: Bilingual = {
+  en: 'Sources: Kenya STEPS 2015 (Mohamed 2018); Duhuze Karera 2023. Full citations on the Science page.',
+  sw: 'Vyanzo: STEPS Kenya 2015 (Mohamed 2018); Duhuze Karera 2023. Marejeo kamili kwenye ukurasa wa Sayansi.',
+}
+
+export const FUNDER_CTA: Bilingual = {
+  en: 'We are seeking partners and funding to validate and scale this work — counties, researchers, implementers, and funders who want community NCD prevention that learns over time. The platform is built and tested; the next step is a county pilot and a study of community-delivered remission.',
+  sw: 'Tunatafuta washirika na ufadhili wa kuthibitisha na kupanua kazi hii — kaunti, watafiti, watekelezaji, na wafadhili wanaotaka kinga ya magonjwa sugu ya jamii inayojifunza kwa muda. Jukwaa limejengwa na kujaribiwa; hatua inayofuata ni jaribio la kaunti na utafiti wa kupona kupitia jamii.',
+}
+
 export interface SiteSection {
   id: string
   icon: string
@@ -76,13 +120,34 @@ export const SECTIONS: SiteSection[] = [
     },
   },
   {
-    id: 'get-involved',
-    icon: '🤝',
-    h: { en: 'Get involved', sw: 'Shiriki' },
+    id: 'innovation',
+    icon: '💡',
+    h: { en: 'What makes it different', sw: 'Kinachoitofautisha' },
     body: {
-      en: 'We are seeking partners and funding to validate and scale this work — counties, researchers, implementers, and funders who want community NCD prevention that learns over time. Reach out, explore the open-source code, or try the screening tool yourself.',
-      sw: 'Tunatafuta washirika na ufadhili wa kuthibitisha na kupanua kazi hii — kaunti, watafiti, watekelezaji, na wafadhili wanaotaka kinga ya magonjwa sugu ya jamii inayojifunza kwa muda. Wasiliana nasi, chunguza msimbo wa wazi, au jaribu kifaa cha uchunguzi mwenyewe.',
+      en: 'Most NCD data in low-income settings is a snapshot taken once every few years. Linda Afya is built to learn over time — and to reverse disease, not just count it.',
+      sw: 'Takwimu nyingi za magonjwa sugu katika maeneo ya kipato cha chini ni picha inayopigwa mara moja kila baada ya miaka kadhaa. Linda Afya imejengwa kujifunza kwa muda — na kugeuza ugonjwa, si kuuhesabu tu.',
     },
+    bullets: [
+      { en: 'A consented, community life-course cohort — we follow the same people for years.', sw: 'Kundi la jamii la maisha lenye ridhaa — tunamfuatilia mtu yule yule kwa miaka.' },
+      { en: 'Remission, not just screening — measuring and supporting reversal of early disease.', sw: 'Kupona, si uchunguzi tu — kupima na kuunga mkono kugeuza ugonjwa wa awali.' },
+      { en: 'A self-improving local risk score — the data recalibrates the imported tools for Kenya.', sw: 'Alama ya hatari ya kienyeji inayojiboresha — data hurekebisha vifaa vilivyoletwa kwa Kenya.' },
+      { en: 'Social, economic and mobility factors built in — the real drivers of the NCD transition.', sw: 'Vipengele vya kijamii, kiuchumi na uhamaji vimejengwa ndani — visababishi halisi vya mabadiliko ya magonjwa sugu.' },
+      { en: 'Offline-first and equity-aware, with privacy and data sovereignty by design.', sw: 'Bila intaneti kwanza na inayozingatia usawa, yenye faragha na umiliki wa data kwa muundo.' },
+    ],
+  },
+  {
+    id: 'scale',
+    icon: '🚀',
+    h: { en: 'Built to scale', sw: 'Imejengwa kupanuka' },
+    body: {
+      en: 'The platform rides infrastructure Kenya already funds and connects to the systems the country already runs — so the path from a county pilot to national coverage is incremental, not a rebuild.',
+      sw: 'Jukwaa hutumia miundombinu ambayo Kenya tayari inafadhili na huunganishwa na mifumo ambayo nchi tayari inaendesha — hivyo njia kutoka jaribio la kaunti hadi ufikiaji wa kitaifa ni ya hatua kwa hatua, si kujenga upya.',
+    },
+    bullets: [
+      { en: 'Runs on the 100,000-strong CHP workforce and the government eCHIS devices.', sw: 'Hufanya kazi kupitia nguvu kazi ya CHP 100,000 na vifaa vya serikali vya eCHIS.' },
+      { en: 'Interoperable: FHIR R4 export and aggregate DHIS2/KHIS reporting.', sw: 'Inayounganishika: mauzo ya FHIR R4 na ripoti za jumla za DHIS2/KHIS.' },
+      { en: 'Open source — counties and the health system own the data, not a vendor.', sw: 'Msimbo wa wazi — kaunti na mfumo wa afya wanamiliki data, si muuzaji.' },
+    ],
   },
 ]
 
