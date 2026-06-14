@@ -344,6 +344,8 @@ export const STRINGS = {
     sw: 'Kila dai hapa chini limeunganishwa na chanzo kilichopitiwa na wenzao. Hiki ni kifaa cha uchunguzi na kinga, si utambuzi wa ugonjwa.',
   },
   science_source: { en: 'Source', sw: 'Chanzo' },
+  science_view_study: { en: 'View study', sw: 'Tazama utafiti' },
+  science_opens_new_tab: { en: '(opens in a new tab)', sw: '(hufungua kichupo kipya)' },
   science_more_docs: { en: 'Full documentation & code on GitHub', sw: 'Nyaraka kamili na msimbo kwenye GitHub' },
 
   // --- Insights dashboard ---

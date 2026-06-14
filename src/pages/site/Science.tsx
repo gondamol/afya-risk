@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { SiteShell } from '../../components/SiteShell'
+import { SiteIcon } from '../../components/SiteIcons'
 import { useI18n } from '../../i18n/I18nContext'
 import { EVIDENCE, GITHUB_URL } from '../../site/content'
 
@@ -15,11 +16,14 @@ export function Science() {
     <SiteShell>
       {/* Header */}
       <header className="rounded-3xl border border-gray-100 bg-white p-7 shadow-sm">
-        <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
-          📚 {t('site_evidence_title')}
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
+          <SiteIcon name="evidence" className="h-3.5 w-3.5" />
+          {t('site_evidence_title')}
         </span>
-        <h1 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">{t('science_title')}</h1>
-        <p className="mt-3 max-w-2xl text-gray-600">{t('science_intro')}</p>
+        <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          {t('science_title')}
+        </h1>
+        <p className="mt-3 max-w-2xl text-pretty text-gray-600">{t('science_intro')}</p>
       </header>
 
       {/* Evidence cards */}
@@ -29,24 +33,29 @@ export function Science() {
           return (
             <li
               key={i}
-              className="rounded-2xl border border-gray-100 border-l-4 border-l-brand bg-white p-5 shadow-sm"
+              className="flex flex-col rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand">
+                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
                   {i + 1}
                 </span>
-                <p className="font-semibold leading-snug text-gray-900">{e.claim[lang]}</p>
+                <p className="text-pretty font-semibold leading-snug text-gray-900">{e.claim[lang]}</p>
               </div>
-              <p className="mt-3 text-xs text-gray-500">
-                {t('science_source')}: {e.source}
+              <p className="mt-3 text-xs leading-snug text-gray-500">
+                <span className="font-semibold uppercase tracking-wide text-brand">{t('science_source')}</span>
+                <br />
+                {e.source}
               </p>
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent-dark hover:bg-accent/20"
+                title={e.id}
+                className="min-h-tap mt-3 inline-flex items-center gap-1.5 self-start rounded-full border border-brand/30 px-3.5 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand/5"
               >
-                {e.id} ↗
+                {t('science_view_study')}
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only">{t('science_opens_new_tab')}</span>
               </a>
             </li>
           )
