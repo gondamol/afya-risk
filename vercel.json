@@ -14,5 +14,8 @@
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     }
   ],
-  "crons": [{ "path": "/api/push/dispatch", "schedule": "0 6 * * *" }]
+  "crons": [
+    { "path": "/api/push/dispatch", "schedule": "0 6 * * *" },
+    { "path": "/api/sms/dispatch", "schedule": "0 7 * * *" }
+  ]
 }
