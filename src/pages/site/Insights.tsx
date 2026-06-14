@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { SiteShell } from '../../components/SiteShell'
+import { SiteIcon } from '../../components/SiteIcons'
 import { useI18n } from '../../i18n/I18nContext'
 import { aggregate, demoAggregate } from '../../insights/demoData'
 import { fetchLiveInsights, type LiveInsights } from '../../insights/liveData'
@@ -40,11 +41,14 @@ export function Insights() {
     <SiteShell>
       {/* Header */}
       <header className="rounded-3xl border border-gray-100 bg-white p-7 shadow-sm">
-        <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
-          📊 {t('site_nav_insights')}
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
+          <SiteIcon name="insights" className="h-3.5 w-3.5" />
+          {t('site_nav_insights')}
         </span>
-        <h1 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">{t('insights_title')}</h1>
-        <p className="mt-2 max-w-2xl text-gray-600">{t('insights_subtitle')}</p>
+        <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          {t('insights_title')}
+        </h1>
+        <p className="mt-2 max-w-2xl text-pretty text-gray-600">{t('insights_subtitle')}</p>
         {isDemo ? (
           <p className="mt-4 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">⚠ {t('insights_demo_banner')}</p>
         ) : (
@@ -116,7 +120,7 @@ export function Insights() {
             <p className="font-bold text-gray-900">{w.ward}</p>
             <p className="text-xs text-gray-500">{w.subCounty}</p>
             {w.screened == null ? (
-              <p className="mt-2 text-sm italic text-gray-400">{t('insights_suppressed')}</p>
+              <p className="mt-2 text-sm italic text-gray-500">{t('insights_suppressed')}</p>
             ) : (
               <p className="mt-2 text-sm text-gray-600">
                 <span className="text-2xl font-extrabold text-brand">{w.screened.toLocaleString()}</span>{' '}
