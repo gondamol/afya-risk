@@ -67,37 +67,77 @@ export interface InsightsAggregate {
   wardTiles: WardTile[]
 }
 
-const sum = (f: (w: DemoWard) => number) => DEMO_WARDS.reduce((acc, w) => acc + f(w), 0)
+/** Grand totals across all wards (incl. small cells) — used for headline/cascade
+ *  numbers so they stay accurate even when small wards are suppressed in tiles. */
+export interface WardTotals {
+  screened: number
+  elevated: number
+  high: number
+  referred: number
+  linked: number
+  treated: number
+  controlled: number
+  remission: number
+}
 
-/** Compute the de-identified aggregate for the public dashboard from the demo set. */
-export function demoAggregate(): InsightsAggregate {
-  const screened = sum((w) => w.screened)
-  const elevated = sum((w) => w.elevated)
-  const high = sum((w) => w.high)
-  const treated = sum((w) => w.treated)
-  const controlled = sum((w) => w.controlled)
+function sumWards(wards: DemoWard[]): WardTotals {
+  return wards.reduce<WardTotals>(
+    (a, w) => ({
+      screened: a.screened + w.screened,
+      elevated: a.elevated + w.elevated,
+      high: a.high + w.high,
+      referred: a.referred + w.referred,
+      linked: a.linked + w.linked,
+      treated: a.treated + w.treated,
+      controlled: a.controlled + w.controlled,
+      remission: a.remission + w.remission,
+    }),
+    { screened: 0, elevated: 0, high: 0, referred: 0, linked: 0, treated: 0, controlled: 0, remission: 0 },
+  )
+}
 
+/**
+ * Build the de-identified dashboard aggregate from per-ward rows.
+ * - Headline/bands/cascade come from `totals` (defaults to the sum of `wards`).
+ *   For the LIVE feed the server passes totals over ALL wards while sending only
+ *   wards with screened ≥ MIN_CELL, so small cells never leak yet headline
+ *   figures stay accurate.
+ * - Ward tiles apply small-cell suppression defensively.
+ * - `wardsSeen` is the true ward count (may exceed the tiles shown).
+ */
+export function aggregate(
+  wards: DemoWard[],
+  chps: number,
+  totals?: WardTotals,
+  wardsSeen?: number,
+): InsightsAggregate {
+  const t = totals ?? sumWards(wards)
   return {
-    screened,
-    chps: DEMO_CHPS,
-    wards: DEMO_WARDS.length,
-    elevatedPct: screened ? elevated / screened : 0,
-    highPct: screened ? high / screened : 0,
-    remission: sum((w) => w.remission),
-    bands: { low: Math.max(0, screened - elevated - high), elevated, high },
+    screened: t.screened,
+    chps,
+    wards: wardsSeen ?? wards.length,
+    elevatedPct: t.screened ? t.elevated / t.screened : 0,
+    highPct: t.screened ? t.high / t.screened : 0,
+    remission: t.remission,
+    bands: { low: Math.max(0, t.screened - t.elevated - t.high), elevated: t.elevated, high: t.high },
     cascade: {
-      screened,
-      referred: sum((w) => w.referred),
-      linked: sum((w) => w.linked),
-      treated,
-      controlled,
+      screened: t.screened,
+      referred: t.referred,
+      linked: t.linked,
+      treated: t.treated,
+      controlled: t.controlled,
     },
-    bpControlRate: treated ? controlled / treated : null,
-    wardTiles: DEMO_WARDS.map((w) => ({
+    bpControlRate: t.treated ? t.controlled / t.treated : null,
+    wardTiles: wards.map((w) => ({
       ward: w.ward,
       subCounty: w.subCounty,
       screened: suppress(w.screened),
       highPct: w.screened >= MIN_CELL ? w.high / w.screened : null,
     })),
   }
+}
+
+/** Compute the de-identified aggregate for the public dashboard from the demo set. */
+export function demoAggregate(): InsightsAggregate {
+  return aggregate(DEMO_WARDS, DEMO_CHPS)
 }

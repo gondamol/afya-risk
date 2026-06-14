@@ -346,6 +346,10 @@ export const STRINGS = {
   insights_by_ward: { en: 'By ward', sw: 'Kwa wadi' },
   insights_suppressed: { en: 'Hidden (small group)', sw: 'Imefichwa (kikundi kidogo)' },
   insights_high_share: { en: 'high risk', sw: 'hatari kubwa' },
+  insights_live_note: {
+    en: 'Live community data — aggregate and de-identified. Small groups (under 10) are hidden.',
+    sw: 'Data halisi ya jamii — kwa jumla na bila vitambulisho. Vikundi vidogo (chini ya 10) vimefichwa.',
+  },
 
   // --- Lifestyle & context (comprehensive risk factors) ---
   lifestyle_title: { en: 'Lifestyle & context', sw: 'Maisha na mazingira' },
