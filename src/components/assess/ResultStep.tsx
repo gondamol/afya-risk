@@ -271,17 +271,28 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
         <h3 className="font-bold">🧭 {t('guidance_title')}</h3>
         <p className="mb-2 text-sm text-gray-500">{t('guidance_subtitle')}</p>
         <ul className="space-y-2">
-          {topGuidance.map((g) => (
-            <li
-              key={g.id}
-              className={`rounded-xl border-l-4 bg-white p-3 shadow-sm ${
-                URGENT.has(g.category) ? 'border-risk-orange' : 'border-brand'
-              }`}
-            >
-              <p className="font-semibold">{t(g.titleKey)}</p>
-              <p className="text-sm text-gray-700">{t(g.messageKey)}</p>
-            </li>
-          ))}
+          {topGuidance.map((g) => {
+            const urgent = URGENT.has(g.category)
+            return (
+              <li
+                key={g.id}
+                className={`flex gap-2.5 rounded-xl border bg-white p-3 shadow-sm ${
+                  urgent ? 'border-risk-orange/40' : 'border-gray-100'
+                }`}
+              >
+                <span
+                  className={`mt-1.5 h-2 w-2 flex-shrink-0 rounded-full ${
+                    urgent ? 'bg-risk-orange' : 'bg-brand'
+                  }`}
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="font-semibold">{t(g.titleKey)}</p>
+                  <p className="text-sm text-gray-700">{t(g.messageKey)}</p>
+                </div>
+              </li>
+            )
+          })}
         </ul>
       </section>
 
@@ -303,9 +314,9 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
         </button>
 
         {aiResult?.ok ? (
-          <div className="card mt-3 whitespace-pre-line border-l-4 border-brand text-sm">
+          <div className="mt-3 whitespace-pre-line rounded-2xl border border-brand/20 bg-brand/5 p-4 text-sm">
             {aiResult.text}
-            <p className="mt-2 text-xs text-gray-400">{t('ai_disclaimer')}</p>
+            <p className="mt-2 text-xs text-gray-500">{t('ai_disclaimer')}</p>
           </div>
         ) : null}
         {aiResult && !aiResult.ok ? (

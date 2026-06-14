@@ -48,7 +48,7 @@ export function PublicTopic() {
         ))}
       </div>
 
-      {topic.source ? <p className="mt-4 text-xs text-gray-400">📚 {topic.source}</p> : null}
+      {topic.source ? <p className="mt-4 text-xs text-gray-500">📚 {topic.source}</p> : null}
     </Layout>
   )
 }
