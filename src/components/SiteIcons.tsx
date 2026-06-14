@@ -153,12 +153,13 @@ const Bell = ({ className }: IconProps) =>
     className,
   )
 
-/** Gear — deployment & configuration. */
-const Gear = ({ className }: IconProps) =>
+/** Cloud-upload — deployment (ship it to the cloud). */
+const Deploy = ({ className }: IconProps) =>
   base(
     <>
-      <circle cx="12" cy="12" r="3.2" />
-      <path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8" />
+      <path d="M8 13.5a3 3 0 0 1-.3-5.98 4.5 4.5 0 0 1 8.6-.5A3.25 3.25 0 0 1 16 13.5Z" />
+      <path d="M12 20.5v-7" />
+      <path d="m9.2 16 2.8-2.8 2.8 2.8" />
     </>,
     className,
   )
@@ -202,7 +203,7 @@ const REGISTRY = {
   privacy: Lock,
   interoperability: LinkIcon,
   reminders: Bell,
-  deploy: Gear,
+  deploy: Deploy,
   'open-source': Code,
   insights: Chart,
 } as const
