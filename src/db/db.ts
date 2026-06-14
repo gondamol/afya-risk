@@ -7,6 +7,7 @@ import type {
   Assessment,
   CommunityMember,
   MemberPii,
+  SmsLogRow,
   SyncQueueRow,
   User,
   Ward,
@@ -22,6 +23,8 @@ export class AfyaDB extends Dexie {
   syncQueue!: Table<SyncQueueRow, string>
   /** Public self-screenings — local-only, never synced (consumer self-tracking). */
   selfScreens!: Table<SelfScreen, string>
+  /** Local-only log of SMS reminders sent (cooldown/dedupe; no phone numbers). */
+  smsLog!: Table<SmsLogRow, string>
 
   constructor() {
     super('afya-risk')
@@ -37,6 +40,10 @@ export class AfyaDB extends Dexie {
     // v2 adds the public self-screening store (local device only).
     this.version(2).stores({
       selfScreens: 'id, created_at',
+    })
+    // v3 adds the local-only SMS reminder log (cooldown/dedupe; no PII).
+    this.version(3).stores({
+      smsLog: 'id, member_id, kind, sent_at',
     })
   }
 }

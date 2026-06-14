@@ -42,6 +42,33 @@ scoring function. **No other cut-offs are used.**
   study ID, DOB, or GPS (`src/ai/payload.ts`). When the LLM is unconfigured or
   offline, the deterministic engine is the safety floor.
 
+## Public website & insights (Linda Afya)
+
+The same app serves a small, science-forward **public website** — branded
+**Linda Afya** (*Protect health. Detect early. Thrive.*) — for funders, the
+Ministry of Health, and the general public. The CHP app stays at `/`; the site
+lives at public, no-login routes:
+
+| Route | Purpose |
+|---|---|
+| `/about` | Landing — problem, why Siaya/Kisumu, how it works, the care cascade, get involved |
+| `/science` | The evidence base — each claim linked to a verified peer-reviewed source |
+| `/insights` | Public, **de-identified** community insights — aggregate figures with **small-cell suppression** (counts under 10 hidden). Demo data until a governed real-data feed is approved |
+| `/screen`, `/library`, `/coach` | Public self-screening, education, and the AI coach |
+
+Framing discipline (enforced in copy and in `docs/`): this is a **screening and
+prevention** tool, **not a diagnosis**; remission is **a goal under study, never
+a promise**; medication changes must be clinician-guided.
+
+## Documentation
+
+- `docs/SCIENCE.md` — the evidence base with verified citations.
+- `docs/DATA_GOVERNANCE.md` — Kenya DPA 2019 posture, consent model, small-cell suppression, no-diagnosis discipline.
+
+  *(These are local working docs — the repo gitignores all markdown except `README.md`/`VISION.md`; the public-facing science is also rendered in the app at `/science`.)*
+- [`VISION.md`](VISION.md) — the full product vision and phased roadmap.
+- Interoperability: a downloadable **FHIR R4** bundle and an aggregate **DHIS2/KHIS** push (de-identified counts per ward) — both study-ID/aggregate only, never PII.
+
 ## Tech stack
 
 React + Vite + TypeScript · Tailwind CSS · Dexie (IndexedDB) · vite-plugin-pwa

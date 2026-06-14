@@ -4,6 +4,7 @@
 // to a FHIR endpoint is Phase 2. The subject reference uses the study_id only —
 // no PII crosses this boundary.
 
+import { db } from './db'
 import type { Assessment } from './types'
 
 interface FhirObservation {
@@ -134,4 +135,42 @@ export function assessmentToFhirBundle(a: Assessment, studyId: string) {
     type: 'collection' as const,
     entry: obs.map((resource) => ({ resource })),
   }
+}
+
+export type FhirBundle = ReturnType<typeof assessmentToFhirBundle>
+
+/**
+ * Build ONE FHIR R4 collection Bundle across every assessment in the local store.
+ * Like the CSV export, this reads `study_id` from the member record only — the
+ * local-only `memberPii` table is NEVER read, so no direct identifier (name,
+ * phone, national id, DOB, GPS) crosses this boundary. Assessments whose member
+ * is missing are skipped (no subject reference would be derivable).
+ */
+export async function buildAllFhirBundle(): Promise<FhirBundle> {
+  const [assessments, members] = await Promise.all([
+    db.assessments.toArray(),
+    db.members.toArray(),
+  ])
+  const studyById = new Map(members.map((m) => [m.id, m.study_id]))
+  const entries: FhirBundle['entry'] = []
+  for (const a of assessments) {
+    const studyId = studyById.get(a.member_id)
+    if (!studyId) continue
+    entries.push(...assessmentToFhirBundle(a, studyId).entry)
+  }
+  return { resourceType: 'Bundle', type: 'collection', entry: entries }
+}
+
+/** Trigger a browser download of the de-identified FHIR R4 bundle. */
+export async function downloadFhirBundle(filename = 'afya-risk-fhir.json'): Promise<void> {
+  const bundle = await buildAllFhirBundle()
+  const blob = new Blob([JSON.stringify(bundle, null, 2)], {
+    type: 'application/fhir+json;charset=utf-8;',
+  })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  URL.revokeObjectURL(url)
 }
