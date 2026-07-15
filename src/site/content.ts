@@ -49,7 +49,7 @@ export const STATS: Stat[] = [
     value: '0',
     label: {
       en: 'trials of community-delivered diabetes remission in sub-Saharan Africa to date',
-      sw: 'majaribio ya kupona kisukari kupitia jamii Afrika Kusini mwa Jangwa hadi sasa',
+      sw: 'majaribio ya kupona kisukari kupitia jamii Afrika Kusini mwa Jangwa la Sahara hadi sasa',
     },
   },
 ]
