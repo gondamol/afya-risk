@@ -8,8 +8,7 @@ Kenya-specific instruments.
 A product by **Nichodemus Werre Amollo** to support **NCD prevention and
 remission** in low- and middle-income settings. It puts validated, point-of-care
 risk screening in the hands of CHPs — starting in **Siaya County, Kenya** — and
-is designed for national scale via Kenya's ~100,000 CHP workforce. See
-[`VISION.md`](VISION.md) for the full product vision and roadmap.
+is designed for national scale via Kenya's ~100,000 CHP workforce.
 
 ## Risk instruments (validated, implemented exactly)
 
@@ -65,12 +64,10 @@ a promise**; medication changes must be clinician-guided.
 
 ## Documentation
 
-- `docs/SCIENCE.md` — the evidence base with verified citations.
-- `docs/DATA_GOVERNANCE.md` — Kenya DPA 2019 posture, consent model, small-cell suppression, no-diagnosis discipline.
-
-  *(These are local working docs — the repo gitignores all markdown except `README.md`/`VISION.md`; the public-facing science is also rendered in the app at `/science`.)*
-- [`VISION.md`](VISION.md) — the full product vision and phased roadmap.
+- Public site: `/science`, `/docs`, `/approach` (rendered in the app; not separate repo markdown).
 - Interoperability: a downloadable **FHIR R4** bundle and an aggregate **DHIS2/KHIS** push (de-identified counts per ward) — both study-ID/aggregate only, never PII.
+
+  *(Internal working docs — vision, science notes, funding, design — stay local. The repo gitignores all markdown except `README.md`.)*
 
 ## Tech stack
 

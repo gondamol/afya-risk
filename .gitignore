@@ -41,12 +41,14 @@ research/data/
 *:Zone.Identifier
 
 # --- Internal working documents (NEVER commit) ---
-# All markdown is a working artefact EXCEPT the public-facing docs.
+# Strategy, vision, grants, design notes, concept notes — local only.
+# The only public markdown in this repo is README.md.
 *.md
 !README.md
-!VISION.md
 research_*.txt
 *_notes.*
+*.docx
+*.doc
 
 # Local design-tooling state (impeccable skill: PRODUCT.md/DESIGN.md/sidecar/live).
 .impeccable/
