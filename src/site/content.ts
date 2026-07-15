@@ -76,14 +76,14 @@ export const FUNDER_CTA: Bilingual = {
   sw: 'Huu ni mfuko wa mpango unaoweza kufadhiliwa: jukwaa linalofanya kazi bila intaneti, mpango wa utekelezaji wa kaunti, na ngazi ya utafiti — kutoka sayansi ya vipimo vya hatari vya kienyeji hadi kupona kupitia jamii. Programu imejengwa na kujaribiwa; tunatafuta washirika na ufadhili wa utekelezaji wa kaunti, mafunzo ya CHP, na ushahidi wa kuupanua kitaifa.',
 }
 
-/** Three fundable work packages — proposal structure on the public face. */
+/** Three work packages — public programme structure (no funder-routing language). */
 export const WORK_PACKAGES: {
   intro: Bilingual
-  items: { id: string; num: string; h: Bilingual; p: Bilingual; forWhom: Bilingual }[]
+  items: { id: string; num: string; h: Bilingual; p: Bilingual }[]
 } = {
   intro: {
-    en: 'One programme, three fundable packages. Implementation and research funders can back one package or the full stack — each has its own deliverables and evidence outputs.',
-    sw: 'Mpango mmoja, vifurushi vitatu vinavyoweza kufadhiliwa. Wafadhili wa utekelezaji na utafiti wanaweza kuunga mkono kifurushi kimoja au yote — kila kimoja kina matokeo na ushahidi wake.',
+    en: 'One programme, three packages. Partners can support a single package or the full stack — each has clear deliverables and evidence outputs.',
+    sw: 'Mpango mmoja, vifurushi vitatu. Washirika wanaweza kuunga mkono kifurushi kimoja au yote — kila kimoja kina matokeo na ushahidi wake.',
   },
   items: [
     {
@@ -97,10 +97,6 @@ export const WORK_PACKAGES: {
         en: 'Roll out CHP screening, referral and follow-up on government devices; co-design training; report the WHO-HEARTS cascade ward-by-ward into DHIS2/KHIS. Implementation deliverables counties can budget against.',
         sw: 'Panua uchunguzi wa CHP, rufaa na ufuatiliaji kwenye vifaa vya serikali; buni mafunzo pamoja; ripoti mtiririko wa WHO-HEARTS wadi kwa wadi kwenye DHIS2/KHIS. Matokeo ya utekelezaji ambayo kaunti zinaweza kupangia bajeti.',
       },
-      forWhom: {
-        en: 'Best fit: implementation funders (e.g. diabetes foundations, county & CSR partners).',
-        sw: 'Inafaa zaidi: wafadhili wa utekelezaji (misingi ya kisukari, washirika wa kaunti na CSR).',
-      },
     },
     {
       id: 'calibrate',
@@ -113,10 +109,6 @@ export const WORK_PACKAGES: {
         en: 'Derive and equity-audit an explainable cardiometabolic risk model on Kenyan measured data — going beyond “does it discriminate?” to calibration, clinical net benefit, and fairness by sex and place. The same model ships offline in the app.',
         sw: 'Tengeneza na ukague usawa wa mfano wa hatari wa moyo na kimetaboliki kwa data ya Kenya iliyopimwa — zaidi ya “je inatofautisha?” hadi urekebishaji, manufaa ya kliniki, na usawa kwa jinsia na mahali. Mfano huo huo hufanya kazi bila intaneti kwenye programu.',
       },
-      forWhom: {
-        en: 'Best fit: research & methods funders; PhD / discovery awards; digital health innovation calls.',
-        sw: 'Inafaa zaidi: wafadhili wa utafiti na mbinu; tuzo za ugunduzi; simu za uvumbuzi wa afya dijitali.',
-      },
     },
     {
       id: 'remission',
@@ -128,10 +120,6 @@ export const WORK_PACKAGES: {
       p: {
         en: 'Feasibility, then a powered study, of whether CHP-supported lifestyle change can reverse early type 2 diabetes — adapted to Kenyan body phenotypes and food environments, not copied from UK trials. Remission is a goal under study, never a promise.',
         sw: 'Uwezekano, kisha utafiti wenye nguvu, wa kama mabadiliko ya mtindo wa maisha yanayoungwa mkono na CHP yanaweza kugeuza kisukari cha awali — yaliyorekebishwa kwa miili na mazingira ya chakula ya Kenya, si kunakili majaribio ya Uingereza. Kupona ni lengo linalosomwa, si ahadi.',
-      },
-      forWhom: {
-        en: 'Best fit: diabetes research funders; consortium trials; staged after packages 01–02.',
-        sw: 'Inafaa zaidi: wafadhili wa utafiti wa kisukari; majaribio ya ushirikiano; baada ya vifurushi 01–02.',
       },
     },
   ],

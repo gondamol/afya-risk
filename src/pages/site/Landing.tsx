@@ -140,9 +140,6 @@ export function Landing() {
               </div>
               <h3 className="mt-3 text-balance text-base font-bold tracking-tight text-gray-900">{wp.h[lang]}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{wp.p[lang]}</p>
-              <p className="mt-4 border-t border-gray-200/80 pt-3 text-xs font-medium leading-snug text-brand">
-                {wp.forWhom[lang]}
-              </p>
             </div>
           ))}
         </div>
