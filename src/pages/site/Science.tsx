@@ -72,7 +72,13 @@ export function Science() {
         </h2>
         {STEPS_FINDINGS_PUBLISHED && FINDINGS.length > 0 ? (
           <ol className="mt-4 grid gap-4 sm:grid-cols-2">
-            {FINDINGS.map((f, i) => (
+            {FINDINGS.map((f, i) => {
+              const href = f.href
+                ? /^10\./.test(f.href)
+                  ? `${DOI_BASE}${f.href}`
+                  : f.href
+                : null
+              return (
               <li
                 key={i}
                 className="flex flex-col rounded-2xl border border-gray-100 bg-white p-5 shadow-sm"
@@ -99,19 +105,21 @@ export function Science() {
                     ))}
                   </dl>
                 )}
-                {f.href && (
+                {href && (
                   <a
-                    href={f.href}
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="min-h-tap mt-4 inline-flex items-center gap-1.5 self-start rounded-full border border-brand/30 px-3.5 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand/5"
                   >
                     {t('science_view_study')}
                     <span aria-hidden="true">↗</span>
+                    <span className="sr-only">{t('science_opens_new_tab')}</span>
                   </a>
                 )}
               </li>
-            ))}
+              )
+            })}
           </ol>
         ) : (
           <div className="mt-4 rounded-2xl border border-dashed border-brand/30 bg-brand/5 p-5">
