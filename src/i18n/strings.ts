@@ -366,16 +366,19 @@ export const STRINGS = {
   },
 
   // --- Approach / Theory of Change page ---
-  approach_kicker: { en: 'Theory of Change · Evidence ladder', sw: 'Nadharia ya Mabadiliko · Ngazi ya ushahidi' },
+  approach_kicker: {
+    en: 'Theory of Change · VLIR-aligned',
+    sw: 'Nadharia ya Mabadiliko · Kulingana na VLIR',
+  },
   approach_title: { en: 'Theory of Change', sw: 'Nadharia ya Mabadiliko' },
   approach_intro: {
-    en: 'Our logic of how change happens — from the resources we deploy to the population impact we contribute to — and the staged, fundable path by which we build the evidence to prove and scale it.',
-    sw: 'Mantiki yetu ya jinsi mabadiliko yanavyotokea — kutoka rasilimali tunazoweka hadi athari kwa jamii tunayochangia — na njia ya hatua, inayoweza kufadhiliwa, ya kujenga ushahidi wa kuithibitisha na kuipanua.',
+    en: 'Why this programme is needed, how a community visit becomes prevention, and the staged path by which we build fundable evidence — from pilot to trial-ready cohort.',
+    sw: 'Kwa nini mpango huu unahitajika, jinsi ziara ya jamii inavyokuwa kinga, na njia ya hatua ya kujenga ushahidi unaoweza kufadhiliwa — kutoka majaribio hadi kundi tayari kwa jaribio.',
   },
-  approach_pathways_title: { en: 'The four causal pathways', sw: 'Njia nne za kisababishi' },
+  approach_pathways_title: { en: 'Four pathways of change', sw: 'Njia nne za mabadiliko' },
   approach_pathways_intro: {
-    en: 'The impact above is reached along four reinforcing pathways. Each one is a distinct, testable line of change.',
-    sw: 'Athari iliyo juu hufikiwa kupitia njia nne zinazoimarishana. Kila moja ni mstari tofauti, unaoweza kupimwa, wa mabadiliko.',
+    en: 'The dream is reached along four reinforcing pathways. Each is a distinct, testable line of change — find the missed, control & reverse, calibrate the tools, inform policy.',
+    sw: 'Ndoto hufikiwa kupitia njia nne zinazoimarishana. Kila moja ni mstari tofauti, unaoweza kupimwa — pata waliokoswa, dhibiti na geuza, rekebisha vipimo, ongoza sera.',
   },
   approach_ladder_title: { en: 'From idea to evidence: the staged ladder', sw: 'Kutoka wazo hadi ushahidi: ngazi ya hatua' },
   approach_trial_tag: { en: 'Trial', sw: 'Jaribio' },
@@ -383,7 +386,10 @@ export const STRINGS = {
     en: 'Discipline first: the platform screens and refers — it does not diagnose. Any remission work is on early type 2 diabetes only, under clinician supervision, with lab-confirmed outcomes. We do not claim a validated Kenyan risk score until confirmatory testing and pre-registered analysis are in the protocol.',
     sw: 'Nidhamu kwanza: jukwaa huchunguza na kupeleka rufaa — halitambui ugonjwa. Kazi yoyote ya kupona ni kwa kisukari cha awali pekee, chini ya usimamizi wa tabibu, na matokeo yaliyothibitishwa na maabara. Hatudai kipimo cha hatari cha Kenya kilichothibitishwa hadi upimaji wa uthibitisho na uchambuzi uliosajiliwa mapema viwe kwenye itifaki.',
   },
-  approach_cta_line: { en: 'Want the full proposal, logframe and budget?', sw: 'Unahitaji pendekezo kamili, mfumo wa mantiki na bajeti?' },
+  approach_cta_line: {
+    en: 'Want the full proposal, logframe and budget?',
+    sw: 'Unahitaji pendekezo kamili, mfumo wa mantiki na bajeti?',
+  },
 
   // --- Team & partners page ---
   team_title: { en: 'The team & partners', sw: 'Timu na washirika' },

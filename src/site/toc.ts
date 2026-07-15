@@ -2,24 +2,134 @@
 // Bilingual data, rendered by the Approach page and the TheoryOfChange diagram.
 //
 // Structure follows the VLIR-UOS Theory-of-Change handbook (our existing funding
-// partner) and the WHO HEARTS care cascade: a single impact statement, a five-
-// level causal spine read across three "spheres" of accountability (control →
-// influence → interest), the cascade ribbon as the delivery spine, a data
-// feedback loop, named assumptions on the arrows, and a staged evidence ladder
-// that culminates in trials. Framing discipline: screening & prevention, not
-// diagnosis; remission is a goal under study, never a promise.
+// partner) and the WHO HEARTS care cascade:
+//   Module 1 style → context / why this is needed
+//   Module 2 style → impact statement (“the dream”), causal spine, pathways,
+//                     assumptions, uptake loop
+//   Evidence ladder → staged, fundable proof (not a trial-first fantasy)
+// Framing discipline: screening & prevention, not diagnosis; remission is a
+// goal under study, never a promise.
 
 import type { Bilingual } from '../learn/content'
 
-/** The "dream" — one quantified, time-bound impact line. */
+/** One-sentence programme summary — what a funder should be able to repeat. */
+export const PROGRAMME_SUMMARY: Bilingual = {
+  en: 'An offline-first platform that puts validated diabetes and blood-pressure risk screening in the hands of Kenya’s Community Health Promoters — so silent disease is caught early, people are linked to care, and every visit builds the evidence to improve tools and policy.',
+  sw: 'Jukwaa linalofanya kazi bila intaneti linaloweka uchunguzi wa hatari ya kisukari na shinikizo la damu mikononi mwa Wahudumu wa Afya wa Kenya — ili ugonjwa usioonekana ugunduliwe mapema, watu waunganishwe na huduma, na kila ziara ijenge ushahidi wa kuboresha vipimo na sera.',
+}
+
+/** VLIR Module 1 — context / problem. Why this programme exists. */
+export const NEED_HEAD: Bilingual = {
+  en: 'Why this is needed',
+  sw: 'Kwa nini hii inahitajika',
+}
+
+export const NEED_LEAD: Bilingual = {
+  en: 'In Kenya, diabetes and high blood pressure are largely silent until a stroke, heart attack, or kidney failure. The dominant gap is not “treated badly” — it is “never detected at all.” Community Health Promoters already visit households; they lack a validated, offline tool that turns those visits into screening, referral, follow-up, and learning.',
+  sw: 'Nchini Kenya, kisukari na shinikizo la damu mara nyingi havionekani hadi kiharusi, mshtuko wa moyo, au kushindwa kwa figo. Pengo kuu si “kutibiwa vibaya” — ni “kutogunduliwa kabisa.” Wahudumu wa Afya tayari wanatembelea kaya; wanahitaji chombo kilichothibitishwa, kinachofanya kazi bila intaneti, kinachogeuza ziara hizo kuwa uchunguzi, rufaa, ufuatiliaji, na kujifunza.',
+}
+
+/** Three hard numbers that force the case (full citations on /science). */
+export const NEED_STATS: { value: string; label: Bilingual }[] = [
+  {
+    value: '15.6%',
+    label: {
+      // Caption under the big number: "{value} of people with … even know …"
+      en: 'of people with high blood pressure even know they have it',
+      sw: 'ya wenye shinikizo la damu wanaojua wanalo',
+    },
+  },
+  {
+    value: '~7%',
+    label: {
+      en: 'of people with diabetes have it under control',
+      sw: 'ya wenye kisukari waliodhibiti',
+    },
+  },
+  {
+    value: '0',
+    label: {
+      en: 'trials of community-delivered diabetes remission in sub-Saharan Africa',
+      sw: 'majaribio ya kupona kisukari kupitia jamii Afrika Kusini mwa Jangwa',
+    },
+  },
+]
+
+export const NEED_SOURCE: Bilingual = {
+  en: 'Kenya STEPS 2015 (Mohamed 2018); Duhuze Karera 2023. Full citations on the Science page.',
+  sw: 'STEPS Kenya 2015 (Mohamed 2018); Duhuze Karera 2023. Marejeo kamili kwenye ukurasa wa Sayansi.',
+}
+
+/** The "dream" — one quantified, time-bound impact line (VLIR impact statement). */
 export const IMPACT: Bilingual = {
   en: 'By 2035, communities in Western Kenya face fewer premature deaths and complications from diabetes and high blood pressure — caught early by their own health workers, with risk tools validated for Kenya, embedded in county and national health systems.',
   sw: 'Ifikapo 2035, jamii za Magharibi mwa Kenya zinakabili vifo vya mapema na madhara machache ya kisukari na shinikizo la damu — vikigunduliwa mapema na wahudumu wao wa afya, kwa vipimo vya hatari vilivyothibitishwa kwa Kenya, vilivyowekwa ndani ya mifumo ya afya ya kaunti na kitaifa.',
 }
 
 export const TOC_INTRO: Bilingual = {
-  en: 'How a routine community visit becomes measurable prevention — and the evidence to scale it. Read it left to right: what we put in, what we do, what it produces, what changes, and the impact we contribute to. Colour shows how much is within our control.',
-  sw: 'Jinsi ziara ya kawaida ya jamii inavyokuwa kinga inayopimika — na ushahidi wa kuipanua. Soma kushoto kwenda kulia: tunachoweka, tunachofanya, kinachozalishwa, kinachobadilika, na athari tunayochangia. Rangi inaonyesha kiasi gani kiko ndani ya uwezo wetu.',
+  en: 'How a routine community visit becomes measurable prevention — and the evidence to scale it. Read left to right: what we put in, what we do, what it produces, what changes, and the impact we contribute to. Colour shows how much is within our control (VLIR-style accountability).',
+  sw: 'Jinsi ziara ya kawaida ya jamii inavyokuwa kinga inayopimika — na ushahidi wa kuipanua. Soma kushoto kwenda kulia: tunachoweka, tunachofanya, kinachozalishwa, kinachobadilika, na athari tunayochangia. Rangi inaonyesha kiasi gani kiko ndani ya uwezo wetu (uwajibikaji wa mtindo wa VLIR).',
+}
+
+/** Short labels for the three VLIR key questions under the spine. */
+export const TOC_QUESTIONS: { q: Bilingual; a: Bilingual }[] = [
+  {
+    q: { en: 'Why?', sw: 'Kwa nini?' },
+    a: {
+      en: 'Silent NCD epidemic; never detected at all.',
+      sw: 'Milipuko ya magonjwa sugu isiyoonekana; haitambuliki kabisa.',
+    },
+  },
+  {
+    q: { en: 'What changes?', sw: 'Nini kinabadilika?' },
+    a: {
+      en: 'Earlier detection, linkage, control — and local tools.',
+      sw: 'Ugunduzi mapema, uunganishaji, udhibiti — na vipimo vya ndani.',
+    },
+  },
+  {
+    q: { en: 'How?', sw: 'Vipi?' },
+    a: {
+      en: 'CHP rails + offline platform + cascade + cohort learning.',
+      sw: 'Reli ya CHP + jukwaa bila intaneti + mtiririko + kujifunza kwa kundi.',
+    },
+  },
+]
+
+
+/** Section chrome for the ToC diagram (keeps bilingual copy out of JSX). */
+export const SECTION_LABELS = {
+  programmeBreath: {
+    en: 'The programme in one breath',
+    sw: 'Mpango kwa ufupi',
+  } satisfies Bilingual,
+  dream: {
+    en: 'The dream · Impact statement',
+    sw: 'Ndoto · Taarifa ya athari',
+  } satisfies Bilingual,
+  spheres: {
+    en: 'Spheres of accountability:',
+    sw: 'Nyanja za uwajibikaji:',
+  } satisfies Bilingual,
+  cascade: {
+    en: 'The care cascade (WHO-HEARTS)',
+    sw: 'Mtiririko wa huduma (WHO-HEARTS)',
+  } satisfies Bilingual,
+  deliverySpine: {
+    en: 'Delivery spine',
+    sw: 'Mgongo wa utekelezaji',
+  } satisfies Bilingual,
+  assumptions: {
+    en: 'Key assumptions — what must hold',
+    sw: 'Mawazo ya msingi — yanayopaswa kuwa kweli',
+  } satisfies Bilingual,
+  assumptionsSub: {
+    en: 'The conditions under the arrows',
+    sw: 'Yanayofanya mishale kuwa ya kweli',
+  } satisfies Bilingual,
+  scienceLink: { en: 'Science →', sw: 'Sayansi →' } satisfies Bilingual,
+  goal: { en: ' — goal', sw: ' — lengo' } satisfies Bilingual,
+  causalSpine: { en: 'Causal spine', sw: 'Mnyororo wa mabadiliko' } satisfies Bilingual,
 }
 
 /** The three spheres of accountability (Outcome Mapping / NIHR model). */
