@@ -3,6 +3,7 @@ import { SiteShell } from '../../components/SiteShell'
 import { SiteIcon } from '../../components/SiteIcons'
 import { useI18n } from '../../i18n/I18nContext'
 import { EVIDENCE, GITHUB_URL } from '../../site/content'
+import { STEPS_FINDINGS_PUBLISHED, FINDINGS, FINDINGS_TEASER } from '../../site/findings'
 
 const DOI_BASE = 'https://doi.org/'
 const CONTACT_EMAIL = 'info@gpakgirls.org'
@@ -61,6 +62,71 @@ export function Science() {
           )
         })}
       </ol>
+
+      {/* Evidence we are generating — our own analyses. Gated: until a preprint
+          exists (STEPS_FINDINGS_PUBLISHED) this shows only a result-free teaser
+          so no unpublished finding is exposed on the public site or repo. */}
+      <section className="mt-10">
+        <h2 className="text-balance text-2xl font-extrabold tracking-tight text-gray-900">
+          {lang === 'sw' ? 'Ushahidi tunaozalisha' : 'Evidence we are generating'}
+        </h2>
+        {STEPS_FINDINGS_PUBLISHED && FINDINGS.length > 0 ? (
+          <ol className="mt-4 grid gap-4 sm:grid-cols-2">
+            {FINDINGS.map((f, i) => {
+              const href = f.href
+                ? /^10\./.test(f.href)
+                  ? `${DOI_BASE}${f.href}`
+                  : f.href
+                : null
+              return (
+              <li
+                key={i}
+                className="flex flex-col rounded-2xl border border-gray-100 bg-white p-5 shadow-sm"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wide text-accent">
+                  {f.status[lang]}
+                </span>
+                <p className="mt-1 text-pretty font-bold leading-snug text-gray-900">{f.title[lang]}</p>
+                <p className="mt-2 text-sm leading-snug text-gray-600">{f.question[lang]}</p>
+                {f.figure && (
+                  <img
+                    src={f.figure}
+                    alt=""
+                    className="mt-3 w-full rounded-xl border border-gray-100"
+                  />
+                )}
+                {f.keyStats.length > 0 && (
+                  <dl className="mt-4 grid grid-cols-2 gap-3">
+                    {f.keyStats.map((s, j) => (
+                      <div key={j}>
+                        <dt className="text-2xl font-extrabold text-brand">{s.value}</dt>
+                        <dd className="mt-0.5 text-xs leading-snug text-gray-500">{s.label[lang]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {href && (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-tap mt-4 inline-flex items-center gap-1.5 self-start rounded-full border border-brand/30 px-3.5 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand/5"
+                  >
+                    {t('science_view_study')}
+                    <span aria-hidden="true">↗</span>
+                    <span className="sr-only">{t('science_opens_new_tab')}</span>
+                  </a>
+                )}
+              </li>
+              )
+            })}
+          </ol>
+        ) : (
+          <div className="mt-4 rounded-2xl border border-dashed border-brand/30 bg-brand/5 p-5">
+            <p className="text-pretty text-sm leading-relaxed text-gray-700">{FINDINGS_TEASER[lang]}</p>
+          </div>
+        )}
+      </section>
 
       {/* CTA */}
       <section className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-brand/5 p-5">
