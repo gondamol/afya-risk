@@ -15,6 +15,7 @@ import {
   SPHERES,
   TOC_INTRO,
   TOC_QUESTIONS,
+  SECTION_LABELS,
   type Sphere,
 } from '../site/toc'
 
@@ -79,7 +80,7 @@ export function TheoryOfChange() {
       {/* Programme in one breath — funder should be able to repeat this */}
       <section className="rounded-2xl border border-brand/15 bg-white p-5 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-brand">
-          {lang === 'sw' ? 'Mpango kwa ufupi' : 'The programme in one breath'}
+          {SECTION_LABELS.programmeBreath[lang]}
         </p>
         <p className="mt-2 max-w-3xl text-pretty text-base font-semibold leading-snug text-gray-900 sm:text-lg">
           {PROGRAMME_SUMMARY[lang]}
@@ -99,7 +100,7 @@ export function TheoryOfChange() {
             <p className="mt-4 text-xs leading-relaxed text-white/70">
               {NEED_SOURCE[lang]}{' '}
               <Link to="/science" className="font-semibold text-amber-200 underline-offset-2 hover:underline">
-                {lang === 'sw' ? 'Sayansi →' : 'Science →'}
+                {SECTION_LABELS.scienceLink[lang]}
               </Link>
             </p>
           </div>
@@ -126,7 +127,7 @@ export function TheoryOfChange() {
         <div className="pointer-events-none absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-white/5 blur-2xl" />
         <div className="relative">
           <p className="text-xs font-semibold uppercase tracking-wide text-white/70">
-            {lang === 'sw' ? 'Ndoto · Taarifa ya athari' : 'The dream · Impact statement'}
+            {SECTION_LABELS.dream[lang]}
           </p>
           <p className="mt-3 max-w-3xl text-balance text-lg font-bold leading-snug sm:text-xl sm:leading-snug">
             {IMPACT[lang]}
@@ -152,7 +153,7 @@ export function TheoryOfChange() {
       {/* Spheres legend */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <span className="text-xs font-semibold text-gray-500">
-          {lang === 'sw' ? 'Nyanja za uwajibikaji:' : 'Spheres of accountability:'}
+          {SECTION_LABELS.spheres[lang]}
         </span>
         {SPHERES.map((s) => (
           <span key={s.key} className="inline-flex items-center gap-2 text-xs font-semibold text-gray-600">
@@ -163,7 +164,7 @@ export function TheoryOfChange() {
       </div>
 
       {/* Five-level causal spine — connected rail on desktop */}
-      <section aria-label={lang === 'sw' ? 'Mnyororo wa mabadiliko' : 'Causal spine'}>
+      <section aria-label={SECTION_LABELS.causalSpine[lang]}>
         {/* Desktop: continuous top rail */}
         <div className="mb-3 hidden items-center lg:flex" aria-hidden="true">
           {COLUMNS.map((col, i) => (
@@ -231,10 +232,10 @@ export function TheoryOfChange() {
       <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h3 className="text-sm font-extrabold tracking-tight text-gray-900">
-            {lang === 'sw' ? 'Mtiririko wa huduma (WHO-HEARTS)' : 'The care cascade (WHO-HEARTS)'}
+            {SECTION_LABELS.cascade[lang]}
           </h3>
           <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">
-            {lang === 'sw' ? 'Mgongo wa utekelezaji' : 'Delivery spine'}
+            {SECTION_LABELS.deliverySpine[lang]}
           </p>
         </div>
 
@@ -269,7 +270,7 @@ export function TheoryOfChange() {
                 {i + 1}
                 {step.goal ? (
                   <span className="sr-only">
-                    {lang === 'sw' ? ' — lengo' : ' — goal'}
+                    {SECTION_LABELS.goal[lang]}
                   </span>
                 ) : null}
               </span>
@@ -316,12 +317,10 @@ export function TheoryOfChange() {
       <section>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-sm font-extrabold tracking-tight text-gray-900">
-            {lang === 'sw' ? 'Mawazo ya msingi — yanayopaswa kuwa kweli' : 'Key assumptions — what must hold'}
+            {SECTION_LABELS.assumptions[lang]}
           </h3>
           <p className="text-xs text-gray-500">
-            {lang === 'sw'
-              ? 'Yanayofanya mishale kuwa ya kweli'
-              : 'The conditions under the arrows'}
+            {SECTION_LABELS.assumptionsSub[lang]}
           </p>
         </div>
         <ol className="mt-3 grid gap-3 sm:grid-cols-2">

@@ -34,6 +34,7 @@ export const NEED_STATS: { value: string; label: Bilingual }[] = [
   {
     value: '15.6%',
     label: {
+      // Caption under the big number: "{value} of people with … even know …"
       en: 'of people with high blood pressure even know they have it',
       sw: 'ya wenye shinikizo la damu wanaojua wanalo',
     },
@@ -94,6 +95,42 @@ export const TOC_QUESTIONS: { q: Bilingual; a: Bilingual }[] = [
     },
   },
 ]
+
+
+/** Section chrome for the ToC diagram (keeps bilingual copy out of JSX). */
+export const SECTION_LABELS = {
+  programmeBreath: {
+    en: 'The programme in one breath',
+    sw: 'Mpango kwa ufupi',
+  } satisfies Bilingual,
+  dream: {
+    en: 'The dream · Impact statement',
+    sw: 'Ndoto · Taarifa ya athari',
+  } satisfies Bilingual,
+  spheres: {
+    en: 'Spheres of accountability:',
+    sw: 'Nyanja za uwajibikaji:',
+  } satisfies Bilingual,
+  cascade: {
+    en: 'The care cascade (WHO-HEARTS)',
+    sw: 'Mtiririko wa huduma (WHO-HEARTS)',
+  } satisfies Bilingual,
+  deliverySpine: {
+    en: 'Delivery spine',
+    sw: 'Mgongo wa utekelezaji',
+  } satisfies Bilingual,
+  assumptions: {
+    en: 'Key assumptions — what must hold',
+    sw: 'Mawazo ya msingi — yanayopaswa kuwa kweli',
+  } satisfies Bilingual,
+  assumptionsSub: {
+    en: 'The conditions under the arrows',
+    sw: 'Yanayofanya mishale kuwa ya kweli',
+  } satisfies Bilingual,
+  scienceLink: { en: 'Science →', sw: 'Sayansi →' } satisfies Bilingual,
+  goal: { en: ' — goal', sw: ' — lengo' } satisfies Bilingual,
+  causalSpine: { en: 'Causal spine', sw: 'Mnyororo wa mabadiliko' } satisfies Bilingual,
+}
 
 /** The three spheres of accountability (Outcome Mapping / NIHR model). */
 export type Sphere = 'control' | 'influence' | 'interest'

@@ -55,7 +55,7 @@ export function Approach() {
               className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm"
             >
               <span
-                className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-sm font-extrabold ${PATHWAY_TONE[i]}`}
+                className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-sm font-extrabold ${PATHWAY_TONE[i % PATHWAY_TONE.length] ?? PATHWAY_TONE[0]}`}
               >
                 {i + 1}
               </span>
