@@ -27,6 +27,18 @@ lerna-debug.log*
 # --- Python (any tooling/scripts) ---
 __pycache__/
 *.pyc
+.venv/
+venv/
+research/.venv/
+
+# --- Research microdata & restricted survey files (NEVER commit) ---
+# Kenya STEPS / DHS / any DUA-bound individual-level data stay local only.
+research/data/
+*.dta
+*.sav
+*.sas7bdat
+# Zone.Identifier junk from Windows copies
+*:Zone.Identifier
 
 # --- Internal working documents (NEVER commit) ---
 # All markdown is a working artefact EXCEPT the public-facing docs.

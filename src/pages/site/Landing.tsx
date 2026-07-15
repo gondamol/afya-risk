@@ -7,14 +7,17 @@ import {
   ALIGNMENT,
   BRAND,
   CATEGORY,
+  CROSS_CUTTING,
   EVIDENCE,
   FUNDER_CTA,
   HERO,
+  PHENOTYPE_INSIGHT,
   RESEARCH_PROGRAM,
   SECTIONS,
   STATS,
   STATS_SOURCE,
   TRACK_RECORD,
+  WORK_PACKAGES,
 } from '../../site/content'
 
 const CONTACT_EMAIL = 'info@gpakgirls.org'
@@ -23,13 +26,16 @@ const mailto = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURI
 // Accent colour per stat tile so the headline numbers carry weight.
 const STAT_TONE = ['text-risk-red', 'text-risk-orange', 'text-brand', 'text-risk-deepred']
 
-/** Public landing page for Linda Afya (site root "/"). Science-forward and
- *  funder-facing; the CHP app lives under /app. */
+const WP_ICONS = ['how', 'research', 'trial'] as const
+const CROSS_ICONS = ['team', 'insights', 'scale'] as const
+
+/** Public landing page for Linda Afya (site root "/").
+ *  Proposal-packaged: funder work packages first-class; CHP app secondary. */
 export function Landing() {
   const { t, lang } = useI18n()
   return (
     <SiteShell>
-      {/* Hero */}
+      {/* Hero — funder-primary CTAs */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-7 text-white shadow-lg sm:p-10">
         <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-white/5 blur-2xl" />
@@ -38,8 +44,14 @@ export function Landing() {
           <span className="animate-in inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide">
             {CATEGORY[lang]}
           </span>
+          <p
+            className="animate-in mt-3 text-sm font-semibold text-amber-200 sm:text-base"
+            style={{ animationDelay: '40ms' }}
+          >
+            {t('site_seeking')}
+          </p>
           <h1
-            className="animate-in mt-4 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl"
+            className="animate-in mt-3 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl"
             style={{ animationDelay: '60ms' }}
           >
             {BRAND.tagline[lang]}
@@ -54,22 +66,34 @@ export function Landing() {
             {HERO[lang]}
           </p>
           <div className="animate-in mt-6 flex flex-wrap gap-3" style={{ animationDelay: '240ms' }}>
-            <Link
-              to="/screen"
-              className="min-h-tap inline-flex items-center rounded-xl bg-accent px-5 py-3 font-bold text-white shadow-sm transition hover:bg-accent-dark"
+            <a
+              href={mailto('Funding — Linda Afya')}
+              className="min-h-tap inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-bold text-white shadow-sm transition hover:bg-accent-dark"
             >
-              {t('site_cta_screen')}
-            </Link>
+              {t('site_cta_fund')}
+              <span aria-hidden="true">→</span>
+            </a>
             <Link
               to="/science"
               className="min-h-tap inline-flex items-center rounded-xl border border-white/60 px-5 py-3 font-bold text-white transition hover:bg-white/10"
             >
               {t('site_cta_science')}
             </Link>
+            <Link
+              to="/approach"
+              className="min-h-tap inline-flex items-center rounded-xl border border-white/40 px-5 py-3 font-semibold text-white/95 transition hover:bg-white/10"
+            >
+              {t('site_cta_packages')}
+            </Link>
           </div>
-          <Link to="/app" className="mt-4 inline-block text-sm font-semibold text-white/80 underline underline-offset-2">
-            {t('site_for_chps')}
-          </Link>
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <Link to="/screen" className="font-semibold text-white/80 underline underline-offset-2">
+              {t('site_cta_screen')}
+            </Link>
+            <Link to="/app" className="font-semibold text-white/80 underline underline-offset-2">
+              {t('site_for_chps')}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -93,6 +117,93 @@ export function Landing() {
           ))}
         </div>
         <p className="mt-3 text-xs text-gray-500">{STATS_SOURCE[lang]}</p>
+      </section>
+
+      {/* Three fundable work packages — proposal spine */}
+      <section className="mt-12 rounded-3xl border border-brand/15 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="flex items-center gap-2.5 text-balance text-xl font-extrabold tracking-tight text-gray-900">
+          <SiteIcon name="approach" className="h-6 w-6 flex-shrink-0 text-brand" />
+          {t('site_packages_title')}
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">{WORK_PACKAGES.intro[lang]}</p>
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          {WORK_PACKAGES.items.map((wp, i) => (
+            <div
+              key={wp.id}
+              className="flex flex-col rounded-2xl border border-gray-100 bg-gray-50/70 p-5 transition-shadow hover:shadow-md"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className="text-xs font-bold tracking-widest text-brand">{wp.num}</span>
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                  <SiteIcon name={WP_ICONS[i]} className="h-5 w-5" />
+                </span>
+              </div>
+              <h3 className="mt-3 text-balance text-base font-bold tracking-tight text-gray-900">{wp.h[lang]}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{wp.p[lang]}</p>
+              <p className="mt-4 border-t border-gray-200/80 pt-3 text-xs font-medium leading-snug text-brand">
+                {wp.forWhom[lang]}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={mailto('Funding — Linda Afya work packages')}
+            className="min-h-tap inline-flex items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-dark"
+          >
+            {t('site_cta_fund')} →
+          </a>
+          <Link
+            to="/approach"
+            className="min-h-tap inline-flex items-center rounded-xl border border-brand px-5 py-2.5 text-sm font-bold text-brand transition hover:bg-brand/5"
+          >
+            {t('site_toc_link')}
+          </Link>
+        </div>
+      </section>
+
+      {/* STEPS phenotype / unique science band */}
+      <section className="mt-12 overflow-hidden rounded-3xl border border-amber-100 bg-gradient-to-br from-amber-50/90 to-white p-6 shadow-sm sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-wide text-accent">{PHENOTYPE_INSIGHT.kicker[lang]}</p>
+        <h2 className="mt-2 max-w-3xl text-balance text-xl font-extrabold tracking-tight text-gray-900 sm:text-2xl">
+          {PHENOTYPE_INSIGHT.h[lang]}
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-700">{PHENOTYPE_INSIGHT.body[lang]}</p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {PHENOTYPE_INSIGHT.points.map((pt, i) => (
+            <li
+              key={i}
+              className="flex gap-3 rounded-2xl border border-amber-100/80 bg-white/80 p-4 text-sm leading-snug text-gray-700"
+            >
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 text-xs font-extrabold text-accent">
+                {i === 0 ? 'A' : 'B'}
+              </span>
+              <span>{pt[lang]}</span>
+            </li>
+          ))}
+        </ul>
+        <Link to="/science" className="mt-5 inline-block text-sm font-semibold text-brand">
+          {t('site_evidence_more')} →
+        </Link>
+      </section>
+
+      {/* Gender · climate · sustainability */}
+      <section className="mt-12">
+        <h2 className="text-balance text-xl font-extrabold tracking-tight text-gray-900">
+          {t('site_cross_title')}
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">{CROSS_CUTTING.intro[lang]}</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {CROSS_CUTTING.items.map((it, i) => (
+            <div key={it.id} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                <SiteIcon name={CROSS_ICONS[i]} className="h-5 w-5" />
+              </span>
+              <p className="mt-3 font-bold text-gray-900">{it.h[lang]}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{it.p[lang]}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Narrative sections */}
@@ -128,7 +239,7 @@ export function Landing() {
         ))}
       </div>
 
-      {/* Track record — proof of execution (the Seme/Kisumu work) */}
+      {/* Track record */}
       <section className="mt-12 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
         <h2 className="flex items-center gap-2.5 text-balance text-xl font-extrabold tracking-tight text-gray-900">
           <SiteIcon name="team" className="h-6 w-6 flex-shrink-0 text-brand" />
@@ -148,7 +259,7 @@ export function Landing() {
         </Link>
       </section>
 
-      {/* Research program */}
+      {/* Research program detail */}
       <section className="mt-12 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
         <h2 className="flex items-center gap-2.5 text-balance text-xl font-extrabold tracking-tight text-gray-900">
           <SiteIcon name="research" className="h-6 w-6 flex-shrink-0 text-brand" />
@@ -230,14 +341,13 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Get-involved / funder CTA */}
+      {/* Get-involved / funder CTA — three doors */}
       <section className="relative mt-12 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-8 text-center text-white shadow-lg ring-1 ring-accent/25 sm:p-12">
         <div className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
         <div className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-accent/25 blur-3xl" />
         <div className="relative mx-auto max-w-2xl">
           <h2 className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">{t('site_cta_involved')}</h2>
           <p className="mx-auto mt-3 max-w-xl text-white/90">{FUNDER_CTA[lang]}</p>
-          {/* Primary action stands alone; partner/connect are clearly secondary. */}
           <div className="mt-7 flex justify-center">
             <a
               href={mailto('Funding — Linda Afya')}
@@ -255,10 +365,16 @@ export function Landing() {
               {t('site_cta_partner')}
             </a>
             <a
-              href={mailto('Hello — Linda Afya')}
+              href={mailto('County MoH collaboration — Linda Afya')}
               className="min-h-tap inline-flex items-center rounded-xl border border-white/50 px-5 py-2.5 font-bold text-white transition hover:bg-white/10"
             >
-              {t('site_cta_connect')}
+              {t('site_cta_county')}
+            </a>
+            <a
+              href={mailto('Research consortium — Linda Afya')}
+              className="min-h-tap inline-flex items-center rounded-xl border border-white/50 px-5 py-2.5 font-bold text-white transition hover:bg-white/10"
+            >
+              {t('site_cta_research')}
             </a>
           </div>
           <a
