@@ -48,8 +48,8 @@ export const STATS: Stat[] = [
   {
     value: '0',
     label: {
-      en: 'trials of community-delivered diabetes remission in sub-Saharan Africa — until now',
-      sw: 'majaribio ya kupona kisukari kupitia jamii Afrika Kusini mwa Jangwa — hadi sasa',
+      en: 'trials of community-delivered diabetes remission in sub-Saharan Africa to date',
+      sw: 'majaribio ya kupona kisukari kupitia jamii Afrika Kusini mwa Jangwa la Sahara hadi sasa',
     },
   },
 ]
@@ -72,8 +72,8 @@ export const MISSION: Bilingual = {
 }
 
 export const FUNDER_CTA: Bilingual = {
-  en: 'This is a fundable programme package: a working offline platform, a county-ready implementation plan, and a staged research ladder — from local risk-tool science to community-delivered remission. The software is built and tested; we are seeking partners and funding for county rollout, CHP training, and the evidence to scale nationally.',
-  sw: 'Huu ni mfuko wa mpango unaoweza kufadhiliwa: jukwaa linalofanya kazi bila intaneti, mpango wa utekelezaji wa kaunti, na ngazi ya utafiti — kutoka sayansi ya vipimo vya hatari vya kienyeji hadi kupona kupitia jamii. Programu imejengwa na kujaribiwa; tunatafuta washirika na ufadhili wa utekelezaji wa kaunti, mafunzo ya CHP, na ushahidi wa kuupanua kitaifa.',
+  en: 'This is a fundable programme package: a working offline platform, a county-ready implementation plan, and a staged research ladder from local risk-tool science to community-delivered remission. The software is already built and tested — what remains is funding the rollout: CHP training, county implementation, and the evidence to scale nationally.',
+  sw: 'Hiki ni kifurushi cha programu kinachoweza kufadhiliwa: jukwaa linalofanya kazi bila intaneti, mpango wa utekelezaji wa kaunti, na ngazi ya utafiti kutoka sayansi ya vipimo vya hatari vya kienyeji hadi kupona kupitia jamii. Programu tayari imejengwa na kujaribiwa — kilichobaki ni kufadhili utekelezaji: mafunzo ya CHP, utekelezaji wa kaunti, na ushahidi wa kuupanua kitaifa.',
 }
 
 /** Three work packages — public programme structure (no funder-routing language). */
@@ -256,12 +256,12 @@ export const RESEARCH_PROGRAM: { intro: Bilingual; items: { h: Bilingual; p: Bil
  *  Referenced on the landing as a credibility band; full list on /team. */
 export const TRACK_RECORD: { intro: Bilingual; points: Bilingual[] } = {
   intro: {
-    en: 'This is not a standing start. Our team — a JOOUST × University of Antwerp group, supported by VLIR-UOS — has spent years studying NCD care in Kisumu County, including Seme. We documented the gaps; the platform is how we act on them.',
-    sw: 'Huu si mwanzo mtupu. Timu yetu — kikundi cha JOOUST na Chuo Kikuu cha Antwerp, kinachoungwa mkono na VLIR-UOS — imetumia miaka kusoma huduma za magonjwa sugu Kaunti ya Kisumu, ikiwemo Seme. Tulibainisha mapengo; jukwaa ndilo tunavyoyafanyia kazi.',
+    en: 'Our team — a JOOUST × University of Antwerp group, supported by VLIR-UOS — has spent years studying NCD care in Kisumu County, including Seme. We documented the gaps; the platform is how we act on them.',
+    sw: 'Timu yetu — kikundi cha JOOUST na Chuo Kikuu cha Antwerp, kinachoungwa mkono na VLIR-UOS — imetumia miaka kusoma huduma za magonjwa sugu Kaunti ya Kisumu, ikiwemo Seme. Tulibainisha mapengo; jukwaa ndilo tunavyoyafanyia kazi.',
   },
   points: [
     { en: 'Peer-reviewed studies of primary-care capacity, training and financing for diabetes and hypertension in Kisumu County.', sw: 'Tafiti zilizopitiwa za uwezo wa huduma ya msingi, mafunzo na ufadhili wa kisukari na shinikizo la damu Kaunti ya Kisumu.' },
-    { en: 'Embedded with county health teams and local universities — already trusted on the ground.', sw: 'Tumeshikamana na timu za afya za kaunti na vyuo vikuu vya ndani — tunaaminika tayari nyanjani.' },
+    { en: 'Embedded with county health teams and local universities, through work documented in four peer-reviewed studies of Kisumu County NCD care (see Team page).', sw: 'Tumeshikamana na timu za afya za kaunti na vyuo vikuu vya ndani, kupitia kazi iliyoandikwa katika tafiti nne zilizopitiwa za huduma za magonjwa sugu Kaunti ya Kisumu (angalia ukurasa wa Timu).' },
     { en: 'Built on an existing Belgium–Kenya research partnership, not a one-off pilot.', sw: 'Imejengwa juu ya ushirikiano uliopo wa utafiti wa Ubelgiji–Kenya, si jaribio la mara moja.' },
   ],
 }
@@ -292,11 +292,11 @@ export const ALIGNMENT: { intro: Bilingual; items: { h: Bilingual; p: Bilingual 
     },
     {
       h: { en: 'Health-systems & data strengthening', sw: 'Kuimarisha mifumo ya afya na data' },
-      p: { en: 'Feeds interoperable, ward-level data into national systems (DHIS2/FHIR) — building lasting capacity, not a parallel silo.', sw: 'Hulisha data inayounganishika ya kiwango cha wadi kwenye mifumo ya kitaifa (DHIS2/FHIR) — ikijenga uwezo wa kudumu, si ghala sambamba.' },
+      p: { en: 'Feeds interoperable, ward-level data into national systems (DHIS2/FHIR), strengthening existing capacity rather than standing up a parallel silo.', sw: 'Hulisha data inayounganishika ya kiwango cha wadi kwenye mifumo ya kitaifa (DHIS2/FHIR), ikiimarisha uwezo uliopo badala ya kujenga ghala sambamba.' },
     },
     {
       h: { en: 'Open science & local ownership', sw: 'Sayansi huria na umiliki wa kienyeji' },
-      p: { en: 'Open-source and community-owned by design, so counties and the health system — not a vendor — own the data and the model.', sw: 'Msimbo huria na unaomilikiwa na jamii kwa muundo, ili kaunti na mfumo wa afya — si muuzaji — wamiliki data na kipimo.' },
+      p: { en: 'Open-source and community-owned by design, so counties and the health system own the data and the model outright.', sw: 'Msimbo huria na unaomilikiwa na jamii kwa muundo, ili kaunti na mfumo wa afya wamiliki data na kipimo kikamilifu.' },
     },
   ],
 }
@@ -310,8 +310,8 @@ export interface SiteSection {
 }
 
 export const HERO: Bilingual = {
-  en: 'Diabetes and high blood pressure are rising fast in Western Kenya — and usually caught too late. Linda Afya is a community prevention programme and implementation-research platform: equip Kenya’s Community Health Promoters to find risk early, link people to care, and generate the local evidence to scale — including Africa’s first community-delivered remission study. We are seeking funding and partners to implement.',
-  sw: 'Kisukari na shinikizo la damu vinaongezeka kwa kasi Magharibi mwa Kenya — na mara nyingi hugunduliwa kuchelewa. Linda Afya ni mpango wa kinga ya jamii na jukwaa la utafiti wa utekelezaji: wezesha Wahudumu wa Afya wa Kenya kupata hatari mapema, kuunganisha watu kwenye huduma, na kuzalisha ushahidi wa kienyeji wa kupanua — ikiwemo utafiti wa kwanza wa kupona kupitia jamii Afrika. Tunatafuta ufadhili na washirika kutekeleza.',
+  en: 'Diabetes and high blood pressure are rising fast in Western Kenya, and usually caught too late. Linda Afya is a community prevention programme and implementation-research platform. It equips Kenya’s Community Health Promoters to find risk early, link people to care, and generate local evidence — including Africa’s first community-delivered remission study. We are seeking funding and partners to implement.',
+  sw: 'Kisukari na shinikizo la damu vinaongezeka kwa kasi Magharibi mwa Kenya, na mara nyingi hugunduliwa kuchelewa. Linda Afya ni mpango wa kinga ya jamii na jukwaa la utafiti wa utekelezaji. Huwawezesha Wahudumu wa Afya wa Kenya kupata hatari mapema, kuunganisha watu kwenye huduma, na kuzalisha ushahidi wa kienyeji — ikiwemo utafiti wa kwanza wa kupona kupitia jamii Afrika. Tunatafuta ufadhili na washirika kutekeleza.',
 }
 
 export const SECTIONS: SiteSection[] = [
@@ -365,9 +365,9 @@ export const SECTIONS: SiteSection[] = [
       sw: 'Takwimu nyingi za magonjwa sugu katika maeneo ya kipato cha chini ni picha inayopigwa mara moja kila baada ya miaka kadhaa. Linda Afya imejengwa kujifunza kwa muda — na kugeuza ugonjwa, si kuuhesabu tu.',
     },
     bullets: [
-      { en: 'A consented, community life-course cohort — we follow the same people for years.', sw: 'Kundi la jamii la maisha lenye ridhaa — tunamfuatilia mtu yule yule kwa miaka.' },
-      { en: 'Remission, not just screening — measuring and supporting reversal of early disease.', sw: 'Kupona, si uchunguzi tu — kupima na kuunga mkono kugeuza ugonjwa wa awali.' },
-      { en: 'A self-improving local risk score — the data recalibrates the imported tools for Kenya.', sw: 'Alama ya hatari ya kienyeji inayojiboresha — data hurekebisha vifaa vilivyoletwa kwa Kenya.' },
+      { en: 'A consented, community life-course cohort: we follow the same people for years.', sw: 'Kundi la jamii la maisha lenye ridhaa: tunamfuatilia mtu yule yule kwa miaka.' },
+      { en: 'We measure and support reversal of early disease, not just detect it.', sw: 'Tunapima na kuunga mkono kugeuza ugonjwa wa awali, si kuugundua tu.' },
+      { en: 'A local risk score that keeps recalibrating as Kenyan data accrues.', sw: 'Alama ya hatari ya kienyeji inayoendelea kujirekebisha kadri data ya Kenya inavyoongezeka.' },
       { en: 'Social, economic and mobility factors built in — the real drivers of the NCD transition.', sw: 'Vipengele vya kijamii, kiuchumi na uhamaji vimejengwa ndani — visababishi halisi vya mabadiliko ya magonjwa sugu.' },
       { en: 'Offline-first and equity-aware, with privacy and data sovereignty by design.', sw: 'Bila intaneti kwanza na inayozingatia usawa, yenye faragha na umiliki wa data kwa muundo.' },
     ],
