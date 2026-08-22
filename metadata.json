@@ -1,0 +1,6 @@
+{
+  "name": "Afya Risk — NCD Screening",
+  "description": "Offline-first T2DM and hypertension risk screening for Community Health Promoters in Kenya",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -55,15 +55,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Restore session on load.
   useEffect(() => {
+    let active = true
     const uid = localStorage.getItem(SESSION_KEY)
     if (!uid) {
-      setReady(true)
-      return
+      Promise.resolve().then(() => {
+        if (active) setReady(true)
+      })
+      return () => {
+        active = false
+      }
     }
     db.users
       .get(uid)
-      .then((u) => setUser(u ?? null))
-      .finally(() => setReady(true))
+      .then((u) => {
+        if (active) setUser(u ?? null)
+      })
+      .finally(() => {
+        if (active) setReady(true)
+      })
+    return () => {
+      active = false
+    }
   }, [])
 
   const value = useMemo<AuthValue>(() => {
