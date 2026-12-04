@@ -1,5 +1,8 @@
 # Afya Risk — NCD Screening for Community Health Promoters
 
+> **This repository is superseded by [gondamol/linda-afya](https://github.com/gondamol/linda-afya).**
+> Linda Afya is the maintained codebase. It carries everything worth keeping from here (including the public programme site), plus deterministic emergency triage, versioned Supabase migrations with RLS tests and CI. This repo is kept read-only for reference and will be archived.
+
 An offline-first, mobile-first **Progressive Web App** that lets Community Health
 Promoters (CHPs) in Kenya screen community members for **Type 2 Diabetes Mellitus
 (T2DM)** and **Hypertension / cardiovascular (CVD)** risk using validated,
